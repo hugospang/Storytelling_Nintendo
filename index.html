@@ -50,6 +50,14 @@
     </style>
   </head>
   <body class="bg-papel font-texto text-famicom antialiased">
+    <!-- ================= 0 · START: PANTALLA DE CARGA ================= -->
+    <div id="carga-web" class="carga-web" role="status" aria-live="polite">
+      <p class="font-pixel text-sm text-mario md:text-base">Nintendo</p>
+      <div class="carga-web-barra" aria-hidden="true">
+        <span class="carga-web-relleno"></span>
+      </div>
+      <p class="carga-web-texto font-pixel text-[0.625rem]">Cargando…</p>
+    </div>
     <!-- ================= CABECERA ================= -->
     <header
       id="cabecera"

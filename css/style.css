@@ -53,6 +53,65 @@
     left: 0;
     width: 100%;
   }
+  /* Pantalla de carga: solo si hay JavaScript */
+  .carga-web {
+    display: none;
+  }
+  .js .carga-web {
+    position: fixed;
+    inset: 0;
+    z-index: 100;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 1.5rem;
+    background: var(--color-famicom);
+    color: var(--color-papel);
+    transition:
+      opacity 0.6s ease,
+      visibility 0.6s ease;
+  }
+  .carga-web.oculta {
+    opacity: 0;
+    visibility: hidden;
+  }
+
+  .carga-web-barra {
+    width: min(16rem, 70vw);
+    height: 1rem;
+    padding: 2px;
+    border: 3px solid var(--color-papel);
+  }
+  .carga-web-relleno {
+    display: block;
+    height: 100%;
+    background: var(--color-mario);
+    transform-origin: left;
+    animation: cargar 1.6s steps(8) infinite;
+  }
+  .carga-web-texto {
+    animation: parpadeo 1s steps(1) infinite;
+  }
+}
+
+/* ---------- KEYFRAMES ---------- */
+
+/* La barra se llena a saltos, como en 8 bits */
+@keyframes cargar {
+  from {
+    transform: scaleX(0);
+  }
+  to {
+    transform: scaleX(1);
+  }
+}
+
+/* "Cargando…" parpadea */
+@keyframes parpadeo {
+  50% {
+    opacity: 0;
+  }
 }
 
 /* ---------- MOVIMIENTO REDUCIDO ----------
@@ -61,5 +120,9 @@
   .enlace-menu,
   .enlace-menu::after {
     transition: none;
+  }
+  .carga-web-relleno,
+  .carga-web-texto {
+    animation: none;
   }
 }
