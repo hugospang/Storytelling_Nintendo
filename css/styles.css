@@ -15,5 +15,5 @@
     outline-offset: 3px;
   }
 
-  /* OJO: sin "scroll-behavior: smooth". El scroll suave lo hará Lenis. */
+  /* "scroll-behavior: smooth" */
 }

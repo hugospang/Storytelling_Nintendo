@@ -8,6 +8,10 @@
       name="description"
       content="Más de 130 años de Nintendo en un scroll: de las cartas Hanafuda a Switch 2."
     />
+    <!-- JavaScript -->
+    <script>
+      document.documentElement.classList.add("js");
+    </script>
 
     <!-- Tipografías -->
     <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -16,7 +20,11 @@
       href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&family=Press+Start+2P&display=swap"
       rel="stylesheet"
     />
-
+    <!-- CSS de Lenis -->
+    <link
+      rel="stylesheet"
+      href="https://unpkg.com/lenis@1.3.27/dist/lenis.css"
+    />
     <!-- Nuestro CSS propio -->
     <link rel="stylesheet" href="css/styles.css" />
 
@@ -42,7 +50,141 @@
     </style>
   </head>
   <body class="bg-papel font-texto text-famicom antialiased">
-    <h1 class="font-pixel text-mario">Nintendo</h1>
-    <p class="text-gris">Prueba del sistema de diseño.</p>
+    <!-- ================= CABECERA ================= -->
+    <header id="cabecera">
+      <a href="#inicio" class="font-pixel text-xs">Nintendo</a>
+
+      <nav aria-label="Navegación principal">
+        <ul id="menu">
+          <li><a href="#origenes">Orígenes</a></li>
+          <li><a href="#nes">8 bits</a></li>
+          <li><a href="#gameboy">En el bolsillo</a></li>
+          <li><a href="#bits">16 y 64 bits</a></li>
+          <li><a href="#ds">Dos pantallas</a></li>
+          <li><a href="#wii">Otra forma</a></li>
+          <li><a href="#switch">Híbrida</a></li>
+          <li><a href="#continue">Continue</a></li>
+        </ul>
+      </nav>
+    </header>
+
+    <main>
+      <!-- ================= START · PORTADA ================= -->
+      <section
+        id="inicio"
+        aria-labelledby="inicio-titulo"
+        class="min-h-screen px-5 py-24"
+      >
+        <p class="font-pixel text-xs text-mario">1889 — 2025</p>
+        <h1 id="inicio-titulo">Nintendo, una historia en consolas</h1>
+        <p>
+          ¿Cómo pasa una fábrica de cartas a cambiar el mundo de los
+          videojuegos?
+        </p>
+      </section>
+
+      <!-- ================= 1 · ORÍGENES · 1889 ================= -->
+      <section
+        id="origenes"
+        aria-labelledby="origenes-titulo"
+        class="min-h-screen px-5 py-24"
+      >
+        <p class="font-pixel text-xs text-mario">1889</p>
+        <h2 id="origenes-titulo">Orígenes</h2>
+        <p>Todo empezó con unas cartas: las Hanafuda.</p>
+      </section>
+
+      <!-- ================= 2 · 8 BITS · 1983 ================= -->
+      <section
+        id="nes"
+        aria-labelledby="nes-titulo"
+        class="min-h-screen px-5 py-24"
+      >
+        <p class="font-pixel text-xs text-mario">1983</p>
+        <h2 id="nes-titulo">8 bits</h2>
+        <p>La crisis del 83 y la llegada de la NES.</p>
+      </section>
+
+      <!-- ================= 3 · EN EL BOLSILLO · 1989 ================= -->
+      <section
+        id="gameboy"
+        aria-labelledby="gameboy-titulo"
+        class="min-h-screen px-5 py-24"
+      >
+        <p class="font-pixel text-xs text-mario">1989</p>
+        <h2 id="gameboy-titulo">En el bolsillo</h2>
+        <p>Game Boy y Tetris.</p>
+      </section>
+
+      <!-- ================= 4 · 16 Y 64 BITS · 1990 ================= -->
+      <section
+        id="bits"
+        aria-labelledby="bits-titulo"
+        class="min-h-screen px-5 py-24"
+      >
+        <p class="font-pixel text-xs text-mario">1990</p>
+        <h2 id="bits-titulo">16 y 64 bits</h2>
+        <p>Super Nintendo y el salto al 3D.</p>
+      </section>
+
+      <!-- ================= 5 · DOS PANTALLAS · 2004 ================= -->
+      <section
+        id="ds"
+        aria-labelledby="ds-titulo"
+        class="min-h-screen px-5 py-24"
+      >
+        <p class="font-pixel text-xs text-mario">2004</p>
+        <h2 id="ds-titulo">Dos pantallas</h2>
+        <p>Nintendo DS, la pantalla táctil y 3DS.</p>
+      </section>
+
+      <!-- ================= 6 · OTRA FORMA · 2006 ================= -->
+      <section
+        id="wii"
+        aria-labelledby="wii-titulo"
+        class="min-h-screen px-5 py-24"
+      >
+        <p class="font-pixel text-xs text-mario">2006</p>
+        <h2 id="wii-titulo">Otra forma de jugar</h2>
+        <p>Wii y el control por movimiento.</p>
+      </section>
+
+      <!-- ================= 7 · HÍBRIDA · 2017 ================= -->
+      <section
+        id="switch"
+        aria-labelledby="switch-titulo"
+        class="min-h-screen px-5 py-24"
+      >
+        <p class="font-pixel text-xs text-mario">2017</p>
+        <h2 id="switch-titulo">Híbrida</h2>
+        <p>Switch y Switch 2.</p>
+      </section>
+
+      <!-- ================= 8 · CONTINUE ================= -->
+      <section
+        id="continue"
+        aria-labelledby="continue-titulo"
+        class="min-h-screen px-5 py-24"
+      >
+        <h2 id="continue-titulo">Continue?</h2>
+        <p>Línea del tiempo y créditos.</p>
+      </section>
+    </main>
+
+    <!-- ================= PIE ================= -->
+    <footer class="px-5 py-10 text-sm text-gris">
+      <p>
+        Proyecto académico · Maquetación web con hojas de estilo · UDIT 2026/27
+      </p>
+      <p>Hugo Spangenberg y José María Cancho</p>
+    </footer>
+    <!-- ================= SCRIPTS ================= -->
+    <!-- Librerías: SIEMPRE antes de nuestro código -->
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.15/dist/gsap.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.15/dist/ScrollTrigger.min.js"></script>
+    <script src="https://unpkg.com/lenis@1.3.27/dist/lenis.min.js"></script>
+
+    <!-- Nuestro script.js -->
+    <script src="js/script.js"></script>
   </body>
 </html>
