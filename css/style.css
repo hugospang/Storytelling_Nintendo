@@ -20,3 +20,46 @@
 
   /* "scroll-behavior: smooth" */
 }
+
+/* ---------- COMPONENTS: nuestras clases ---------- */
+@layer components {
+  /* Enlaces del menú: subrayado rojo que crece desde el centro */
+  .enlace-menu {
+    position: relative;
+    display: inline-block;
+    padding-block: 0.5rem;
+    font-size: 0.875rem;
+    font-weight: 600;
+    transition: color 0.3s ease;
+  }
+  .enlace-menu::after {
+    content: "";
+    position: absolute;
+    left: 50%;
+    bottom: 0.25rem;
+    width: 0;
+    height: 2px;
+    background: var(--color-mario);
+    transition:
+      width 0.3s ease,
+      left 0.3s ease;
+  }
+  .enlace-menu:hover,
+  .enlace-menu:focus-visible {
+    color: var(--color-mario);
+  }
+  .enlace-menu:hover::after,
+  .enlace-menu:focus-visible::after {
+    left: 0;
+    width: 100%;
+  }
+}
+
+/* ---------- MOVIMIENTO REDUCIDO ----------
+   Fuera de capas para que gane a todo lo anterior. */
+@media (prefers-reduced-motion: reduce) {
+  .enlace-menu,
+  .enlace-menu::after {
+    transition: none;
+  }
+}
