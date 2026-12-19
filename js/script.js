@@ -15,13 +15,47 @@ const reducirMovimiento = window.matchMedia(
 /* ---------- 0 · PREPARAR: plugin y Lenis sincronizado con ScrollTrigger ---------- */
 gsap.registerPlugin(ScrollTrigger);
 
-const lenis = new Lenis({ anchors: true }); // sin autoRaf: lo mueve el reloj de GSAP
+const lenis = new Lenis({
+  anchors: { offset: -64 },
+});
 
 lenis.on("scroll", ScrollTrigger.update); // cada vez que Lenis mueve la página, ScrollTrigger se entera
 gsap.ticker.add(function (tiempo) {
   lenis.raf(tiempo * 1000); // GSAP cuenta en segundos y Lenis en milisegundos
 });
 gsap.ticker.lagSmoothing(0);
+
+/* ---------- 1 · MENÚ MÓVIL ----------
+   Seleccionar, escuchar y cambiar: abre y cierra el menú poniendo y quitando "hidden" */
+const botonMenu = document.querySelector("#boton-menu");
+const menu = document.querySelector("#menu");
+const enlacesMenu = document.querySelectorAll("#menu a");
+
+function cerrarMenu() {
+  menu.classList.add("hidden");
+  botonMenu.setAttribute("aria-expanded", "false");
+  botonMenu.textContent = "Menú";
+}
+
+botonMenu.addEventListener("click", function () {
+  menu.classList.toggle("hidden");
+
+  const estaAbierto = !menu.classList.contains("hidden");
+  botonMenu.setAttribute("aria-expanded", estaAbierto);
+  botonMenu.textContent = estaAbierto ? "Cerrar" : "Menú";
+});
+
+// Al pulsar un enlace, el menú se cierra (y Lenis baja suave hasta la sección)
+enlacesMenu.forEach(function (enlace) {
+  enlace.addEventListener("click", cerrarMenu);
+});
+
+// Con la tecla Escape también se cierra
+document.addEventListener("keydown", function (evento) {
+  if (evento.key === "Escape") {
+    cerrarMenu();
+  }
+});
 
 if (reducirMovimiento) {
   // Sin animaciones: quitamos la clase .js y la web se ve "normal"

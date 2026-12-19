@@ -51,21 +51,47 @@
   </head>
   <body class="bg-papel font-texto text-famicom antialiased">
     <!-- ================= CABECERA ================= -->
-    <header id="cabecera">
-      <a href="#inicio" class="font-pixel text-xs">Nintendo</a>
+    <header
+      id="cabecera"
+      class="fixed inset-x-0 top-0 z-40 bg-famicom/95 text-papel backdrop-blur"
+    >
+      <div
+        class="mx-auto flex max-w-6xl items-center justify-between px-5 py-4"
+      >
+        <!-- Logo: vuelve a la portada -->
+        <a href="#inicio" class="font-pixel text-xs text-mario md:text-sm">
+          Nintendo
+        </a>
 
-      <nav aria-label="Navegación principal">
-        <ul id="menu">
-          <li><a href="#origenes">Orígenes</a></li>
-          <li><a href="#nes">8 bits</a></li>
-          <li><a href="#gameboy">En el bolsillo</a></li>
-          <li><a href="#bits">16 y 64 bits</a></li>
-          <li><a href="#ds">Dos pantallas</a></li>
-          <li><a href="#wii">Otra forma</a></li>
-          <li><a href="#switch">Híbrida</a></li>
-          <li><a href="#continue">Continue</a></li>
-        </ul>
-      </nav>
+        <!-- Botón del menú: solo en móvil -->
+        <button
+          id="boton-menu"
+          type="button"
+          aria-expanded="false"
+          aria-controls="menu"
+          class="font-pixel rounded-sm border-2 border-papel px-3 py-2 text-[0.625rem] hover:border-mario hover:text-mario md:hidden"
+        >
+          Menú
+        </button>
+
+        <nav aria-label="Navegación principal">
+          <!-- En móvil: desplegable bajo la cabecera (empieza oculto).
+               En escritorio: fila de enlaces siempre visible. -->
+          <ul
+            id="menu"
+            class="absolute inset-x-0 top-full hidden space-y-1 bg-famicom px-5 pb-6 pt-2 md:static md:flex md:gap-6 md:space-y-0 md:bg-transparent md:p-0"
+          >
+            <li><a href="#origenes" class="enlace-menu">Orígenes</a></li>
+            <li><a href="#nes" class="enlace-menu">8 bits</a></li>
+            <li><a href="#gameboy" class="enlace-menu">En el bolsillo</a></li>
+            <li><a href="#bits" class="enlace-menu">16 y 64 bits</a></li>
+            <li><a href="#ds" class="enlace-menu">Dos pantallas</a></li>
+            <li><a href="#wii" class="enlace-menu">Otra forma</a></li>
+            <li><a href="#switch" class="enlace-menu">Híbrida</a></li>
+            <li><a href="#continue" class="enlace-menu">Continue</a></li>
+          </ul>
+        </nav>
+      </div>
     </header>
 
     <main>
