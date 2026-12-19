@@ -4,9 +4,45 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>Nintendo, una historia en consolas · 1889 — 2025</title>
+    <meta
+      name="description"
+      content="Más de 130 años de Nintendo en un scroll: de las cartas Hanafuda a Switch 2."
+    />
 
-    <!-- Nuestro CSS -->
+    <!-- Tipografías -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&family=Press+Start+2P&display=swap"
+      rel="stylesheet"
+    />
+
+    <!-- Nuestro CSS propio -->
     <link rel="stylesheet" href="css/styles.css" />
+
+    <!-- Tailwind desde el CDN -->
+    <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+
+    <!-- Sistema de diseño -->
+    <style type="text/tailwindcss">
+      @theme static {
+        /* Colores: cada uno con el nombre de lo que lo hizo famoso */
+        --color-mario: #e60012; /* Rojo Nintendo */
+        --color-famicom: #16171d; /* Negro, texto principal */
+        --color-hanafuda: #ede4d6; /* Crema de las cartas */
+        --color-dmg: #9bbb0e; /* Verde de la pantalla de Game Boy */
+        --color-joycon: #00c3e3; /* Azul neón de los Joy-Con */
+        --color-papel: #ffffff; /* Fondo */
+        --color-gris: #5c5f66; /* Texto secundario */
+
+        /* Tipografías: pixel para títulos y detalles, Poppins para el texto */
+        --font-pixel: "Press Start 2P", ui-monospace, monospace;
+        --font-texto: "Poppins", system-ui, sans-serif;
+      }
+    </style>
   </head>
-  <body></body>
+  <body class="bg-papel font-texto text-famicom antialiased">
+    <h1 class="font-pixel text-mario">Nintendo</h1>
+    <p class="text-gris">Prueba del sistema de diseño.</p>
+  </body>
 </html>

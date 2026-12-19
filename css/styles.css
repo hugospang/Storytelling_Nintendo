@@ -1,0 +1,19 @@
+/* =========================================================
+   Nintendo, una historia en consolas · CSS propio
+   ========================================================= */
+
+/* ---------- BASE: etiquetas generales ---------- */
+@layer base {
+  ::selection {
+    background: var(--color-mario);
+    color: var(--color-papel);
+  }
+
+  /* Foco visible en toda la web (enlaces, botones...) */
+  :focus-visible {
+    outline: 3px solid var(--color-joycon);
+    outline-offset: 3px;
+  }
+
+  /* OJO: sin "scroll-behavior: smooth". El scroll suave lo hará Lenis. */
+}
