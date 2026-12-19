@@ -2,6 +2,9 @@
    Nintendo, una historia en consolas · CSS propio
    ========================================================= */
 
+/* Mismo orden de capas que Tailwind */
+@layer theme, base, components, utilities;
+
 /* ---------- BASE: etiquetas generales ---------- */
 @layer base {
   ::selection {
@@ -9,7 +12,7 @@
     color: var(--color-papel);
   }
 
-  /* Foco visible en toda la web (enlaces, botones...) */
+  /* Foco visible en toda la web */
   :focus-visible {
     outline: 3px solid var(--color-joycon);
     outline-offset: 3px;
