@@ -25,6 +25,17 @@ gsap.ticker.add(function (tiempo) {
 });
 gsap.ticker.lagSmoothing(0);
 
+/* ---------- 0.1 · PANTALLA DE CARGA ----------
+   Bloqueamos el scroll hasta que la web (imágenes y tipografías) ha cargado */
+const cargaWeb = document.querySelector("#carga-web");
+lenis.stop();
+
+window.addEventListener("load", function () {
+  cargaWeb.classList.add("oculta");
+  lenis.start();
+  ScrollTrigger.refresh(); // recalcula posiciones con todo ya cargado
+});
+
 /* ---------- 1 · MENÚ MÓVIL ----------
    Seleccionar, escuchar y cambiar: abre y cierra el menú poniendo y quitando "hidden" */
 const botonMenu = document.querySelector("#boton-menu");
