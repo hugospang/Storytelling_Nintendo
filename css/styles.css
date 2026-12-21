@@ -265,6 +265,9 @@
       grid-row: 1 / -1;
       height: 80svh;
       align-self: center;
+      /* Más ancho que su columna: así las esquinas no se cortan al girar */
+      width: 124%;
+      margin-inline: -12%;
     }
     .nes-datos {
       grid-template-columns: 1fr;
@@ -448,15 +451,29 @@
   @media (min-width: 768px) {
     .wii-visor {
       height: 82svh;
+      width: 124%;
+      margin-inline: -12%;
     }
   }
 }
 
-/* ---------- COMPONENTS: 2017, Switch ---------- */
+/* ---------- COMPONENTS: 2017 y 2025, de Switch a Switch 2 ---------- */
 @layer components {
+  /* La misma idea que en 1990, con dos paneles: la tira mide el doble */
+  .duo-escena {
+    overflow: clip;
+  }
+  .js .duo-tira {
+    display: flex;
+    width: 200%;
+  }
+  .js .duo-panel {
+    width: 50%;
+    overflow: clip; /* nada asoma en el panel de al lado */
+  }
+
   /* Cada mitad del año tiene la forma de un mando */
   .mando {
-    grid-area: 1 / 1;
     padding: 0.35em 0.2em 0.3em 0.3em;
   }
   .mando-izquierdo {
@@ -466,40 +483,22 @@
     border-radius: 0 0.6em 0.6em 0;
   }
 
+  .js .switch-texto,
+  .js .switch2-texto {
+    grid-area: 1 / 1; /* todos en el mismo hueco */
+  }
   .js .switch-texto {
-    grid-area: 1 / 1;
     align-self: center;
   }
-  /* Márgenes negativos: más lienzo para que la consola no se corte al girar */
-  .switch-visor {
-    width: auto;
-    height: 46svh;
-    margin: -3svh -1.25rem;
-  }
-  @media (min-width: 768px) {
-    .switch-visor {
-      height: 68svh;
-      margin-block: -6svh;
-    }
-  }
-}
 
-/* ---------- COMPONENTS: 2025, Switch 2 ---------- */
-@layer components {
-  .js .switch2-texto {
-    grid-area: 1 / 1;
-  }
-  /* A todo el ancho y con márgenes negativos: es la consola más grande */
-  .switch2-visor {
-    width: 100vw;
-    height: 46svh;
-    margin-block: -3svh;
-  }
-  @media (min-width: 768px) {
-    .switch2-visor {
-      height: 70svh;
-      margin-block: -8svh;
-    }
+  /* flex: 1 le da todo el alto que dejan libre el año y el texto.
+     Así la consola tiene su propio hueco y nunca pisa las letras. */
+  .duo-visor {
+    flex: 1;
+    align-self: stretch;
+    width: auto;
+    min-height: 40svh;
+    margin-inline: -1.25rem;
   }
 }
 
