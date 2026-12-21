@@ -391,7 +391,7 @@ function animarPagina() {
       angulo: 0,
       duration: 1,
       onUpdate: function () {
-        visorGb.cameraOrbit = giroGb.angulo + "deg 90deg 85%";
+        visorGb.cameraOrbit = giroGb.angulo + "deg 90deg 110%";
       },
     })
     // Zoom hacia la pantalla (transformOrigin: el punto que se queda quieto)
@@ -399,11 +399,11 @@ function animarPagina() {
     .to(
       ".gb-visor",
       {
-        scale: 9,
-        transformOrigin: "50% 27%",
+        scale: 11.5,
+        transformOrigin: "50% 31%",
         // y baja un poco, para que la pantalla quede en el centro
         y: function () {
-          return window.innerHeight * 0.14;
+          return window.innerHeight * 0.15;
         },
         duration: 1.2,
         ease: "power2.in",
