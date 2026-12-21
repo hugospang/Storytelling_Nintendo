@@ -158,7 +158,7 @@
           </ul>
         </nav>
       </div>
-      <!-- Barra de progreso: avanza a saltos, como en 8 bits -->
+      <!-- Barra de progreso: se coloca debajo del año que se ve en pantalla -->
       <div class="barra-progreso" aria-hidden="true"></div>
     </header>
 
@@ -759,6 +759,7 @@
                   alt="Nintendo 64 de color gris oscuro"
                   camera-orbit="-40deg 65deg 100%"
                   min-camera-orbit="auto auto 50%"
+                  max-camera-orbit="auto auto 130%"
                   interaction-prompt="none"
                 >
                   <div slot="progress-bar" class="visor-carga">
@@ -1355,59 +1356,87 @@
         <span class="franja-color bg-mario"></span>
       </div>
 
-      <div
-        class="mx-auto grid max-w-6xl gap-12 px-5 pt-16 pb-12 md:grid-cols-2 lg:grid-cols-4"
-      >
-        <div class="md:col-span-2">
-          <a href="#inicio" class="enlace-logo inline-block">
-            <img
-              src="img/nintendo_logo_blanco.png"
-              alt="Nintendo: volver a la portada"
-              width="640"
-              height="160"
-              class="h-14 w-auto md:h-20"
-            />
-          </a>
-          <p class="mt-8 font-pixel text-lg leading-relaxed md:text-2xl">
-            Gracias por jugar
-          </p>
-          <p class="mt-4 max-w-sm">
-            136 años de Nintendo, de las cartas Hanafuda a la Switch 2,
-            contados con el scroll.
-          </p>
+      <div class="mx-auto max-w-6xl px-5 py-6 text-sm">
+        <!-- Arriba: logo y años -->
+        <div
+          class="flex flex-col gap-4 lg:flex-row lg:items-center lg:justify-between"
+        >
+          <div class="flex flex-wrap items-center gap-x-5 gap-y-3">
+            <a href="#inicio" class="enlace-logo">
+              <img
+                src="img/nintendo_logo_blanco.png"
+                alt="Nintendo: volver a la portada"
+                width="640"
+                height="160"
+                class="h-8 w-auto"
+              />
+            </a>
+            <p class="font-pixel text-xs">Gracias por jugar</p>
+          </div>
+          <nav aria-label="Años, pie de página">
+            <ul class="flex flex-wrap gap-x-5">
+              <li>
+                <a href="#origenes" class="enlace-menu"
+                  >1889 <span class="sr-only">Las cartas</span></a
+                >
+              </li>
+              <li>
+                <a href="#gamewatch" class="enlace-menu"
+                  >1980 <span class="sr-only">Game &amp; Watch</span></a
+                >
+              </li>
+              <li>
+                <a href="#nes" class="enlace-menu"
+                  >1983 <span class="sr-only">NES</span></a
+                >
+              </li>
+              <li>
+                <a href="#gameboy" class="enlace-menu"
+                  >1989 <span class="sr-only">En el bolsillo</span></a
+                >
+              </li>
+              <li>
+                <a href="#bits" class="enlace-menu"
+                  >1990 <span class="sr-only">Más potencia</span></a
+                >
+              </li>
+              <li>
+                <a href="#ds" class="enlace-menu"
+                  >2004 <span class="sr-only">Dos pantallas</span></a
+                >
+              </li>
+              <li>
+                <a href="#wii" class="enlace-menu"
+                  >2006 <span class="sr-only">Wii</span></a
+                >
+              </li>
+              <li>
+                <a href="#switch" class="enlace-menu"
+                  >2017 <span class="sr-only">Switch</span></a
+                >
+              </li>
+              <li>
+                <a href="#switch2" class="enlace-menu"
+                  >2025 <span class="sr-only">Switch 2</span></a
+                >
+              </li>
+            </ul>
+          </nav>
         </div>
 
-        <nav aria-labelledby="pie-historia">
-          <h2 id="pie-historia" class="font-pixel text-sm">La historia</h2>
-          <ul class="mt-4">
-              <li><a href="#origenes" class="enlace-menu">1889 · Las cartas</a></li>
-              <li><a href="#gamewatch" class="enlace-menu">1980 · Game &amp; Watch</a></li>
-              <li><a href="#nes" class="enlace-menu">1983 · NES</a></li>
-              <li><a href="#gameboy" class="enlace-menu">1989 · En el bolsillo</a></li>
-              <li><a href="#bits" class="enlace-menu">1990 · Más potencia</a></li>
-              <li><a href="#ds" class="enlace-menu">2004 · Dos pantallas</a></li>
-              <li><a href="#wii" class="enlace-menu">2006 · Wii</a></li>
-              <li><a href="#switch" class="enlace-menu">2017 · Switch</a></li>
-              <li><a href="#switch2" class="enlace-menu">2025 · Switch 2</a></li>
-              <li><a href="#continue" class="enlace-menu">Continue?</a></li>
-          </ul>
-        </nav>
-
-        <div>
-          <h2 class="font-pixel text-sm">El proyecto</h2>
-          <ul class="mt-6 grid gap-3 text-sm">
-            <li class="font-semibold">Hugo Spangenberg</li>
-            <li class="font-semibold">José María Cancho</li>
-            <li>Maquetación web con hojas de estilo</li>
-            <li>UDIT · Curso 2026/27</li>
-            <li>
-              <a
-                href="https://github.com/hugospang/Storytelling_Nintendo"
-                class="enlace-menu"
-                >Ver el código en GitHub</a
-              >
-            </li>
-          </ul>
+        <!-- Abajo: quiénes somos y el proyecto -->
+        <div
+          class="mt-4 flex flex-col gap-1 border-t-2 border-ladrillo pt-3 lg:flex-row lg:items-center lg:justify-between"
+        >
+          <p class="font-semibold">Hugo Spangenberg y José María Cancho</p>
+          <p>
+            Maquetación web con hojas de estilo · UDIT 2026/27 ·
+            <a
+              href="https://github.com/hugospang/Storytelling_Nintendo"
+              class="enlace-menu"
+              >Código en GitHub</a
+            >
+          </p>
         </div>
       </div>
     </footer>

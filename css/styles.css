@@ -61,14 +61,14 @@
     opacity: 0.8;
   }
 
-  /* ---- Barra de progreso: pegada al borde de abajo de la cabecera ---- */
+  /* ---- Barra de progreso: el JavaScript la lleva debajo del año actual ---- */
   .barra-progreso {
     position: absolute;
-    inset: auto 0 0 0;
+    bottom: 0;
+    left: 0;
+    width: 0;
     height: 4px;
     background: var(--color-papel);
-    transform-origin: 0 50%;
-    transform: scaleX(0);
   }
 
   /* ---- Pantalla de carga: solo si hay JavaScript ---- */
@@ -388,6 +388,8 @@
 
   .bits-visor {
     height: 44svh;
+    width: auto;
+    margin-inline: -1.25rem; /* de lado a lado de la pantalla */
   }
   @media (min-width: 768px) {
     /* La consola se lleva más sitio que el texto */
@@ -399,6 +401,12 @@
       /* Más ancho que su columna: así las esquinas no se cortan al girar */
       width: 124%;
       margin-inline: -12%;
+    }
+  }
+  @media (min-width: 1280px) {
+    /* La Nintendo 64 aprovecha también el margen que sobra a la derecha */
+    #n64-3d {
+      width: calc(124% + max(0px, (100vw - 72rem) / 2 - 5rem));
     }
   }
 }
@@ -581,7 +589,7 @@
 @layer components {
   .franja {
     display: flex;
-    height: 1.5rem;
+    height: 0.75rem;
   }
   .franja-color {
     flex: 1; /* todos los colores ocupan lo mismo */
@@ -590,12 +598,6 @@
   /* Sobre el rojo, el foco se marca en blanco, como en la cabecera */
   #pie :focus-visible {
     outline-color: var(--color-papel);
-  }
-
-  @media (min-width: 768px) {
-    .franja {
-      height: 2.5rem;
-    }
   }
 }
 

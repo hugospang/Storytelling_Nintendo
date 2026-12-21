@@ -138,19 +138,7 @@ if (reducirMovimiento) {
 }
 
 function animarPagina() {
-  /* ---------- 2 · BARRA DE PROGRESO: scrub de toda la página ----------
-     Con steps() avanza a saltos en lugar de suave */
-  gsap.to(".barra-progreso", {
-    scaleX: 1,
-    ease: "steps(40)",
-    scrollTrigger: {
-      start: 0, // desde arriba del todo
-      end: "max", // hasta abajo del todo
-      scrub: 0.3,
-    },
-  });
-
-  /* ---------- 3 · INTRO: se enciende la tele ----------
+  /* ---------- 2 · INTRO: se enciende la tele ----------
      Timeline en pausa: la lanza empezar() cuando termina la carga */
   gsap.set(".portada", { clipPath: "inset(49.8% 0% 49.8% 0%)" }); // apagada hasta que empiece
 
@@ -174,7 +162,7 @@ function animarPagina() {
     .from(".portada .linea-texto", { yPercent: 110, stagger: 0.12 }, "<")
     .from(".portada-sub", { autoAlpha: 0, y: 20, stagger: 0.15 }, "-=0.4");
 
-  /* ---------- 4 · PORTADA: pin + scrub ----------
+  /* ---------- 3 · PORTADA: pin + scrub ----------
      El logo da una vuelta mientras bajas. GSAP cambia un número (el ángulo) y
      en cada paso se lo damos a la cámara del modelo. */
   const giroLogo = { angulo: 0 };
@@ -216,7 +204,7 @@ function animarPagina() {
     )
     .to(".portada", { backgroundColor: "#ede4d6", duration: 0.5 }, 0.5);
 
-  /* ---------- 5 · 1889, LAS CARTAS: pin + scrub ----------
+  /* ---------- 4 · 1889, LAS CARTAS: pin + scrub ----------
      La baraja empieza junta y boca abajo. Se reparte y cada carta se da la
      vuelta: se estrecha (scaleX: 0), quitamos el dorso y se vuelve a abrir. */
   gsap.set(".paso", { autoAlpha: 0 });
@@ -263,7 +251,7 @@ function animarPagina() {
     // Una pausa para leer antes de soltar la sección
     .to({}, { duration: 0.8 });
 
-  /* ---------- 6 · 1980, GAME & WATCH: pin + scrub ----------
+  /* ---------- 5 · 1980, GAME & WATCH: pin + scrub ----------
      La bola no se desplaza: encendemos un segmento y apagamos el anterior */
   const visorGw = document.querySelector("#gw-3d");
   const giroGw = { angulo: -40 };
@@ -322,7 +310,7 @@ function animarPagina() {
       .set(bolas[posicion], { opacity: 0.12 }, 0.1 + (paso + 1) * 0.33);
   });
 
-  /* ---------- 7 · 1983, NES: pin + scrub ----------
+  /* ---------- 6 · 1983, NES: pin + scrub ----------
      Empieza a oscuras con el "game over". Se hace la luz, aparece la consola,
      gira 360 grados y van entrando los datos. */
   const visorNes = document.querySelector("#nes-3d");
@@ -379,7 +367,7 @@ function animarPagina() {
     // Una pausa para leer antes de soltar la sección
     .to({}, { duration: 0.6 });
 
-  /* ---------- 8 · 1989, EN EL BOLSILLO: pin + scrub ----------
+  /* ---------- 7 · 1989, EN EL BOLSILLO: pin + scrub ----------
      Zoom a la pantalla de la Game Boy. Cuando el verde lo llena todo,
      enseñamos .gb-pantalla y empiezan a caer las piezas. */
   const visorGb = document.querySelector("#gb-3d");
@@ -456,7 +444,7 @@ function animarPagina() {
     });
   });
 
-  /* ---------- 9 · 1990, MÁS POTENCIA: scroll horizontal ----------
+  /* ---------- 8 · 1990, MÁS POTENCIA: scroll horizontal ----------
      La escena se queda fija y movemos la tira hacia la izquierda.
      xPercent es un % del ancho de la tira: un panel es un tercio. */
   const consolasBits = gsap.utils.toArray(".bits-visor");
@@ -492,13 +480,23 @@ function animarPagina() {
     // La pausa de GameCube, antes de soltar la sección
     .to({}, { duration: 0.8 }, 3.6);
 
+  // La Nintendo 64 es muy ancha: se acerca todo lo que deja su hueco (de 100 a
+  // 82) y en los huecos altos y estrechos se aleja un poco para no cortarse
+  const distanciaN64 = function (visor) {
+    const proporcion = visor.clientWidth / visor.clientHeight;
+    return proporcion < 1
+      ? 106
+      : gsap.utils.clamp(82, 100, 107 / proporcion);
+  };
+
   consolasBits.forEach(function (visor, i) {
     const giro = { angulo: -35 };
     // Momento en el que su panel ya está quieto en pantalla
     const llegada = i * 1.8;
 
     const girar = function () {
-      colocarCamara(visor, giro.angulo, 65, 100);
+      const distancia = visor.id === "n64-3d" ? distanciaN64(visor) : 100;
+      colocarCamara(visor, giro.angulo, 65, distancia);
     };
 
     // Las que vienen de fuera dan casi una vuelta mientras entran
@@ -519,7 +517,7 @@ function animarPagina() {
     );
   });
 
-  /* ---------- 10 · 2004, DOS PANTALLAS: pin + scrub ----------
+  /* ---------- 9 · 2004, DOS PANTALLAS: pin + scrub ----------
      La DS gira hasta quedar de espaldas. Ahí la cambiamos por la 3DS,
      que termina la vuelta. El ojo lo ve como una transformación. */
   const visorDs = document.querySelector("#ds-3d");
@@ -582,7 +580,7 @@ function animarPagina() {
     .from(".ds-copia.text-joycon", { x: 24, duration: 0.7 }, 1.8)
     .to(giro3ds, { angulo: 25, duration: 0.8, onUpdate: girar3ds }, 2.25);
 
-  /* ---------- 11 · 2006, WII: pin + scrub ----------
+  /* ---------- 10 · 2006, WII: pin + scrub ----------
      Cada texto entra con el gesto de un golpe de tenis: gira desde abajo,
      se pasa un poco y vuelve. La consola y sus mandos giran a la vez. */
   const visorWii = document.querySelector("#wii-3d");
@@ -658,7 +656,7 @@ function animarPagina() {
     .to(visorWii, { scale: 0, duration: 0.6, ease: "back.in(1.4)" }, 4.5)
     .to({}, { duration: 1.2 }); // el resto es la transición a 2017
 
-  /* ---------- 11.1 · DE WII A SWITCH: el azul se convierte en un mando ----------
+  /* ---------- 10.1 · DE WII A SWITCH: el azul se convierte en un mando ----------
      La pantalla azul se recorta hasta quedar justo encima del mando del "20" */
   const escenaWii = document.querySelector(".wii-escena");
   const mandoAzul = document.querySelector("#switch-titulo .mando-izquierdo");
@@ -707,7 +705,7 @@ function animarPagina() {
       0.55,
     );
 
-  /* ---------- 12 · 2017 y 2025, DE SWITCH A SWITCH 2: scroll horizontal ----------
+  /* ---------- 11 · 2017 y 2025, DE SWITCH A SWITCH 2: scroll horizontal ----------
      Una sola timeline: Switch, la tira se mueve de lado y Switch 2 */
   const visorSwitch = document.querySelector("#switch-3d");
   const visorSwitch2 = document.querySelector("#switch2-3d");
@@ -918,7 +916,7 @@ function animarPagina() {
       });
     });
 
-   /* ---------- 13 · CONTINUE?: scrub sin pin ----------
+  /* ---------- 12 · CONTINUE?: scrub sin pin ----------
      La línea crece con el scroll y enciende cada consola al llegar a ella */
   const pasosHistoria = gsap.utils.toArray(".historia-paso");
 
@@ -962,7 +960,7 @@ function animarPagina() {
     },
   });
 
-  /* ---------- 14 · PIE: toggleActions + stagger ----------
+  /* ---------- 13 · PIE: toggleActions + stagger ----------
      Los colores de la franja suben uno detrás de otro */
   gsap.from(".franja-color", {
     scaleY: 0,
@@ -978,7 +976,83 @@ function animarPagina() {
     },
   });
 
-  /* ---------- 14 · TEXTOS QUE APARECEN: toggleActions ----------
+  /* ---------- 14 · BARRA DE PROGRESO: sigue al año que se ve ----------
+     Cada enlace del menú tiene su aviso: al llegar a su sección, la barra
+     se coloca debajo de su año. Va al final porque necesita que las
+     secciones fijas ya estén creadas. */
+  const barra = document.querySelector(".barra-progreso");
+  let anoActual = -1; // -1 = portada, todavía no hay año
+  const avisos = [];
+
+  const colocarBarra = function () {
+    const enlace = enlacesMenu[Math.max(anoActual, 0)];
+    // Con el botón "Menú" a la vista (móvil y tablet) los años no se ven
+    const hayBoton = botonMenu.offsetWidth > 0;
+    let x = 0;
+    let ancho = 0;
+
+    if (hayBoton) {
+      // La barra se llena por partes: una por cada año
+      const total = document.documentElement.clientWidth;
+      ancho = (total * (anoActual + 1)) / enlacesMenu.length;
+    } else {
+      const caja = enlace.getBoundingClientRect();
+      x = caja.left;
+      ancho = anoActual < 0 ? 0 : caja.width;
+    }
+
+    gsap.to(barra, {
+      x: x,
+      width: ancho,
+      duration: 0.5,
+      ease: "power3.out",
+      overwrite: true,
+    });
+  };
+
+  // El año actual es el último cuyo aviso ya hemos pasado
+  const marcarAno = function () {
+    anoActual = -1;
+    avisos.forEach(function (aviso, i) {
+      if (window.scrollY >= aviso.start) {
+        anoActual = i;
+      }
+    });
+    enlacesMenu.forEach(function (enlace, i) {
+      if (i === anoActual) {
+        enlace.setAttribute("aria-current", "true");
+      } else {
+        enlace.removeAttribute("aria-current");
+      }
+    });
+    colocarBarra();
+  };
+
+  enlacesMenu.forEach(function (enlace, i) {
+    const nombre = enlace.getAttribute("href").replace("#", "");
+    const esSwitch = nombre === "switch" || nombre === "switch2";
+
+    avisos.push(
+      ScrollTrigger.create({
+        trigger: "#" + nombre,
+        // Las dos Switch comparten escena: su año cambia media pantalla antes
+        // de su etiqueta. Las demás, al ocupar media pantalla.
+        start: function () {
+          return esSwitch
+            ? duo.scrollTrigger.labelToScroll(nombre) - window.innerHeight / 2
+            : "top center";
+        },
+        end: "max",
+        onEnter: marcarAno,
+        onLeaveBack: marcarAno,
+      }),
+    );
+  });
+
+  // Si cambia el tamaño de la ventana, los años se mueven y la barra también
+  ScrollTrigger.addEventListener("refresh", marcarAno);
+
+  /* ---------- 15 · TEXTOS QUE APARECEN: toggleActions ----------
      Cualquier elemento con la clase .aparecer entra al verse en pantalla */
   gsap.utils.toArray(".aparecer").forEach(function (elemento) {
     gsap.from(elemento, {
