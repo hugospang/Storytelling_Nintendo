@@ -441,6 +441,67 @@ function animarPagina() {
     });
   });
 
+  /* ---------- 9 · 1990, MÁS POTENCIA: scroll horizontal ----------
+     La escena se queda fija y movemos la tira hacia la izquierda.
+     xPercent es un % del ancho de la tira: un panel es un tercio. */
+  const consolasBits = gsap.utils.toArray(".bits-visor");
+  const monedas = gsap.utils.toArray(".bits-moneda");
+
+  // Las tres consolas se descargan al acercarnos, aunque dos aún no se vean
+  ScrollTrigger.create({
+    trigger: "#bits",
+    start: "top bottom",
+    onEnter: function () {
+      consolasBits.forEach(function (visor) {
+        visor.loading = "eager";
+      });
+    },
+  });
+
+  const bits = gsap.timeline({
+    defaults: { duration: 1, ease: "power1.inOut" },
+    scrollTrigger: {
+      trigger: ".bits-escena",
+      start: "top top",
+      end: "+=400%",
+      pin: true,
+      scrub: 1,
+      markers: verMarcadores,
+    },
+  });
+
+  bits
+    // Pausa en Super Nintendo y pasamos a Nintendo 64
+    .to(".bits-tira", { xPercent: -100 / 3 }, 0.8)
+    // Pausa en Nintendo 64 y pasamos a GameCube
+    .to(".bits-tira", { xPercent: -200 / 3 }, 2.6)
+    // La pausa de GameCube, antes de soltar la sección
+    .to({}, { duration: 0.8 }, 3.6);
+
+  // Cada moneda gira sobre sí misma cuando llega su panel, como en los juegos
+  monedas.forEach(function (moneda, i) {
+    bits.from(moneda, { scaleX: 0, duration: 0.5, ease: "none" }, i * 1.8);
+  });
+
+  // Cada consola gira mientras su panel cruza la pantalla
+  consolasBits.forEach(function (visor, i) {
+    const giro = { angulo: -40 };
+
+    bits.to(
+      giro,
+      {
+        angulo: 40,
+        duration: 2.2,
+        ease: "none",
+        onUpdate: function () {
+          visor.cameraOrbit = giro.angulo + "deg 65deg 110%";
+        },
+      },
+      // La primera empieza en 0; las demás, cuando asoman
+      Math.max(0, i * 1.8 - 0.8),
+    );
+  });
+
   /* ---------- 9 · TEXTOS QUE APARECEN: toggleActions ----------
      Cualquier elemento con la clase .aparecer entra al verse en pantalla */
   gsap.utils.toArray(".aparecer").forEach(function (elemento) {
