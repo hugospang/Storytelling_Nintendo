@@ -502,7 +502,98 @@ function animarPagina() {
     );
   });
 
-  /* ---------- 9 · TEXTOS QUE APARECEN: toggleActions ----------
+  /* ---------- 10 · 2004, DOS PANTALLAS: tapa, lápiz y 3D ---------- */
+  const visorDs = document.querySelector("#ds-3d");
+  const visor3ds = document.querySelector("#tresds-3d");
+  const giroDs = { angulo: -40 };
+  const giro3ds = { angulo: 30 };
+
+  // La pantalla de arriba se abre como una tapa mientras llega la sección
+  gsap.from(".ds-arriba", {
+    rotationX: -100,
+    transformPerspective: 1200,
+    transformOrigin: "50% 100%",
+    ease: "none",
+    scrollTrigger: {
+      trigger: "#ds",
+      start: "top 70%",
+      end: "top top",
+      scrub: 1,
+      markers: verMarcadores,
+    },
+  });
+
+  // El trazo mide 1 (pathLength) y empieza escondido
+  gsap.set(".ds-estrella", {
+    strokeDasharray: "1 2",
+    strokeDashoffset: 1,
+    fillOpacity: 0,
+  });
+
+  const dosPantallas = gsap.timeline({
+    defaults: { duration: 0.4, ease: "none" },
+    scrollTrigger: {
+      trigger: ".ds-escena",
+      start: "top top",
+      end: "+=350%",
+      pin: true,
+      scrub: 1,
+      markers: verMarcadores,
+    },
+  });
+
+  dosPantallas
+    .to(giroDs, {
+      angulo: 25,
+      duration: 2.2,
+      onUpdate: function () {
+        visorDs.cameraOrbit = giroDs.angulo + "deg 70deg 105%";
+      },
+    })
+    .to(".ds-estrella", { strokeDashoffset: 0, duration: 1.5 }, 0.1);
+
+  // El lápiz va de punta en punta. Las cinco líneas miden lo mismo,
+  // así que cada una dura una quinta parte del trazo (1.5 / 5 = 0.3)
+  const puntas = [
+    { x: 76.5, y: 88.4 },
+    { x: 7.2, y: 38.1 },
+    { x: 92.8, y: 38.1 },
+    { x: 23.5, y: 88.4 },
+    { x: 50, y: 7 },
+  ];
+  puntas.forEach(function (punta, i) {
+    dosPantallas.to(
+      ".ds-lapiz",
+      { x: punta.x, y: punta.y, duration: 0.3 },
+      0.1 + i * 0.3,
+    );
+  });
+
+  dosPantallas
+    .to(".ds-estrella", { fillOpacity: 1, duration: 0.2 }, 1.6)
+    // Cambio de partida: sale la DS y entra la 3DS
+    .to(".ds-uno", { autoAlpha: 0 }, 2.2)
+    .from(".ds-dos", { autoAlpha: 0 }, 2.5)
+    // La roja y la azul se juntan: aparece el efecto 3D
+    .from(".tres-d-copia.text-mario", { x: -40, duration: 1 }, 2.6)
+    .from(".tres-d-copia.text-joycon", { x: 40, duration: 1 }, 2.6)
+    // La consola crece hasta salirse de la pantalla
+    .fromTo(visor3ds, { scale: 0.5 }, { scale: 1, duration: 1.2 }, 2.6)
+    .to(
+      giro3ds,
+      {
+        angulo: -25,
+        duration: 1.4,
+        onUpdate: function () {
+          visor3ds.cameraOrbit = giro3ds.angulo + "deg 70deg 85%";
+        },
+      },
+      2.6,
+    )
+    // Una pausa para leer antes de soltar la sección
+    .to({}, { duration: 0.4 });
+
+  /* ---------- 11 · TEXTOS QUE APARECEN: toggleActions ----------
      Cualquier elemento con la clase .aparecer entra al verse en pantalla */
   gsap.utils.toArray(".aparecer").forEach(function (elemento) {
     gsap.from(elemento, {

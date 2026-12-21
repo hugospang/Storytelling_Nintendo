@@ -74,7 +74,7 @@
     <!-- ================= CABECERA ================= -->
     <header
       id="cabecera"
-      class="fixed inset-x-0 top-0 z-40 bg-famicom text-papel"
+      class="fixed inset-x-0 top-0 z-40 border-b-4 border-famicom bg-famicom text-papel"
     >
       <div
         class="mx-auto flex max-w-6xl items-center justify-between px-5 py-4"
@@ -841,21 +841,118 @@
       </section>
 
       <!-- ================= 2004 · DOS PANTALLAS ================= -->
-      <section
-        id="ds"
-        aria-labelledby="ds-titulo"
-        class="flex min-h-screen flex-col justify-center bg-papel px-5 py-24"
-      >
-        <div class="mx-auto w-full max-w-6xl">
-          <h2
-            id="ds-titulo"
-            class="aparecer font-pixel text-5xl leading-none sm:text-6xl lg:text-8xl"
-          >
-            2004<span class="sr-only">: dos pantallas</span>
-          </h2>
-          <p class="aparecer mt-6 max-w-xl text-lg md:text-2xl">
-            Nintendo DS, la pantalla táctil y 3DS.
-          </p>
+      <section id="ds" aria-labelledby="ds-titulo" class="bg-mario">
+        <!-- La página se convierte en una DS: dos pantallas y una bisagra.
+             En cada pantalla hay dos capas: primero la DS y después la 3DS -->
+        <div class="ds-escena">
+          <div class="ds-pantalla ds-arriba bg-papel">
+            <div class="ds-capa ds-uno">
+              <h2
+                id="ds-titulo"
+                class="font-pixel text-5xl leading-none sm:text-6xl lg:text-8xl"
+              >
+                2004<span class="sr-only">: dos pantallas</span>
+              </h2>
+              <model-viewer
+                id="ds-3d"
+                class="visor ds-visor"
+                src="models/nintendo_ds.glb"
+                alt="Nintendo DS abierta, con sus dos pantallas"
+                camera-orbit="-40deg 70deg 105%"
+                interaction-prompt="none"
+              >
+                <div slot="progress-bar" class="visor-carga">
+                  <p class="font-pixel text-xs">
+                    <span class="visor-porcentaje">0</span> %
+                  </p>
+                  <div class="carga-barra">
+                    <span class="visor-relleno carga-relleno"></span>
+                  </div>
+                </div>
+              </model-viewer>
+            </div>
+            <div class="ds-capa ds-dos">
+              <!-- Tres copias de 3D: al juntarse la roja y la azul, se ve el negro -->
+              <p
+                class="tres-d font-pixel text-6xl leading-none sm:text-7xl lg:text-9xl"
+              >
+                <span class="tres-d-copia text-mario" aria-hidden="true">3D</span>
+                <span class="tres-d-copia text-joycon" aria-hidden="true"
+                  >3D</span
+                >
+                <span class="relative">3D</span>
+              </p>
+              <model-viewer
+                id="tresds-3d"
+                class="visor ds-visor"
+                src="models/nintendo_3ds_xl.glb"
+                alt="Nintendo 3DS XL abierta"
+                camera-orbit="30deg 70deg 85%"
+                min-camera-orbit="auto auto 50%"
+                interaction-prompt="none"
+              >
+                <div slot="progress-bar" class="visor-carga">
+                  <p class="font-pixel text-xs">
+                    <span class="visor-porcentaje">0</span> %
+                  </p>
+                  <div class="carga-barra">
+                    <span class="visor-relleno carga-relleno"></span>
+                  </div>
+                </div>
+              </model-viewer>
+            </div>
+          </div>
+
+          <div class="ds-bisagra" aria-hidden="true"></div>
+
+          <div class="ds-pantalla ds-abajo">
+            <div class="ds-capa ds-uno">
+              <p class="max-w-lg md:text-xl lg:text-2xl">
+                <strong>Nintendo DS.</strong> Una pantalla para mirar y otra
+                para tocar. Ahora también se juega dibujando.
+                <strong class="block pt-2"
+                  >154 millones de consolas vendidas.</strong
+                >
+              </p>
+              <!-- Una estrella de un solo trazo: cinco líneas rectas -->
+              <svg class="ds-dibujo" viewBox="0 0 100 100" aria-hidden="true">
+                <polygon
+                  class="ds-estrella fill-moneda stroke-famicom"
+                  points="50,7 76.5,88.4 7.2,38.1 92.8,38.1 23.5,88.4"
+                  pathLength="1"
+                  stroke-width="3"
+                  stroke-linejoin="round"
+                />
+                <!-- El lápiz: su punta está en el 0,0 del grupo -->
+                <g class="ds-lapiz" transform="translate(50 7)">
+                  <g transform="rotate(35)">
+                    <polygon class="fill-gris" points="0,0 -4,-10 4,-10" />
+                    <rect
+                      class="fill-joycon"
+                      x="-4"
+                      y="-46"
+                      width="8"
+                      height="36"
+                      rx="2"
+                    />
+                  </g>
+                </g>
+              </svg>
+            </div>
+            <div class="ds-capa ds-dos">
+              <div class="max-w-2xl">
+                <h3
+                  class="font-pixel text-2xl leading-none sm:text-4xl lg:text-5xl"
+                >
+                  2011
+                </h3>
+                <p class="mt-4 md:text-xl lg:text-2xl">
+                  <strong>Nintendo 3DS.</strong> La imagen sale de la pantalla,
+                  y sin ponerse gafas. Un año después crece con el modelo XL.
+                </p>
+              </div>
+            </div>
+          </div>
         </div>
       </section>
 
