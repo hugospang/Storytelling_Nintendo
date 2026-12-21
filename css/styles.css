@@ -31,7 +31,6 @@
     padding-block: 0.5rem;
     font-size: 0.875rem;
     font-weight: 600;
-    transition: color 0.3s ease;
   }
   .enlace-menu::after {
     content: "";
@@ -40,14 +39,10 @@
     bottom: 0.25rem;
     width: 0;
     height: 2px;
-    background: var(--color-moneda);
+    background: currentColor;
     transition:
       width 0.3s ease,
       left 0.3s ease;
-  }
-  .enlace-menu:hover,
-  .enlace-menu:focus-visible {
-    color: var(--color-moneda);
   }
   .enlace-menu:hover::after,
   .enlace-menu:focus-visible::after {
@@ -55,12 +50,23 @@
     width: 100%;
   }
 
+  /* Sobre el rojo, el foco se marca en blanco */
+  #cabecera :focus-visible {
+    outline-color: var(--color-papel);
+  }
+  .enlace-logo {
+    transition: opacity 0.3s ease;
+  }
+  .enlace-logo:hover {
+    opacity: 0.8;
+  }
+
   /* ---- Barra de progreso: pegada al borde de abajo de la cabecera ---- */
   .barra-progreso {
     position: absolute;
     inset: auto 0 0 0;
     height: 4px;
-    background: var(--color-mario);
+    background: var(--color-papel);
     transform-origin: 0 50%;
     transform: scaleX(0);
   }
@@ -465,7 +471,7 @@
 /* ---------- MOVIMIENTO REDUCIDO ----------
    Fuera de capas para que gane a todo lo anterior. */
 @media (prefers-reduced-motion: reduce) {
-  .enlace-menu,
+  .enlace-logo,
   .enlace-menu::after,
   .carga-web,
   .carga-relleno {
