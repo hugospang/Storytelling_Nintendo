@@ -905,16 +905,18 @@ function animarPagina() {
   // Todo empieza 1.2 más tarde: antes, el azul de la Wii termina de encogerse
   duo.shiftChildren(1.2, true);
 
-  // Las dos consolas comparten escena: sus enlaces van a su etiqueta
-  ["switch", "switch2"].forEach(function (nombre) {
-    document
-      .querySelector('#menu a[href="#' + nombre + '"]')
-      .addEventListener("click", function (evento) {
+  // Las dos consolas comparten escena: sus enlaces (menú y pie) van a su etiqueta
+  document
+    .querySelectorAll('a[href="#switch"], a[href="#switch2"]')
+    .forEach(function (enlace) {
+      const nombre = enlace.getAttribute("href").replace("#", "");
+
+      enlace.addEventListener("click", function (evento) {
         evento.preventDefault();
         evento.stopPropagation(); // que Lenis no busque la sección por su cuenta
         lenis.scrollTo(duo.scrollTrigger.labelToScroll(nombre));
       });
-  });
+    });
 
    /* ---------- 13 · CONTINUE?: scrub sin pin ----------
      La línea crece con el scroll y enciende cada consola al llegar a ella */
@@ -955,6 +957,22 @@ function animarPagina() {
     scrollTrigger: {
       trigger: ".historia",
       start: "bottom 75%",
+      toggleActions: "play none none reverse",
+      markers: verMarcadores,
+    },
+  });
+
+  /* ---------- 14 · PIE: toggleActions + stagger ----------
+     Los colores de la franja suben uno detrás de otro */
+  gsap.from(".franja-color", {
+    scaleY: 0,
+    transformOrigin: "50% 100%",
+    duration: 0.5,
+    ease: "power3.out",
+    stagger: 0.08,
+    scrollTrigger: {
+      trigger: "#pie",
+      start: "top 90%",
       toggleActions: "play none none reverse",
       markers: verMarcadores,
     },

@@ -577,6 +577,28 @@
   }
 }
 
+/* ---------- COMPONENTS: pie ---------- */
+@layer components {
+  .franja {
+    display: flex;
+    height: 1.5rem;
+  }
+  .franja-color {
+    flex: 1; /* todos los colores ocupan lo mismo */
+  }
+
+  /* Sobre el rojo, el foco se marca en blanco, como en la cabecera */
+  #pie :focus-visible {
+    outline-color: var(--color-papel);
+  }
+
+  @media (min-width: 768px) {
+    .franja {
+      height: 2.5rem;
+    }
+  }
+}
+
 /* ---------- KEYFRAMES ---------- */
 
 /* "Press Start" parpadea: se invierte a saltos, sin llegar a desaparecer */
