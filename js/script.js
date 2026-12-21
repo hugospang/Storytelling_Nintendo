@@ -598,7 +598,7 @@ function animarPagina() {
     scrollTrigger: {
       trigger: ".wii-escena",
       start: "top top",
-      end: "+=350%",
+      end: "+=490%",
       pin: true,
       scrub: 1,
       markers: verMarcadores,
@@ -648,21 +648,67 @@ function animarPagina() {
     );
   });
 
+  // Al final sale todo y solo queda el fondo azul
+  wii
+    .to(
+      ["#wii-titulo", textosWii[2]],
+      { autoAlpha: 0, x: -200, duration: 0.5, ease: "power2.in" },
+      4.5,
+    )
+    .to(visorWii, { scale: 0, duration: 0.6, ease: "back.in(1.4)" }, 4.5)
+    .to({}, { duration: 1.2 }); // el resto es la transición a 2017
+
+  /* ---------- 11.1 · DE WII A SWITCH: el azul se convierte en un mando ----------
+     La pantalla azul se recorta hasta quedar justo encima del mando del "20" */
+  const escenaWii = document.querySelector(".wii-escena");
+  const mandoAzul = document.querySelector("#switch-titulo .mando-izquierdo");
+  const recorte = { avance: 0 }; // 0 = pantalla entera, 1 = el mando
+
+  const recortarWii = function () {
+    // Medimos el mando en cada paso: así acierta en cualquier pantalla
+    const caja = mandoAzul.getBoundingClientRect();
+    const esquina = parseFloat(getComputedStyle(mandoAzul).borderTopLeftRadius);
+    const arriba = caja.top * recorte.avance;
+    const derecha = (escenaWii.clientWidth - caja.right) * recorte.avance;
+    const abajo = (escenaWii.clientHeight - caja.bottom) * recorte.avance;
+    const izquierda = caja.left * recorte.avance;
+    // Las esquinas se redondean el triple de rápido, para que parezca ya un mando
+    const radio = esquina * Math.min(recorte.avance * 3, 1);
+
+    escenaWii.style.clipPath =
+      "inset(" +
+      arriba + "px " + derecha + "px " + abajo + "px " + izquierda + "px" +
+      " round " + radio + "px 0 0 " + radio + "px)";
+  };
+
+  gsap
+    .timeline({
+      defaults: { ease: "none" },
+      scrollTrigger: {
+        trigger: ".duo-escena",
+        start: "top top",
+        end: "+=100%",
+        scrub: 1,
+        markers: verMarcadores,
+      },
+    })
+    .to(recorte, {
+      avance: 1,
+      duration: 0.6,
+      ease: "power2.inOut",
+      onUpdate: recortarWii,
+    })
+    // Ya tiene la forma del mando: se va y deja ver el "20"
+    .to(escenaWii, { autoAlpha: 0, duration: 0.1 })
+    // El 17 cae y encaja con el 20, como un mando en la consola
+    .from(
+      "#switch-titulo .mando-derecho",
+      { yPercent: -140, duration: 0.4, ease: "bounce.out" },
+      0.55,
+    );
+
   /* ---------- 12 · 2017 y 2025, DE SWITCH A SWITCH 2: scroll horizontal ----------
      Una sola timeline: Switch, la tira se mueve de lado y Switch 2 */
-  // Al llegar, el 17 cae y encaja con el 20, como un mando en la consola
-  gsap.from("#switch-titulo .mando-derecho", {
-    yPercent: -140,
-    duration: 0.9,
-    ease: "bounce.out",
-    scrollTrigger: {
-      trigger: ".duo-escena",
-      start: "top 30%",
-      toggleActions: "play none none reverse",
-      markers: verMarcadores,
-    },
-  });
-
   const visorSwitch = document.querySelector("#switch-3d");
   const visorSwitch2 = document.querySelector("#switch2-3d");
   const textosSwitch = gsap.utils.toArray(".switch-texto");
@@ -711,7 +757,7 @@ function animarPagina() {
     scrollTrigger: {
       trigger: ".duo-escena",
       start: "top top",
-      end: "+=750%",
+      end: "+=850%",
       pin: true,
       scrub: 1,
       markers: verMarcadores,
@@ -719,6 +765,7 @@ function animarPagina() {
   });
 
   duo
+    .addLabel("switch", 0)
     // SWITCH: gira despacio, mirándonos
     .to(
       giroSwitch,
@@ -841,14 +888,19 @@ function animarPagina() {
     // Una pausa para leer antes de soltar la sección
     .to({}, { duration: 0.7 });
 
-  // Switch 2 está de lado y no más abajo: el enlace "2025" va a su etiqueta
-  document
-    .querySelector('#menu a[href="#switch2"]')
-    .addEventListener("click", function (evento) {
-      evento.preventDefault();
-      evento.stopPropagation(); // que Lenis no busque la sección por su cuenta
-      lenis.scrollTo(duo.scrollTrigger.labelToScroll("switch2"));
-    });
+  // Todo empieza 1.2 más tarde: antes, el azul de la Wii termina de encogerse
+  duo.shiftChildren(1.2, true);
+
+  // Las dos consolas comparten escena: sus enlaces van a su etiqueta
+  ["switch", "switch2"].forEach(function (nombre) {
+    document
+      .querySelector('#menu a[href="#' + nombre + '"]')
+      .addEventListener("click", function (evento) {
+        evento.preventDefault();
+        evento.stopPropagation(); // que Lenis no busque la sección por su cuenta
+        lenis.scrollTo(duo.scrollTrigger.labelToScroll(nombre));
+      });
+  });
 
   /* ---------- 13 · TEXTOS QUE APARECEN: toggleActions ----------
      Cualquier elemento con la clase .aparecer entra al verse en pantalla */

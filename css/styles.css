@@ -465,6 +465,12 @@
 
 /* ---------- COMPONENTS: 2017 y 2025, de Switch a Switch 2 ---------- */
 @layer components {
+  /* Switch sube dos pantallas y espera quieta debajo de la Wii,
+     hasta que el azul se encoge y la descubre */
+  .js #switch {
+    margin-top: -200svh;
+  }
+
   /* La misma idea que en 1990, con dos paneles: la tira mide el doble */
   .duo-escena {
     overflow: clip;
