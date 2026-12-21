@@ -250,7 +250,7 @@ function animarPagina() {
     // Una pausa para leer antes de soltar la sección
     .to({}, { duration: 0.8 });
 
-    /* ---------- 6 · 1980, GAME & WATCH: pin + scrub ----------
+  /* ---------- 6 · 1980, GAME & WATCH: pin + scrub ----------
      La bola no se desplaza: encendemos un segmento y apagamos el anterior */
   const visorGw = document.querySelector("#gw-3d");
   const giroGw = { angulo: -40 };
@@ -364,7 +364,84 @@ function animarPagina() {
     // Una pausa para leer antes de soltar la sección
     .to({}, { duration: 0.6 });
 
-  /* ---------- 8 · TEXTOS QUE APARECEN: toggleActions ----------
+  /* ---------- 8 · 1989, EN EL BOLSILLO: pin + scrub ----------
+     Zoom a la pantalla de la Game Boy. Cuando el verde lo llena todo,
+     enseñamos .gb-pantalla y empiezan a caer las piezas. */
+  const visorGb = document.querySelector("#gb-3d");
+  const giroGb = { angulo: -50 };
+
+  gsap.set(".gb-pantalla", { autoAlpha: 0 });
+
+  const gameBoy = gsap.timeline({
+    defaults: { duration: 0.6, ease: "none" },
+    scrollTrigger: {
+      trigger: ".gb-escena",
+      start: "top top",
+      end: "+=350%",
+      pin: true,
+      scrub: 1,
+      invalidateOnRefresh: true,
+      markers: verMarcadores,
+    },
+  });
+
+  gameBoy
+    // Se pone de frente
+    .to(giroGb, {
+      angulo: 0,
+      duration: 1,
+      onUpdate: function () {
+        visorGb.cameraOrbit = giroGb.angulo + "deg 90deg 85%";
+      },
+    })
+    // Zoom hacia la pantalla (transformOrigin: el punto que se queda quieto)
+    .to(".gb-fuera", { autoAlpha: 0 }, 1.1)
+    .to(
+      ".gb-visor",
+      {
+        scale: 9,
+        transformOrigin: "50% 27%",
+        // y baja un poco, para que la pantalla quede en el centro
+        y: function () {
+          return window.innerHeight * 0.14;
+        },
+        duration: 1.2,
+        ease: "power2.in",
+      },
+      1.1,
+    )
+    .to(".gb-pantalla", { autoAlpha: 1, duration: 0.3 }, 2.05)
+    .from(".gb-dentro", { autoAlpha: 0, y: 40 }, 2.4)
+    // Las piezas caen a saltos, como en el juego
+    .from(
+      ".pieza",
+      { y: -20, duration: 0.8, ease: "steps(14)", stagger: 0.25 },
+      2.4,
+    )
+    // Una pausa para leer antes de soltar la sección
+    .to({}, { duration: 0.4 });
+
+  // Game Boy Color y Advance SP giran mientras cruzan la pantalla (sin pin)
+  gsap.utils.toArray(".heredera-visor").forEach(function (visor) {
+    const giro = { angulo: -50 };
+
+    gsap.to(giro, {
+      angulo: 30,
+      ease: "none",
+      onUpdate: function () {
+        visor.cameraOrbit = giro.angulo + "deg 80deg auto";
+      },
+      scrollTrigger: {
+        trigger: visor,
+        start: "top bottom",
+        end: "bottom top",
+        scrub: 1,
+        markers: verMarcadores,
+      },
+    });
+  });
+
+  /* ---------- 9 · TEXTOS QUE APARECEN: toggleActions ----------
      Cualquier elemento con la clase .aparecer entra al verse en pantalla */
   gsap.utils.toArray(".aparecer").forEach(function (elemento) {
     gsap.from(elemento, {

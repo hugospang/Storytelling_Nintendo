@@ -47,6 +47,9 @@
         --color-moneda: #f2a900; /* Amarillo de las monedas */
         --color-dmg: #9bbb0e; /* Verde de la pantalla de Game Boy */
         --color-joycon: #00c3e3; /* Azul neón de los Joy-Con */
+        --color-tetris: #1f3309; /* Verde oscuro de la pantalla de Game Boy */
+        --color-uva: #5b3a9e; /* Morado de Game Boy Color */
+        --color-plata: #d5d8de; /* Plata de Advance SP */
         --color-papel: #ffffff; /* Fondo */
         --color-gris: #5c5f66; /* Texto secundario */
 
@@ -334,7 +337,7 @@
         </div>
       </section>
 
-       <!-- ================= 1980 · GAME & WATCH ================= -->
+      <!-- ================= 1980 · GAME & WATCH ================= -->
       <!-- pin + scrub: la bola salta de un segmento a otro, como en una pantalla LCD -->
       <section
         id="gamewatch"
@@ -417,23 +420,254 @@
           </h2>
 
           <div class="nes-crisis">
+            <p class="font-pixel text-2xl leading-snug sm:text-4xl lg:text-6xl">
+              Game over
+            </p>
+            <p class="mt-6 max-w-lg text-lg md:text-2xl">
+              Demasiadas consolas y demasiados juegos malos. En Estados Unidos,
+              el negocio del videojuego se hunde.
+            </p>
+          </div>
+
+          <model-viewer
+            id="nes-3d"
+            class="visor nes-visor"
+            src="models/nes_console.glb"
+            alt="Consola NES gris con su mando conectado"
+            camera-orbit="0deg 70deg 65%"
+            min-camera-orbit="auto auto 50%"
+            shadow-intensity="1"
+            interaction-prompt="none"
+          >
+            <div slot="progress-bar" class="visor-carga">
+              <p class="font-pixel text-xs">
+                <span class="visor-porcentaje">0</span> %
+              </p>
+              <div class="carga-barra">
+                <span class="visor-relleno carga-relleno"></span>
+              </div>
+            </div>
+          </model-viewer>
+
+          <ul class="mx-auto grid w-full max-w-6xl grid-cols-3 gap-4 md:gap-10">
+            <li class="nes-dato">
+              <p class="nes-cifra">1983</p>
+              <p>Nace en Japón con el nombre de Famicom.</p>
+            </li>
+            <li class="nes-dato">
+              <p class="nes-cifra">1985</p>
+              <p>Llega a Estados Unidos. Ahora se llama NES.</p>
+            </li>
+            <li class="nes-dato">
+              <p class="nes-cifra"><span id="nes-ventas">61,9</span></p>
+              <p>Millones de consolas vendidas. Partida salvada.</p>
+            </li>
+          </ul>
+        </div>
+      </section>
 
       <!-- ================= 1989 · EN EL BOLSILLO ================= -->
-      <section
-        id="gameboy"
-        aria-labelledby="gameboy-titulo"
-        class="flex min-h-screen flex-col justify-center bg-dmg px-5 py-24"
-      >
-        <div class="mx-auto w-full max-w-6xl">
-          <h2
-            id="gameboy-titulo"
-            class="aparecer font-pixel text-5xl leading-none sm:text-6xl lg:text-8xl"
+      <section id="gameboy" aria-labelledby="gameboy-titulo" class="bg-papel">
+        <!-- pin + scrub: nos acercamos a la pantalla hasta entrar en ella -->
+        <div class="gb-escena relative overflow-clip">
+          <div
+            class="mx-auto flex min-h-[100svh] max-w-6xl flex-col justify-center gap-4 px-5 pt-20 pb-8 md:grid md:grid-cols-3 md:items-center md:gap-6"
           >
-            1989<span class="sr-only">: en el bolsillo</span>
-          </h2>
-          <p class="aparecer mt-6 max-w-xl text-lg md:text-2xl">
-            Jugar fuera de casa: Game Boy.
-          </p>
+            <h2
+              id="gameboy-titulo"
+              class="gb-fuera font-pixel text-5xl leading-none sm:text-6xl md:text-5xl lg:text-7xl"
+            >
+              1989<span class="sr-only">: en el bolsillo</span>
+            </h2>
+            <model-viewer
+              id="gb-3d"
+              class="visor gb-visor"
+              src="models/nintendo_game_boy.glb"
+              alt="Game Boy original, gris, con la pantalla verde y dos botones morados"
+              camera-orbit="-50deg 90deg 85%"
+              min-camera-orbit="auto auto 40%"
+              interaction-prompt="none"
+            >
+              <div slot="progress-bar" class="visor-carga">
+                <p class="font-pixel text-xs">
+                  <span class="visor-porcentaje">0</span> %
+                </p>
+                <div class="carga-barra">
+                  <span class="visor-relleno carga-relleno"></span>
+                </div>
+              </div>
+            </model-viewer>
+            <p class="gb-fuera text-lg lg:text-2xl">
+              <strong>Game Boy</strong> no tiene color ni es la más potente.
+              Pero aguanta horas y horas con cuatro pilas, y va contigo a todas
+              partes.
+            </p>
+          </div>
+
+          <!-- Dentro de la pantalla: todo en tonos de verde -->
+          <div
+            class="gb-pantalla flex min-h-[100svh] flex-col bg-dmg px-5 pt-28 text-tetris md:pt-32"
+          >
+            <div class="gb-dentro mx-auto max-w-3xl text-center">
+              <p
+                class="font-pixel text-xl leading-snug sm:text-3xl lg:text-5xl"
+              >
+                Tetris venía en la caja
+              </p>
+              <p class="mx-auto mt-6 max-w-xl text-lg md:text-2xl">
+                Padres, madres y oficinistas se enganchan también. Con Game Boy
+                Color, la familia llega a
+                <strong>118 millones de consolas</strong>.
+              </p>
+            </div>
+            <!-- Cada pieza es un grupo de bloques; el bloque se dibuja una vez y se repite -->
+            <svg
+              class="tetris"
+              viewBox="0 0 20 6"
+              preserveAspectRatio="xMidYMax slice"
+              aria-hidden="true"
+            >
+              <defs>
+                <g id="bloque">
+                  <rect
+                    class="fill-tetris"
+                    x="0.04"
+                    y="0.04"
+                    width="0.92"
+                    height="0.92"
+                  />
+                  <rect
+                    class="fill-dmg"
+                    x="0.22"
+                    y="0.22"
+                    width="0.56"
+                    height="0.56"
+                  />
+                  <rect
+                    class="fill-tetris"
+                    x="0.36"
+                    y="0.36"
+                    width="0.28"
+                    height="0.28"
+                  />
+                </g>
+              </defs>
+              <g class="pieza">
+                <use href="#bloque" x="9" y="5" />
+                <use href="#bloque" x="10" y="5" />
+                <use href="#bloque" x="11" y="5" />
+                <use href="#bloque" x="10" y="4" />
+              </g>
+              <g class="pieza">
+                <use href="#bloque" x="4" y="4" />
+                <use href="#bloque" x="5" y="4" />
+                <use href="#bloque" x="4" y="5" />
+                <use href="#bloque" x="5" y="5" />
+              </g>
+              <g class="pieza">
+                <use href="#bloque" x="15" y="4" />
+                <use href="#bloque" x="15" y="5" />
+                <use href="#bloque" x="16" y="5" />
+                <use href="#bloque" x="17" y="5" />
+              </g>
+              <g class="pieza">
+                <use href="#bloque" x="6" y="5" />
+                <use href="#bloque" x="7" y="5" />
+                <use href="#bloque" x="8" y="5" />
+                <use href="#bloque" x="8" y="4" />
+              </g>
+              <g class="pieza">
+                <use href="#bloque" x="0" y="5" />
+                <use href="#bloque" x="1" y="5" />
+                <use href="#bloque" x="2" y="5" />
+                <use href="#bloque" x="3" y="5" />
+              </g>
+              <g class="pieza">
+                <use href="#bloque" x="12" y="5" />
+                <use href="#bloque" x="13" y="5" />
+                <use href="#bloque" x="13" y="4" />
+                <use href="#bloque" x="14" y="4" />
+              </g>
+              <g class="pieza">
+                <use href="#bloque" x="18" y="2" />
+                <use href="#bloque" x="18" y="3" />
+                <use href="#bloque" x="18" y="4" />
+                <use href="#bloque" x="18" y="5" />
+              </g>
+              <g class="pieza">
+                <use href="#bloque" x="2" y="3" />
+                <use href="#bloque" x="3" y="3" />
+                <use href="#bloque" x="2" y="4" />
+                <use href="#bloque" x="3" y="4" />
+              </g>
+              <g class="pieza">
+                <use href="#bloque" x="6" y="3" />
+                <use href="#bloque" x="7" y="3" />
+                <use href="#bloque" x="6" y="4" />
+                <use href="#bloque" x="7" y="4" />
+              </g>
+            </svg>
+          </div>
+        </div>
+
+        <!-- Las herederas: una columna en móvil y dos en escritorio -->
+        <div class="grid md:grid-cols-2">
+          <article class="heredera bg-uva text-papel">
+            <model-viewer
+              class="visor heredera-visor"
+              src="models/game_boy_color.glb"
+              alt="Game Boy Color de color verde lima"
+              camera-orbit="-50deg 85deg auto"
+              shadow-intensity="1"
+              interaction-prompt="none"
+            >
+              <div slot="progress-bar" class="visor-carga">
+                <p class="font-pixel text-xs">
+                  <span class="visor-porcentaje">0</span> %
+                </p>
+                <div class="carga-barra">
+                  <span class="visor-relleno carga-relleno"></span>
+                </div>
+              </div>
+            </model-viewer>
+            <h3
+              class="aparecer font-pixel text-3xl leading-none sm:text-4xl lg:text-5xl"
+            >
+              1998
+            </h3>
+            <p class="aparecer mt-4 max-w-md text-lg md:text-xl">
+              <strong>Game Boy Color.</strong> Se acabó el verde: ahora caben 56
+              colores a la vez en la pantalla.
+            </p>
+          </article>
+          <article class="heredera bg-plata">
+            <model-viewer
+              class="visor heredera-visor"
+              src="models/gameboy_advance_sp.glb"
+              alt="Game Boy Advance SP plateada, abierta como un libro"
+              camera-orbit="-50deg 75deg auto"
+              shadow-intensity="1"
+              interaction-prompt="none"
+            >
+              <div slot="progress-bar" class="visor-carga">
+                <p class="font-pixel text-xs">
+                  <span class="visor-porcentaje">0</span> %
+                </p>
+                <div class="carga-barra">
+                  <span class="visor-relleno carga-relleno"></span>
+                </div>
+              </div>
+            </model-viewer>
+            <h3
+              class="aparecer font-pixel text-3xl leading-none sm:text-4xl lg:text-5xl"
+            >
+              2003
+            </h3>
+            <p class="aparecer mt-4 max-w-md text-lg md:text-xl">
+              <strong>Game Boy Advance SP.</strong> Se pliega, tiene luz y se
+              recarga. Adiós a las pilas y a jugar bajo la lámpara.
+            </p>
+          </article>
         </div>
       </section>
 

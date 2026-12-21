@@ -271,6 +271,48 @@
   }
 }
 
+/* ---------- COMPONENTS: 1989, Game Boy y sus herederas ---------- */
+@layer components {
+  .gb-visor {
+    height: 42svh;
+  }
+  @media (min-width: 768px) {
+    .gb-visor {
+      height: 76svh;
+    }
+  }
+
+  /* Con JavaScript, el mundo verde se coloca encima y GSAP lo enseña al terminar
+     el zoom. Sin JavaScript va debajo, como un bloque más. */
+  .js .gb-pantalla {
+    position: absolute;
+    inset: 0;
+  }
+  .gb-dentro {
+    position: relative; /* por delante de las piezas que caen */
+    z-index: 1;
+  }
+  .tetris {
+    display: block;
+    width: calc(100% + 2.5rem); /* de borde a borde, sin el relleno lateral */
+    height: 34svh;
+    margin: auto -1.25rem 0;
+    overflow: visible; /* las piezas caen desde fuera del dibujo */
+  }
+
+  .heredera {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    min-height: 100svh;
+    padding: 6rem max(1.25rem, 4vw) 3rem;
+  }
+  .heredera-visor {
+    height: 48svh;
+    margin-bottom: 2rem;
+  }
+}
+
 /* ---------- KEYFRAMES ---------- */
 
 /* "Press Start" parpadea: se invierte a saltos, sin llegar a desaparecer */
