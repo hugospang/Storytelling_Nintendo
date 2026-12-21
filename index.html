@@ -149,6 +149,11 @@
                 >2017 <span class="lg:sr-only">Switch</span></a
               >
             </li>
+            <li>
+              <a href="#switch2" class="enlace-menu"
+                >2025 <span class="lg:sr-only">Switch 2</span></a
+              >
+            </li>
             <li><a href="#continue" class="enlace-menu">Continue?</a></li>
           </ul>
         </nav>
@@ -392,7 +397,7 @@
               class="visor gw-visor"
               src="models/game_watch.glb"
               alt="Consola Game &amp; Watch dorada y roja, con la pantalla en el centro"
-              camera-orbit="-40deg 80deg 72%"
+              camera-orbit="-40deg 80deg 82%"
               min-camera-orbit="auto auto 50%"
               shadow-intensity="1"
               interaction-prompt="none"
@@ -491,7 +496,7 @@
               class="visor gb-visor"
               src="models/nintendo_game_boy.glb"
               alt="Game Boy original, gris, con la pantalla verde y dos botones morados"
-              camera-orbit="-50deg 90deg 110%"
+              camera-orbit="-50deg 90deg 100%"
               min-camera-orbit="auto auto 40%"
               interaction-prompt="none"
             >
@@ -713,7 +718,7 @@
                   class="visor bits-visor"
                   src="models/super_nintendo.glb"
                   alt="Super Nintendo gris"
-                  camera-orbit="-40deg 65deg 118%"
+                  camera-orbit="-40deg 65deg 100%"
                   interaction-prompt="none"
                 >
                   <div slot="progress-bar" class="visor-carga">
@@ -752,7 +757,7 @@
                   class="visor bits-visor"
                   src="models/nintendo_64.glb"
                   alt="Nintendo 64 de color gris oscuro"
-                  camera-orbit="-40deg 65deg 97%"
+                  camera-orbit="-40deg 65deg 100%"
                   min-camera-orbit="auto auto 50%"
                   interaction-prompt="none"
                 >
@@ -793,7 +798,7 @@
                   class="visor bits-visor"
                   src="models/nintendo_gamecube.glb"
                   alt="GameCube con forma de cubo"
-                  camera-orbit="-40deg 65deg 118%"
+                  camera-orbit="-40deg 65deg 100%"
                   interaction-prompt="none"
                 >
                   <div slot="progress-bar" class="visor-carga">
@@ -872,7 +877,7 @@
               class="visor ds-visor"
               src="models/nintendo_ds.glb"
               alt="Nintendo DS negra, abierta, con sus dos pantallas"
-              camera-orbit="-35deg 70deg auto"
+              camera-orbit="-35deg 70deg 100%"
               shadow-intensity="1"
               interaction-prompt="none"
             >
@@ -890,7 +895,8 @@
               class="visor ds-visor"
               src="models/nintendo_3ds_xl.glb"
               alt="Nintendo 3DS XL roja por fuera y negra por dentro, abierta"
-              camera-orbit="25deg 70deg auto"
+              camera-orbit="25deg 70deg 112%"
+              max-camera-orbit="auto auto 130%"
               shadow-intensity="1"
               interaction-prompt="none"
             >
@@ -943,7 +949,7 @@
               class="visor wii-visor md:col-span-3"
               src="models/nintendo_wii.glb"
               alt="Wii blanca, de pie sobre su base, con tres mandos flotando alrededor"
-              camera-orbit="-40deg 75deg 95%"
+              camera-orbit="-40deg 75deg 97%"
               min-camera-orbit="auto auto 50%"
               interaction-prompt="none"
             >
@@ -961,21 +967,129 @@
       </section>
 
       <!-- ================= 2017 · SWITCH ================= -->
+      <!-- Scroll horizontal, como en 1990: la escena se fija y pasamos de Switch a Switch 2 -->
       <section
         id="switch"
         aria-labelledby="switch-titulo"
-        class="flex min-h-screen flex-col justify-center bg-mario px-5 py-24 text-papel"
+        class="border-t-4 border-famicom"
       >
-        <div class="mx-auto w-full max-w-6xl">
-          <h2
-            id="switch-titulo"
-            class="aparecer font-pixel text-5xl leading-none sm:text-6xl lg:text-8xl"
-          >
-            2017<span class="sr-only">: Switch</span>
-          </h2>
-          <p class="aparecer mt-6 max-w-xl text-lg md:text-2xl">
-            En casa y fuera de casa: Switch.
-          </p>
+        <div class="duo-escena">
+          <div class="duo-tira">
+            <!-- Switch: cada mitad del año es un mando y encajan con un "clic" -->
+            <article class="duo-panel bg-papel">
+              <div
+                class="mx-auto flex min-h-[100svh] w-full max-w-6xl flex-col gap-4 px-5 pt-24 pb-6"
+              >
+                <div class="grid gap-6 md:grid-cols-2 md:items-center md:gap-12">
+                  <h2 id="switch-titulo">
+                    <span class="sr-only">2017: Switch</span>
+                    <span
+                      aria-hidden="true"
+                      class="flex font-pixel text-5xl leading-none sm:text-6xl lg:text-8xl"
+                    >
+                      <span class="mando mando-izquierdo bg-joycon">20</span>
+                      <span class="mando mando-derecho bg-mario text-papel"
+                        >17</span
+                      >
+                    </span>
+                  </h2>
+                  <div class="pasos text-lg md:text-xl">
+                    <p class="switch-texto">
+                      <strong>Switch</strong> se juega en la tele y te la llevas
+                      de viaje. La sobremesa y la portátil, por fin en una sola
+                      consola.
+                    </p>
+                    <p class="switch-texto">
+                      Sueltas un mando, se lo pasas a alguien y ya sois dos. Con
+                      <strong>157,2 millones</strong>, es la consola más vendida de
+                      Nintendo.
+                    </p>
+                  </div>
+                </div>
+
+                <model-viewer
+                  id="switch-3d"
+                  class="visor duo-visor"
+                  src="models/nintendo_switch.glb"
+                  alt="Nintendo Switch con el mando izquierdo azul y el derecho rojo"
+                  camera-orbit="-35deg 75deg 95%"
+                  min-camera-orbit="auto auto 50%"
+                  interaction-prompt="none"
+                >
+                  <div slot="progress-bar" class="visor-carga">
+                    <p class="font-pixel text-xs">
+                      <span class="visor-porcentaje">0</span> %
+                    </p>
+                    <div class="carga-barra">
+                      <span class="visor-relleno carga-relleno"></span>
+                    </div>
+                  </div>
+                </model-viewer>
+              </div>
+            </article>
+
+            <!-- Switch 2: la última consola y la que cierra la historia -->
+            <article
+              id="switch2"
+              aria-labelledby="switch2-titulo"
+              class="duo-panel bg-mario"
+            >
+              <div
+                class="flex min-h-[100svh] flex-col items-center gap-4 px-5 pt-24 pb-6 text-papel md:pb-8"
+              >
+                <h2 id="switch2-titulo">
+                  <span class="sr-only">2025: Switch 2</span>
+                  <span
+                    aria-hidden="true"
+                    class="flex font-pixel text-5xl leading-none sm:text-6xl"
+                  >
+                    <span class="mando mando-izquierdo bg-famicom text-joycon"
+                      >20</span
+                    >
+                    <span class="mando mando-derecho bg-famicom text-mario"
+                      >25</span
+                    >
+                  </span>
+                </h2>
+
+                <!-- El modelo viene tumbado: "orientation" lo pone de pie -->
+                <model-viewer
+                  id="switch2-3d"
+                  class="visor duo-visor"
+                  src="models/nintendo_switch_2.glb"
+                  alt="Nintendo Switch 2 negra, con un aro azul en la palanca izquierda y otro rojo en la derecha"
+                  orientation="90deg 0deg 90deg"
+                  camera-orbit="-20deg 80deg 100%"
+                  min-camera-orbit="auto 0deg 40%"
+                  interaction-prompt="none"
+                >
+                  <div slot="progress-bar" class="visor-carga">
+                    <p class="font-pixel text-xs">
+                      <span class="visor-porcentaje">0</span> %
+                    </p>
+                    <div class="carga-barra bg-papel">
+                      <span class="visor-relleno carga-relleno"></span>
+                    </div>
+                  </div>
+                </model-viewer>
+
+                <div class="pasos max-w-3xl text-center text-lg md:text-2xl">
+                  <p class="switch2-texto">
+                    <strong>Switch 2</strong> vende 3,5 millones en cuatro días.
+                    Ninguna consola de Nintendo había empezado tan rápido.
+                  </p>
+                  <p class="switch2-texto">
+                    Portátil como Game Boy. Táctil como DS. Con movimiento, como
+                    Wii. <strong>Todas siguen dentro.</strong>
+                  </p>
+                  <p class="switch2-texto">
+                    Han pasado 136 años desde aquellas cartas. Nintendo sigue
+                    buscando otra forma de jugar.
+                  </p>
+                </div>
+              </div>
+            </article>
+          </div>
         </div>
       </section>
 
