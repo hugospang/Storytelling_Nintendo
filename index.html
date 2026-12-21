@@ -974,41 +974,27 @@
             <!-- Switch: cada mitad del año es un mando y encajan con un "clic" -->
             <article class="duo-panel bg-papel">
               <div
-                class="mx-auto flex min-h-[100svh] w-full max-w-6xl flex-col gap-4 px-5 pt-24 pb-6"
+                class="flex min-h-[100svh] flex-col items-center gap-4 px-5 pt-24 pb-6 md:pb-8"
               >
-                <div class="grid gap-6 md:grid-cols-2 md:items-center md:gap-12">
-                  <h2 id="switch-titulo">
-                    <span class="sr-only">2017: Switch</span>
-                    <span
-                      aria-hidden="true"
-                      class="flex font-pixel text-5xl leading-none sm:text-6xl lg:text-8xl"
+                <h2 id="switch-titulo">
+                  <span class="sr-only">2017: Switch</span>
+                  <span
+                    aria-hidden="true"
+                    class="flex font-pixel text-5xl leading-none sm:text-6xl"
+                  >
+                    <span class="mando mando-izquierdo bg-joycon">20</span>
+                    <span class="mando mando-derecho bg-mario text-papel"
+                      >17</span
                     >
-                      <span class="mando mando-izquierdo bg-joycon">20</span>
-                      <span class="mando mando-derecho bg-mario text-papel"
-                        >17</span
-                      >
-                    </span>
-                  </h2>
-                  <div class="pasos text-lg md:text-xl">
-                    <p class="switch-texto">
-                      <strong>Switch</strong> se juega en la tele y te la llevas
-                      de viaje. La sobremesa y la portátil, por fin en una sola
-                      consola.
-                    </p>
-                    <p class="switch-texto">
-                      Sueltas un mando, se lo pasas a alguien y ya sois dos. Con
-                      <strong>157,2 millones</strong>, es la consola más vendida de
-                      Nintendo.
-                    </p>
-                  </div>
-                </div>
+                  </span>
+                </h2>
 
                 <model-viewer
                   id="switch-3d"
                   class="visor duo-visor"
                   src="models/nintendo_switch.glb"
                   alt="Nintendo Switch con el mando izquierdo azul y el derecho rojo"
-                  camera-orbit="-35deg 75deg 95%"
+                  camera-orbit="-35deg 75deg 100%"
                   min-camera-orbit="auto auto 50%"
                   interaction-prompt="none"
                 >
@@ -1021,6 +1007,19 @@
                     </div>
                   </div>
                 </model-viewer>
+
+                <div class="pasos max-w-3xl text-center text-lg md:text-2xl">
+                  <p class="switch-texto">
+                    <strong>Switch</strong> se juega en la tele y te la llevas
+                    de viaje. La sobremesa y la portátil, por fin en una sola
+                    consola.
+                  </p>
+                  <p class="switch-texto">
+                    Sueltas un mando, se lo pasas a alguien y ya sois dos. Con
+                    <strong>157,2 millones</strong>, es la consola más vendida
+                    de Nintendo.
+                  </p>
+                </div>
               </div>
             </article>
 

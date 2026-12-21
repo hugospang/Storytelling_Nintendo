@@ -723,18 +723,16 @@ function animarPagina() {
   // Se pregunta en cada paso: así acierta aunque se gire el móvil
   const apaisada = window.matchMedia("(min-aspect-ratio: 5/4)");
 
+  // La misma distancia para las dos: así se ven igual de grandes
+  const girarConsola = function (visor, giro) {
+    const distancia = apaisada.matches ? 65 + giro.lejos : 100;
+    colocarCamara(visor, giro.angulo, giro.altura, distancia);
+  };
   const girarSwitch = function () {
-    const distancia = (apaisada.matches ? 72 : 95) + giroSwitch.lejos;
-    colocarCamara(visorSwitch, giroSwitch.angulo, giroSwitch.altura, distancia);
+    girarConsola(visorSwitch, giroSwitch);
   };
   const girarSwitch2 = function () {
-    const distancia = apaisada.matches ? 65 + giroSwitch2.lejos : 100;
-    colocarCamara(
-      visorSwitch2,
-      giroSwitch2.angulo,
-      giroSwitch2.altura,
-      distancia,
-    );
+    girarConsola(visorSwitch2, giroSwitch2);
   };
   girarSwitch();
   girarSwitch2();
@@ -766,10 +764,16 @@ function animarPagina() {
 
   duo
     .addLabel("switch", 0)
-    // SWITCH: gira despacio, mirándonos
+    // SWITCH: gira despacio hasta mirarnos y se acerca
     .to(
       giroSwitch,
-      { angulo: 0, altura: 80, duration: 1, onUpdate: girarSwitch },
+      {
+        angulo: 0,
+        altura: 85,
+        lejos: -13,
+        duration: 1,
+        onUpdate: girarSwitch,
+      },
       0,
     )
     // Da una vuelta entera mientras cambia el texto
@@ -802,7 +806,17 @@ function animarPagina() {
       { autoAlpha: 1, y: 0 },
       1.5,
     )
-    .to(giroSwitch, { angulo: 385, duration: 0.9, onUpdate: girarSwitch }, 1.9)
+    .to(
+      giroSwitch,
+      {
+        angulo: 380,
+        altura: 80,
+        lejos: 0,
+        duration: 0.9,
+        onUpdate: girarSwitch,
+      },
+      1.9,
+    )
 
     // LA TIRA se mueve de lado: xPercent es un % de su ancho y un panel es la mitad
     .to(

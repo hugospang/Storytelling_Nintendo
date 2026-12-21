@@ -499,9 +499,6 @@
   .js .switch2-texto {
     grid-area: 1 / 1; /* todos en el mismo hueco */
   }
-  .js .switch-texto {
-    align-self: center;
-  }
 
   /* flex: 1 le da todo el alto que dejan libre el año y el texto.
      Así la consola tiene su propio hueco y nunca pisa las letras. */
