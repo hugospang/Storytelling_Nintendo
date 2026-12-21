@@ -572,6 +572,72 @@ function animarPagina() {
     .from(".ds-copia.text-joycon", { x: 24, duration: 0.7 }, 1.8)
     .to(giro3ds, { angulo: 25, duration: 0.8, onUpdate: girar3ds }, 2.25);
 
+    /* ---------- 11 · 2006, WII: pin + scrub ----------
+     Cada texto entra con el gesto de un golpe de tenis: gira desde abajo,
+     se pasa un poco y vuelve. La consola y sus mandos giran a la vez. */
+  const visorWii = document.querySelector("#wii-3d");
+  const textosWii = gsap.utils.toArray(".wii-texto");
+  const giroWii = { angulo: -40 };
+
+  const girarWii = function () {
+    visorWii.cameraOrbit = giroWii.angulo + "deg 75deg 95%";
+  };
+
+  const wii = gsap.timeline({
+    defaults: { duration: 0.6, ease: "none" },
+    scrollTrigger: {
+      trigger: ".wii-escena",
+      start: "top top",
+      end: "+=350%",
+      pin: true,
+      scrub: 1,
+      markers: verMarcadores,
+    },
+  });
+
+  textosWii.forEach(function (texto, i) {
+    // Cada texto tiene 1.6 de timeline: el golpe y un rato para leer
+    const inicio = i * 1.6;
+
+    if (i > 0) {
+      // Sale el texto anterior...
+      wii.to(
+        textosWii[i - 1],
+        { autoAlpha: 0, x: -200, duration: 0.3, ease: "power2.in" },
+        inicio - 0.3,
+      );
+      // ...y entra el siguiente
+      wii.from(
+        texto,
+        {
+          autoAlpha: 0,
+          y: 60,
+          rotation: 30,
+          transformOrigin: "0% 0%",
+          ease: "back.out(2)",
+        },
+        inicio,
+      );
+      // El golpe: una vuelta rápida que la deja otra vez de frente
+      wii.to(
+        giroWii,
+        {
+          angulo: "+=320",
+          duration: 0.8,
+          ease: "power2.inOut",
+          onUpdate: girarWii,
+        },
+        inicio - 0.3,
+      );
+    }
+    // Mientras se lee, gira despacio
+    wii.to(
+      giroWii,
+      { angulo: "+=40", duration: 0.8, onUpdate: girarWii },
+      inicio + 0.5,
+    );
+  });
+
   /* ---------- 11 · TEXTOS QUE APARECEN: toggleActions ----------
      Cualquier elemento con la clase .aparecer entra al verse en pantalla */
   gsap.utils.toArray(".aparecer").forEach(function (elemento) {
