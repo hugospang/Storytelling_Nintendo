@@ -916,7 +916,51 @@ function animarPagina() {
       });
   });
 
-  /* ---------- 13 · TEXTOS QUE APARECEN: toggleActions ----------
+   /* ---------- 13 · CONTINUE?: scrub sin pin ----------
+     La línea crece con el scroll y enciende cada consola al llegar a ella */
+  const pasosHistoria = gsap.utils.toArray(".historia-paso");
+
+  const historia = gsap.timeline({
+    defaults: { duration: 1, ease: "none" },
+    scrollTrigger: {
+      trigger: ".historia",
+      start: "top 70%",
+      end: "bottom 70%",
+      scrub: 1,
+      markers: verMarcadores,
+    },
+  });
+
+  // Todos los pasos miden lo mismo: la línea tarda 1 en recorrer cada uno
+  historia.from(
+    ".historia-linea",
+    { scaleY: 0, transformOrigin: "50% 0%", duration: pasosHistoria.length },
+    0,
+  );
+
+  pasosHistoria.forEach(function (paso, i) {
+    historia.from(paso, { autoAlpha: 0, y: 30 }, i);
+    historia.from(
+      paso.querySelector(".historia-punto"),
+      { scale: 0, rotation: 180, ease: "back.out(2)" },
+      i,
+    );
+  });
+
+  // Al final de la línea aparece el botón
+  gsap.from(".historia-boton", {
+    scale: 0,
+    duration: 0.6,
+    ease: "back.out(2)",
+    scrollTrigger: {
+      trigger: ".historia",
+      start: "bottom 75%",
+      toggleActions: "play none none reverse",
+      markers: verMarcadores,
+    },
+  });
+
+  /* ---------- 14 · TEXTOS QUE APARECEN: toggleActions ----------
      Cualquier elemento con la clase .aparecer entra al verse en pantalla */
   gsap.utils.toArray(".aparecer").forEach(function (elemento) {
     gsap.from(elemento, {
