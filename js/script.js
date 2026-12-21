@@ -314,8 +314,14 @@ function animarPagina() {
      gira 360 grados y van entrando los datos. */
   const visorNes = document.querySelector("#nes-3d");
   const ventas = document.querySelector("#nes-ventas");
-  const giroNes = { angulo: 0 };
+  // La distancia es la de la cámara: cuanto menor, más grande se ve la consola
+  const giroNes = { angulo: 0, distancia: 100 };
   const contadorNes = { valor: 0 };
+
+  const girarNes = function () {
+    visorNes.cameraOrbit =
+      giroNes.angulo + "deg 70deg " + giroNes.distancia + "%";
+  };
 
   gsap.set(".nes-escena", { backgroundColor: "#16171d" });
   gsap.set("#nes-titulo", { color: "#ffffff" });
@@ -337,16 +343,13 @@ function animarPagina() {
     .to(".nes-escena", { backgroundColor: "#ffffff" }, 1)
     .to("#nes-titulo", { color: "#16171d" }, 1)
     .from(".nes-visor", { autoAlpha: 0, y: 120 }, 1.2)
+    // Da la vuelta entera de lejos, para que no se corte...
+    .to(giroNes, { angulo: 360, duration: 2.4, onUpdate: girarNes }, 1.2)
+    // ...y al quedar de frente se acerca
     .to(
       giroNes,
-      {
-        angulo: 360,
-        duration: 3,
-        onUpdate: function () {
-          visorNes.cameraOrbit = giroNes.angulo + "deg 70deg 65%";
-        },
-      },
-      1.2,
+      { distancia: 72, duration: 0.8, ease: "power1.out", onUpdate: girarNes },
+      3.4,
     )
     .from(".nes-dato", { autoAlpha: 0, y: 40, duration: 0.4, stagger: 0.7 }, 1.8)
     // Las ventas cuentan desde 0, con coma decimal
@@ -446,7 +449,7 @@ function animarPagina() {
      xPercent es un % del ancho de la tira: un panel es un tercio. */
   const consolasBits = gsap.utils.toArray(".bits-visor");
   // La Nintendo 64 lleva mando y cable: la acercamos para que no quede pequeña
-  const distancias = ["auto", "82%", "auto"];
+  const distancias = ["118%", "97%", "118%"];
 
   // Las tres consolas se descargan al acercarnos, aunque dos aún no se vean
   ScrollTrigger.create({

@@ -410,59 +410,62 @@
       <!-- pin + scrub: del "game over" del 83 a la consola, que gira 360 grados -->
       <section id="nes" aria-labelledby="nes-titulo" class="bg-papel">
         <div
-          class="nes-escena relative flex min-h-[100svh] flex-col overflow-clip px-5 pt-24 pb-8"
+          class="nes-escena relative min-h-[100svh] overflow-clip px-5 pt-24 pb-8"
         >
-          <h2
-            id="nes-titulo"
-            class="mx-auto w-full max-w-6xl font-pixel text-5xl leading-none sm:text-6xl lg:text-8xl"
-          >
-            1983<span class="sr-only">: NES</span>
-          </h2>
+          <!-- Texto a la izquierda y consola a la derecha -->
+          <div class="nes-rejilla">
+            <h2
+              id="nes-titulo"
+              class="font-pixel text-5xl leading-none sm:text-6xl lg:text-8xl"
+            >
+              1983<span class="sr-only">: NES</span>
+            </h2>
 
-          <div class="nes-crisis">
-            <p class="font-pixel text-2xl leading-snug sm:text-4xl lg:text-6xl">
-              Game over
-            </p>
-            <p class="mt-6 max-w-lg text-lg md:text-2xl">
-              Demasiadas consolas y demasiados juegos malos. En Estados Unidos,
-              el negocio del videojuego se hunde.
-            </p>
-          </div>
-
-          <model-viewer
-            id="nes-3d"
-            class="visor nes-visor"
-            src="models/nes_console.glb"
-            alt="Consola NES gris con su mando conectado"
-            camera-orbit="0deg 70deg 65%"
-            min-camera-orbit="auto auto 50%"
-            shadow-intensity="1"
-            interaction-prompt="none"
-          >
-            <div slot="progress-bar" class="visor-carga">
-              <p class="font-pixel text-xs">
-                <span class="visor-porcentaje">0</span> %
+            <div class="nes-crisis">
+              <p class="font-pixel text-xl leading-snug sm:text-2xl lg:text-4xl">
+                Game over
               </p>
-              <div class="carga-barra">
-                <span class="visor-relleno carga-relleno"></span>
-              </div>
+              <p class="mt-6 max-w-md text-lg md:text-xl">
+                Demasiadas consolas y demasiados juegos malos. En Estados Unidos,
+                el negocio del videojuego se hunde.
+              </p>
             </div>
-          </model-viewer>
 
-          <ul class="mx-auto grid w-full max-w-6xl grid-cols-3 gap-4 md:gap-10">
-            <li class="nes-dato">
-              <p class="nes-cifra">1983</p>
-              <p>Nace en Japón con el nombre de Famicom.</p>
-            </li>
-            <li class="nes-dato">
-              <p class="nes-cifra">1985</p>
-              <p>Llega a Estados Unidos. Ahora se llama NES.</p>
-            </li>
-            <li class="nes-dato">
-              <p class="nes-cifra"><span id="nes-ventas">61,9</span></p>
-              <p>Millones de consolas vendidas. Partida salvada.</p>
-            </li>
-          </ul>
+            <model-viewer
+              id="nes-3d"
+              class="visor nes-visor"
+              src="models/nes_console.glb"
+              alt="Consola NES gris con su mando conectado"
+              camera-orbit="0deg 70deg 72%"
+              min-camera-orbit="auto auto 50%"
+              shadow-intensity="1"
+              interaction-prompt="none"
+            >
+              <div slot="progress-bar" class="visor-carga">
+                <p class="font-pixel text-xs">
+                  <span class="visor-porcentaje">0</span> %
+                </p>
+                <div class="carga-barra">
+                  <span class="visor-relleno carga-relleno"></span>
+                </div>
+              </div>
+            </model-viewer>
+
+            <ul class="nes-datos">
+              <li class="nes-dato">
+                <p class="nes-cifra">1983</p>
+                <p>Nace en Japón con el nombre de Famicom.</p>
+              </li>
+              <li class="nes-dato">
+                <p class="nes-cifra">1985</p>
+                <p>Llega a Estados Unidos. Ahora se llama NES.</p>
+              </li>
+              <li class="nes-dato">
+                <p class="nes-cifra"><span id="nes-ventas">61,9</span></p>
+                <p>Millones de consolas vendidas. Partida salvada.</p>
+              </li>
+            </ul>
+          </div>
         </div>
       </section>
 
@@ -706,7 +709,7 @@
                   class="visor bits-visor"
                   src="models/super_nintendo.glb"
                   alt="Super Nintendo gris"
-                  camera-orbit="-40deg 65deg auto"
+                  camera-orbit="-40deg 65deg 118%"
                   interaction-prompt="none"
                 >
                   <div slot="progress-bar" class="visor-carga">
@@ -745,7 +748,7 @@
                   class="visor bits-visor"
                   src="models/nintendo_64.glb"
                   alt="Nintendo 64 de color gris oscuro"
-                  camera-orbit="-40deg 65deg 82%"
+                  camera-orbit="-40deg 65deg 97%"
                   min-camera-orbit="auto auto 50%"
                   interaction-prompt="none"
                 >
@@ -786,7 +789,7 @@
                   class="visor bits-visor"
                   src="models/nintendo_gamecube.glb"
                   alt="GameCube con forma de cubo"
-                  camera-orbit="-40deg 65deg auto"
+                  camera-orbit="-40deg 65deg 118%"
                   interaction-prompt="none"
                 >
                   <div slot="progress-bar" class="visor-carga">
