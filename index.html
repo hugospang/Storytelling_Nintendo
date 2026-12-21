@@ -904,21 +904,55 @@
       </section>
 
       <!-- ================= 2006 · WII ================= -->
-      <section
-        id="wii"
-        aria-labelledby="wii-titulo"
-        class="flex min-h-screen flex-col justify-center bg-joycon px-5 py-24"
-      >
-        <div class="mx-auto w-full max-w-6xl">
-          <h2
-            id="wii-titulo"
-            class="aparecer font-pixel text-5xl leading-none sm:text-6xl lg:text-8xl"
+      <!-- pin + scrub: cada vuelta de la consola lanza un texto, como un golpe de tenis -->
+      <section id="wii" aria-labelledby="wii-titulo" class="bg-joycon">
+        <div class="wii-escena overflow-clip">
+          <div
+            class="mx-auto flex min-h-[100svh] max-w-6xl flex-col justify-center gap-4 px-5 pt-20 pb-8 md:grid md:grid-cols-5 md:items-center md:gap-6"
           >
-            2006<span class="sr-only">: Wii</span>
-          </h2>
-          <p class="aparecer mt-6 max-w-xl text-lg md:text-2xl">
-            Jugar con todo el cuerpo: Wii.
-          </p>
+            <div class="md:col-span-2">
+              <h2
+                id="wii-titulo"
+                class="font-pixel text-5xl leading-none sm:text-6xl lg:text-8xl"
+              >
+                2006<span class="sr-only">: Wii</span>
+              </h2>
+              <!-- Los textos se turnan, igual que en 1889 -->
+              <div class="pasos mt-6 text-lg md:mt-10 md:text-2xl">
+                <p class="wii-texto">
+                  <strong>Wii</strong> no es la más potente. Le da igual: aquí
+                  el mando se mueve contigo.
+                </p>
+                <p class="wii-texto">
+                  Tenis y bolos en el salón. Juegan los hijos, los padres y los
+                  abuelos: <strong>101,6 millones de consolas</strong>.
+                </p>
+                <p class="wii-texto">
+                  En 2012 llega <strong>Wii U</strong>, con una pantalla en el
+                  mando. Solo vende 13,6 millones, pero la idea volverá.
+                </p>
+              </div>
+            </div>
+
+            <model-viewer
+              id="wii-3d"
+              class="visor wii-visor md:col-span-3"
+              src="models/nintendo_wii.glb"
+              alt="Wii blanca, de pie sobre su base, con tres mandos flotando alrededor"
+              camera-orbit="-40deg 75deg 95%"
+              min-camera-orbit="auto auto 50%"
+              interaction-prompt="none"
+            >
+              <div slot="progress-bar" class="visor-carga">
+                <p class="font-pixel text-xs">
+                  <span class="visor-porcentaje">0</span> %
+                </p>
+                <div class="carga-barra">
+                  <span class="visor-relleno carga-relleno"></span>
+                </div>
+              </div>
+            </model-viewer>
+          </div>
         </div>
       </section>
 
