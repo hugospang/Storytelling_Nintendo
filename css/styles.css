@@ -511,6 +511,72 @@
   }
 }
 
+/* ---------- COMPONENTS: Continue?, la línea del tiempo ---------- */
+@layer components {
+  /* En móvil la línea va a la izquierda; en escritorio, por el centro */
+  .historia {
+    position: relative;
+  }
+  .historia-linea {
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    left: 0.5rem;
+    width: 4px;
+  }
+  .historia-paso {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    gap: 0.25rem;
+    padding: 0.75rem 0 0.75rem 2.5rem;
+    text-align: left;
+  }
+  .historia-punto {
+    position: absolute;
+    top: 1rem;
+    left: 0;
+    width: 1.25rem;
+    height: 1.25rem;
+    border: 3px solid var(--color-papel);
+  }
+
+  @media (min-width: 768px) {
+    .historia-linea {
+      left: calc(50% - 2px);
+    }
+    /* Cada paso ocupa media pantalla: impares a la izquierda, pares a la derecha */
+    .historia-paso {
+      width: 50%;
+      padding: 0.5rem 3rem 0.5rem 0;
+      text-align: right;
+    }
+    .historia-paso:nth-child(even) {
+      margin-left: 50%;
+      padding: 0.5rem 0 0.5rem 3rem;
+      text-align: left;
+    }
+    .historia-punto {
+      left: auto;
+      right: -0.625rem; /* la mitad de su ancho: queda sobre la línea */
+    }
+    .historia-paso:nth-child(even) .historia-punto {
+      right: auto;
+      left: -0.625rem;
+    }
+  }
+
+  .enlace-credito {
+    font-weight: 600;
+    text-decoration: underline;
+    text-underline-offset: 4px;
+  }
+  .enlace-credito:hover,
+  .enlace-credito:focus-visible {
+    color: var(--color-moneda);
+  }
+}
+
 /* ---------- KEYFRAMES ---------- */
 
 /* "Press Start" parpadea: se invierte a saltos, sin llegar a desaparecer */

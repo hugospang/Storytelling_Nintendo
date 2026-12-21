@@ -1089,20 +1089,252 @@
       </section>
 
       <!-- ================= CONTINUE? ================= -->
+      <!-- Una línea recorre toda la historia y termina en el botón de volver a empezar -->
       <section
         id="continue"
         aria-labelledby="continue-titulo"
-        class="flex min-h-screen flex-col justify-center bg-famicom px-5 py-24 text-papel"
+        class="overflow-clip bg-famicom px-5 pt-32 pb-16 text-papel md:pt-40"
       >
-        <div class="mx-auto w-full max-w-6xl">
+        <div class="mx-auto max-w-6xl text-center">
           <h2
             id="continue-titulo"
             class="aparecer font-pixel text-2xl leading-snug sm:text-4xl lg:text-6xl"
           >
             Continue?
           </h2>
-          <p class="aparecer mt-6 max-w-xl text-lg md:text-2xl">
-            Línea del tiempo y créditos.
+          <p class="aparecer mx-auto mt-6 max-w-2xl text-lg md:text-2xl">
+            De una baraja de cartas a la Switch 2: 136 años en una sola línea.
+          </p>
+
+          <div class="historia mt-16">
+            <span class="historia-linea bg-papel" aria-hidden="true"></span>
+            <ol>
+              <li class="historia-paso">
+                <span class="historia-punto bg-hanafuda" aria-hidden="true"></span>
+                <span class="font-pixel text-lg md:text-2xl">1889</span>
+                <span class="text-lg md:text-xl">Cartas Hanafuda</span>
+              </li>
+              <li class="historia-paso">
+                <span class="historia-punto bg-moneda" aria-hidden="true"></span>
+                <span class="font-pixel text-lg md:text-2xl">1980</span>
+                <span class="text-lg md:text-xl">Game &amp; Watch</span>
+              </li>
+              <li class="historia-paso">
+                <span class="historia-punto bg-mario" aria-hidden="true"></span>
+                <span class="font-pixel text-lg md:text-2xl">1983</span>
+                <span class="text-lg md:text-xl">NES</span>
+              </li>
+              <li class="historia-paso">
+                <span class="historia-punto bg-dmg" aria-hidden="true"></span>
+                <span class="font-pixel text-lg md:text-2xl">1989</span>
+                <span class="text-lg md:text-xl">Game Boy</span>
+              </li>
+              <li class="historia-paso">
+                <span class="historia-punto bg-uva" aria-hidden="true"></span>
+                <span class="font-pixel text-lg md:text-2xl">1990</span>
+                <span class="text-lg md:text-xl">Super Nintendo</span>
+              </li>
+              <li class="historia-paso">
+                <span class="historia-punto bg-moneda" aria-hidden="true"></span>
+                <span class="font-pixel text-lg md:text-2xl">1996</span>
+                <span class="text-lg md:text-xl">Nintendo 64</span>
+              </li>
+              <li class="historia-paso">
+                <span class="historia-punto bg-dmg" aria-hidden="true"></span>
+                <span class="font-pixel text-lg md:text-2xl">1998</span>
+                <span class="text-lg md:text-xl">Game Boy Color</span>
+              </li>
+              <li class="historia-paso">
+                <span class="historia-punto bg-uva" aria-hidden="true"></span>
+                <span class="font-pixel text-lg md:text-2xl">2001</span>
+                <span class="text-lg md:text-xl">GameCube</span>
+              </li>
+              <li class="historia-paso">
+                <span class="historia-punto bg-plata" aria-hidden="true"></span>
+                <span class="font-pixel text-lg md:text-2xl">2003</span>
+                <span class="text-lg md:text-xl">Game Boy Advance SP</span>
+              </li>
+              <li class="historia-paso">
+                <span class="historia-punto bg-plata" aria-hidden="true"></span>
+                <span class="font-pixel text-lg md:text-2xl">2004</span>
+                <span class="text-lg md:text-xl">Nintendo DS</span>
+              </li>
+              <li class="historia-paso">
+                <span class="historia-punto bg-joycon" aria-hidden="true"></span>
+                <span class="font-pixel text-lg md:text-2xl">2006</span>
+                <span class="text-lg md:text-xl">Wii</span>
+              </li>
+              <li class="historia-paso">
+                <span class="historia-punto bg-joycon" aria-hidden="true"></span>
+                <span class="font-pixel text-lg md:text-2xl">2011</span>
+                <span class="text-lg md:text-xl">Nintendo 3DS</span>
+              </li>
+              <li class="historia-paso">
+                <span class="historia-punto bg-mario" aria-hidden="true"></span>
+                <span class="font-pixel text-lg md:text-2xl">2017</span>
+                <span class="text-lg md:text-xl">Switch</span>
+              </li>
+              <li class="historia-paso">
+                <span class="historia-punto bg-mario" aria-hidden="true"></span>
+                <span class="font-pixel text-lg md:text-2xl">2025</span>
+                <span class="text-lg md:text-xl">Switch 2</span>
+              </li>
+            </ol>
+          </div>
+
+          <!-- La línea acaba aquí: en móvil va a la izquierda, como ella -->
+          <p class="text-left md:text-center">
+            <a
+              href="#inicio"
+              class="historia-boton inline-block border-4 border-papel px-5 py-4 font-pixel text-sm hover:bg-papel hover:text-famicom focus-visible:bg-papel focus-visible:text-famicom md:text-base"
+            >
+              Volver a jugar
+            </a>
+          </p>
+        </div>
+
+        <!-- Créditos: autores de los modelos 3D y fuentes de los datos -->
+        <div class="mx-auto mt-32 max-w-6xl">
+          <h3 class="aparecer font-pixel text-lg md:text-2xl">Créditos</h3>
+          <p class="aparecer mt-6">
+            Modelos 3D de Sketchfab, con licencia
+            <a
+              href="https://creativecommons.org/licenses/by/4.0/deed.es"
+              class="enlace-credito"
+              >CC BY 4.0</a
+            >:
+          </p>
+          <ul class="aparecer mt-4 grid gap-2 sm:grid-cols-2 lg:grid-cols-3">
+            <li>
+              Logo de Nintendo:
+              <a
+                href="https://sketchfab.com/3d-models/metal-nintendo-logo-fc9c103b3971494893ef643f57b19d97"
+                class="enlace-credito"
+                >Santiago Shang</a
+              >
+            </li>
+            <li>
+              Game &amp; Watch:
+              <a
+                href="https://sketchfab.com/3d-models/game-watch-free-b9888a99109b483ebe29b0044d170d4f"
+                class="enlace-credito"
+                >Marcin.Kwiatkowski</a
+              >
+            </li>
+            <li>
+              NES:
+              <a
+                href="https://sketchfab.com/3d-models/nes-console-and-controller-ffd427134d5e44b4850628030aa66236"
+                class="enlace-credito"
+                >Daz</a
+              >
+            </li>
+            <li>
+              Game Boy:
+              <a
+                href="https://sketchfab.com/3d-models/nintendo-game-boy-35ce8524d55449b5ab9d6a587a0038ed"
+                class="enlace-credito"
+                >Alice Solo</a
+              >
+            </li>
+            <li>
+              Super Nintendo:
+              <a
+                href="https://sketchfab.com/3d-models/super-nintendo-d42c35b117974ade8842f0964f5fd59e"
+                class="enlace-credito"
+                >quick_loop</a
+              >
+            </li>
+            <li>
+              Nintendo 64:
+              <a
+                href="https://sketchfab.com/3d-models/nintendo-64-0bec1e1ed1bf4a96af858008b72437a3"
+                class="enlace-credito"
+                >Joseph Rohm</a
+              >
+            </li>
+            <li>
+              Game Boy Color:
+              <a
+                href="https://sketchfab.com/3d-models/game-boy-color-277998bca398436faaece92470d93372"
+                class="enlace-credito"
+                >MaximePages</a
+              >
+            </li>
+            <li>
+              GameCube:
+              <a
+                href="https://sketchfab.com/3d-models/nintendo-gamecube-eb058040ec0a43218f0afad3aacb6ec2"
+                class="enlace-credito"
+                >AquaEquinox</a
+              >
+            </li>
+            <li>
+              Game Boy Advance SP:
+              <a
+                href="https://sketchfab.com/3d-models/gameboy-advance-sp-18c9688eaa8f4903a940c105242df15f"
+                class="enlace-credito"
+                >thegraphicsgeek</a
+              >
+            </li>
+            <li>
+              Nintendo DS:
+              <a
+                href="https://sketchfab.com/3d-models/nintendo-ds-934fdde060874d5c99b40cdf1dbb37f2"
+                class="enlace-credito"
+                >solal.sblt</a
+              >
+            </li>
+            <li>
+              Wii:
+              <a
+                href="https://sketchfab.com/3d-models/nintendo-wii-258447f719e84a2ca8b245d3d823c9ec"
+                class="enlace-credito"
+                >kristenlee</a
+              >
+            </li>
+            <li>
+              Nintendo 3DS XL:
+              <a
+                href="https://sketchfab.com/3d-models/nintendo-3ds-xl-6cf20040dc0e44559c3e69723945afcc"
+                class="enlace-credito"
+                >Joshua P.</a
+              >
+            </li>
+            <li>
+              Switch:
+              <a
+                href="https://sketchfab.com/3d-models/nintendo-switch-b94e6a6a8c564fee81c2d794da6c5712"
+                class="enlace-credito"
+                >gabrieljuan0322</a
+              >
+            </li>
+            <li>
+              Switch 2:
+              <a
+                href="https://sketchfab.com/3d-models/nintendo-switch-2-realistic-3d-model-03e83c4832fc4cdcacb7724937509908"
+                class="enlace-credito"
+                >NAIT Studio</a
+              >
+            </li>
+          </ul>
+          <p class="aparecer mt-8">
+            Datos de ventas:
+            <a
+              href="https://www.nintendo.co.jp/ir/en/finance/hard_soft/index.html"
+              class="enlace-credito"
+              >Nintendo</a
+            >
+            y
+            <a
+              href="https://gematsu.com/2026/11/switch-2-worldwide-sales-top-26-35-million-switch-tops-157-20-million"
+              class="enlace-credito"
+              >Gematsu</a
+            >.
+          </p>
+          <p class="aparecer mt-2">
+            Nintendo y sus consolas son marcas de Nintendo. Este es un trabajo
+            de clase, sin relación con la empresa.
           </p>
         </div>
       </section>
