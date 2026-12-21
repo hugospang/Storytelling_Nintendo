@@ -57,6 +57,7 @@ function empezar() {
   cargaWeb.classList.add("oculta");
   lenis.start();
   ScrollTrigger.refresh(); // recalcula posiciones con todo ya cargado
+  lenis.resize(); // y Lenis vuelve a medir la página, que ahora es más larga
 
   if (intro) {
     intro.play();
