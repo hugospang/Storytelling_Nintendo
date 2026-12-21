@@ -314,8 +314,14 @@ function animarPagina() {
      gira 360 grados y van entrando los datos. */
   const visorNes = document.querySelector("#nes-3d");
   const ventas = document.querySelector("#nes-ventas");
-  const giroNes = { angulo: 0 };
+  // La distancia es la de la cámara: cuanto menor, más grande se ve la consola
+  const giroNes = { angulo: 0, distancia: 100 };
   const contadorNes = { valor: 0 };
+
+  const girarNes = function () {
+    visorNes.cameraOrbit =
+      giroNes.angulo + "deg 70deg " + giroNes.distancia + "%";
+  };
 
   gsap.set(".nes-escena", { backgroundColor: "#16171d" });
   gsap.set("#nes-titulo", { color: "#ffffff" });
@@ -337,16 +343,13 @@ function animarPagina() {
     .to(".nes-escena", { backgroundColor: "#ffffff" }, 1)
     .to("#nes-titulo", { color: "#16171d" }, 1)
     .from(".nes-visor", { autoAlpha: 0, y: 120 }, 1.2)
+    // Da la vuelta entera de lejos, para que no se corte...
+    .to(giroNes, { angulo: 360, duration: 2.4, onUpdate: girarNes }, 1.2)
+    // ...y al quedar de frente se acerca
     .to(
       giroNes,
-      {
-        angulo: 360,
-        duration: 3,
-        onUpdate: function () {
-          visorNes.cameraOrbit = giroNes.angulo + "deg 70deg 65%";
-        },
-      },
-      1.2,
+      { distancia: 72, duration: 0.8, ease: "power1.out", onUpdate: girarNes },
+      3.4,
     )
     .from(".nes-dato", { autoAlpha: 0, y: 40, duration: 0.4, stagger: 0.7 }, 1.8)
     // Las ventas cuentan desde 0, con coma decimal
@@ -445,7 +448,8 @@ function animarPagina() {
      La escena se queda fija y movemos la tira hacia la izquierda.
      xPercent es un % del ancho de la tira: un panel es un tercio. */
   const consolasBits = gsap.utils.toArray(".bits-visor");
-  const monedas = gsap.utils.toArray(".bits-moneda");
+  // La Nintendo 64 lleva mando y cable: la acercamos para que no quede pequeña
+  const distancias = ["118%", "97%", "118%"];
 
   // Las tres consolas se descargan al acercarnos, aunque dos aún no se vean
   ScrollTrigger.create({
@@ -478,31 +482,97 @@ function animarPagina() {
     // La pausa de GameCube, antes de soltar la sección
     .to({}, { duration: 0.8 }, 3.6);
 
-  // Cada moneda gira sobre sí misma cuando llega su panel, como en los juegos
-  monedas.forEach(function (moneda, i) {
-    bits.from(moneda, { scaleX: 0, duration: 0.5, ease: "none" }, i * 1.8);
-  });
-
-  // Cada consola gira mientras su panel cruza la pantalla
   consolasBits.forEach(function (visor, i) {
-    const giro = { angulo: -40 };
+    const giro = { angulo: -35 };
+    // Momento en el que su panel ya está quieto en pantalla
+    const llegada = i * 1.8;
 
+    const girar = function () {
+      visor.cameraOrbit = giro.angulo + "deg 65deg " + distancias[i];
+    };
+
+    // Las que vienen de fuera dan casi una vuelta mientras entran
+    if (i > 0) {
+      giro.angulo = -330;
+      bits.to(
+        giro,
+        { angulo: -35, ease: "power1.out", onUpdate: girar },
+        llegada - 1,
+      );
+    }
+
+    // Ya paradas, giran despacio para verlas por los dos lados
     bits.to(
       giro,
-      {
-        angulo: 40,
-        duration: 2.2,
-        ease: "none",
-        onUpdate: function () {
-          visor.cameraOrbit = giro.angulo + "deg 65deg 110%";
-        },
-      },
-      // La primera empieza en 0; las demás, cuando asoman
-      Math.max(0, i * 1.8 - 0.8),
+      { angulo: 35, duration: 0.8, ease: "none", onUpdate: girar },
+      llegada,
     );
   });
 
-  /* ---------- 9 · TEXTOS QUE APARECEN: toggleActions ----------
+  /* ---------- 10 · 2004, DOS PANTALLAS: pin + scrub ----------
+     La DS gira hasta quedar de espaldas. Ahí la cambiamos por la 3DS,
+     que termina la vuelta. El ojo lo ve como una transformación. */
+  const visorDs = document.querySelector("#ds-3d");
+  const visor3ds = document.querySelector("#tresds-3d");
+  const textosDs = gsap.utils.toArray(".ds-texto");
+  const giroDs = { angulo: -35 };
+  const giro3ds = { angulo: -180 };
+
+  const girarDs = function () {
+    visorDs.cameraOrbit = giroDs.angulo + "deg 70deg auto";
+  };
+  const girar3ds = function () {
+    visor3ds.cameraOrbit = giro3ds.angulo + "deg 70deg auto";
+  };
+
+  gsap.set([visor3ds, textosDs[1]], { autoAlpha: 0 });
+  // El trazo mide 1 (pathLength) y empieza escondido
+  gsap.set(".ds-trazo", { strokeDasharray: "1 2", strokeDashoffset: 1 });
+
+  const dosPantallas = gsap.timeline({
+    defaults: { duration: 0.4, ease: "none" },
+    scrollTrigger: {
+      trigger: ".ds-escena",
+      start: "top top",
+      end: "+=300%",
+      pin: true,
+      scrub: 1,
+      markers: verMarcadores,
+    },
+  });
+
+  dosPantallas
+    // Nintendo DS: gira despacio mientras el lápiz rodea la palabra "tocar"
+    .to(giroDs, { angulo: 15, duration: 1, onUpdate: girarDs }, 0)
+    .to(".ds-trazo", { strokeDashoffset: 0, duration: 0.5 }, 0.2)
+    // Acelera hasta darnos la espalda
+    .to(textosDs[0], { autoAlpha: 0, y: -40, duration: 0.3 }, 1.1)
+    .to(
+      giroDs,
+      { angulo: 180, duration: 0.6, ease: "power1.in", onUpdate: girarDs },
+      1,
+    )
+    // El cambio
+    .to(visor3ds, { autoAlpha: 1, duration: 0.05 }, 1.6)
+    .to(visorDs, { autoAlpha: 0, duration: 0.05 }, 1.62)
+    // Nintendo 3DS: termina la vuelta y frena
+    .to(
+      giro3ds,
+      { angulo: -15, duration: 0.6, ease: "power1.out", onUpdate: girar3ds },
+      1.65,
+    )
+    .fromTo(
+      textosDs[1],
+      { autoAlpha: 0, y: 40 },
+      { autoAlpha: 1, y: 0, duration: 0.3 },
+      1.8,
+    )
+    // El año se ve doble hasta que la roja y la azul se juntan
+    .from(".ds-copia.text-mario", { x: -24, duration: 0.7 }, 1.8)
+    .from(".ds-copia.text-joycon", { x: 24, duration: 0.7 }, 1.8)
+    .to(giro3ds, { angulo: 25, duration: 0.8, onUpdate: girar3ds }, 2.25);
+
+  /* ---------- 11 · TEXTOS QUE APARECEN: toggleActions ----------
      Cualquier elemento con la clase .aparecer entra al verse en pantalla */
   gsap.utils.toArray(".aparecer").forEach(function (elemento) {
     gsap.from(elemento, {

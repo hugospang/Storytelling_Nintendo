@@ -235,26 +235,54 @@
   }
 
   /* ---- 1983 · NES ---- */
-  .nes-visor {
-    flex: 1; /* ocupa el alto que dejan el título y los datos */
-    min-height: 16rem;
-  }
-  .nes-crisis {
-    width: 100%;
+  .nes-rejilla {
+    display: grid;
+    gap: 1.5rem;
     max-width: 72rem;
-    margin: 2rem auto;
+    margin-inline: auto;
   }
-  /* Con JavaScript, el "game over" se coloca encima, en el centro */
+  .nes-visor {
+    height: 48svh;
+  }
+  .nes-datos {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 1rem;
+  }
+  @media (min-width: 768px) {
+    .nes-rejilla {
+      grid-template-columns: 2fr 3fr;
+      grid-template-rows: auto auto 1fr;
+      column-gap: 3rem;
+      min-height: calc(100svh - 8rem);
+    }
+    .nes-rejilla > * {
+      grid-column: 1;
+    }
+    /* La consola ocupa toda la columna derecha */
+    .nes-rejilla > .nes-visor {
+      grid-column: 2;
+      grid-row: 1 / -1;
+      height: 80svh;
+      align-self: center;
+    }
+    .nes-datos {
+      grid-template-columns: 1fr;
+      grid-row: 3;
+      gap: 2rem;
+      align-self: center;
+      max-width: 22rem;
+    }
+  }
+  /* Con JavaScript, el "game over" se centra en el hueco que queda bajo el año */
   .js .nes-crisis {
     position: absolute;
-    inset: 0;
+    inset: 12rem 0 0;
     display: flex;
     flex-direction: column;
     align-items: center;
     justify-content: center;
-    max-width: none;
-    margin: 0;
-    padding: 1.25rem;
+    padding: 1.25rem 1.25rem 6rem;
     color: var(--color-papel);
     text-align: center;
   }
@@ -349,24 +377,63 @@
     }
   }
 
-  /* La moneda y la consola comparten centro: la moneda va detrás */
-  .bits-consola {
-    position: relative;
-  }
-  .bits-moneda {
-    position: absolute;
-    inset: 0;
-    margin: auto;
-    height: 78%;
-  }
   .bits-visor {
-    position: relative;
-    height: 38svh;
+    height: 44svh;
   }
   @media (min-width: 768px) {
-    .bits-visor {
-      height: 70svh;
+    /* La consola se lleva más sitio que el texto */
+    .bits-consola {
+      flex: 1.5;
     }
+    .bits-visor {
+      height: 82svh;
+      /* Más ancho que su columna: así las esquinas no se cortan al girar */
+      width: 124%;
+      margin-inline: -12%;
+    }
+  }
+}
+
+/* ---------- COMPONENTS: 2004, de DS a 3DS ---------- */
+@layer components {
+  .ds-visor {
+    height: 46svh;
+  }
+  @media (min-width: 768px) {
+    .ds-visor {
+      height: 82svh;
+    }
+  }
+  /* Con JavaScript, consolas y textos se ponen uno encima de otro y GSAP los cambia */
+  .js .ds-consolas {
+    display: grid;
+  }
+  .js .ds-visor,
+  .js .ds-texto {
+    grid-area: 1 / 1;
+    align-self: center;
+  }
+
+  /* Sin animaciones se leen los dos seguidos, con aire entre ellos */
+  html:not(.js) .ds-texto + .ds-texto {
+    margin-top: 6rem;
+  }
+
+  .ds-circulo {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: 135%;
+    max-width: none;
+    transform: translate(-50%, -50%);
+    overflow: visible;
+  }
+
+  .ds-copia {
+    position: absolute;
+    top: 0;
+    left: 0;
+    mix-blend-mode: multiply; /* rojo y azul se mezclan, como la tinta */
   }
 }
 

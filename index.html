@@ -74,7 +74,7 @@
     <!-- ================= CABECERA ================= -->
     <header
       id="cabecera"
-      class="fixed inset-x-0 top-0 z-40 bg-famicom text-papel"
+      class="fixed inset-x-0 top-0 z-40 border-b-4 border-famicom bg-famicom text-papel"
     >
       <div
         class="mx-auto flex max-w-6xl items-center justify-between px-5 py-4"
@@ -410,59 +410,62 @@
       <!-- pin + scrub: del "game over" del 83 a la consola, que gira 360 grados -->
       <section id="nes" aria-labelledby="nes-titulo" class="bg-papel">
         <div
-          class="nes-escena relative flex min-h-[100svh] flex-col overflow-clip px-5 pt-24 pb-8"
+          class="nes-escena relative min-h-[100svh] overflow-clip px-5 pt-24 pb-8"
         >
-          <h2
-            id="nes-titulo"
-            class="mx-auto w-full max-w-6xl font-pixel text-5xl leading-none sm:text-6xl lg:text-8xl"
-          >
-            1983<span class="sr-only">: NES</span>
-          </h2>
+          <!-- Texto a la izquierda y consola a la derecha -->
+          <div class="nes-rejilla">
+            <h2
+              id="nes-titulo"
+              class="font-pixel text-5xl leading-none sm:text-6xl lg:text-8xl"
+            >
+              1983<span class="sr-only">: NES</span>
+            </h2>
 
-          <div class="nes-crisis">
-            <p class="font-pixel text-2xl leading-snug sm:text-4xl lg:text-6xl">
-              Game over
-            </p>
-            <p class="mt-6 max-w-lg text-lg md:text-2xl">
-              Demasiadas consolas y demasiados juegos malos. En Estados Unidos,
-              el negocio del videojuego se hunde.
-            </p>
-          </div>
-
-          <model-viewer
-            id="nes-3d"
-            class="visor nes-visor"
-            src="models/nes_console.glb"
-            alt="Consola NES gris con su mando conectado"
-            camera-orbit="0deg 70deg 65%"
-            min-camera-orbit="auto auto 50%"
-            shadow-intensity="1"
-            interaction-prompt="none"
-          >
-            <div slot="progress-bar" class="visor-carga">
-              <p class="font-pixel text-xs">
-                <span class="visor-porcentaje">0</span> %
+            <div class="nes-crisis">
+              <p class="font-pixel text-xl leading-snug sm:text-2xl lg:text-4xl">
+                Game over
               </p>
-              <div class="carga-barra">
-                <span class="visor-relleno carga-relleno"></span>
-              </div>
+              <p class="mt-6 max-w-md text-lg md:text-xl">
+                Demasiadas consolas y demasiados juegos malos. En Estados Unidos,
+                el negocio del videojuego se hunde.
+              </p>
             </div>
-          </model-viewer>
 
-          <ul class="mx-auto grid w-full max-w-6xl grid-cols-3 gap-4 md:gap-10">
-            <li class="nes-dato">
-              <p class="nes-cifra">1983</p>
-              <p>Nace en Japón con el nombre de Famicom.</p>
-            </li>
-            <li class="nes-dato">
-              <p class="nes-cifra">1985</p>
-              <p>Llega a Estados Unidos. Ahora se llama NES.</p>
-            </li>
-            <li class="nes-dato">
-              <p class="nes-cifra"><span id="nes-ventas">61,9</span></p>
-              <p>Millones de consolas vendidas. Partida salvada.</p>
-            </li>
-          </ul>
+            <model-viewer
+              id="nes-3d"
+              class="visor nes-visor"
+              src="models/nes_console.glb"
+              alt="Consola NES gris con su mando conectado"
+              camera-orbit="0deg 70deg 72%"
+              min-camera-orbit="auto auto 50%"
+              shadow-intensity="1"
+              interaction-prompt="none"
+            >
+              <div slot="progress-bar" class="visor-carga">
+                <p class="font-pixel text-xs">
+                  <span class="visor-porcentaje">0</span> %
+                </p>
+                <div class="carga-barra">
+                  <span class="visor-relleno carga-relleno"></span>
+                </div>
+              </div>
+            </model-viewer>
+
+            <ul class="nes-datos">
+              <li class="nes-dato">
+                <p class="nes-cifra">1983</p>
+                <p>Nace en Japón con el nombre de Famicom.</p>
+              </li>
+              <li class="nes-dato">
+                <p class="nes-cifra">1985</p>
+                <p>Llega a Estados Unidos. Ahora se llama NES.</p>
+              </li>
+              <li class="nes-dato">
+                <p class="nes-cifra"><span id="nes-ventas">61,9</span></p>
+                <p>Millones de consolas vendidas. Partida salvada.</p>
+              </li>
+            </ul>
+          </div>
         </div>
       </section>
 
@@ -672,17 +675,13 @@
       </section>
 
       <!-- ================= 1990 · MÁS POTENCIA ================= -->
-      <section
-        id="bits"
-        aria-labelledby="bits-titulo"
-        class="bg-famicom text-papel"
-      >
+      <section id="bits" aria-labelledby="bits-titulo">
         <!-- Scroll horizontal: la escena se fija y la tira se mueve de lado.
-             La moneda de detrás mejora con cada consola: píxeles, polígonos y curva -->
+             Cada consola tiene su color plano y llega dando una vuelta -->
         <div class="bits-escena">
           <div class="bits-tira">
-            <!-- Super Nintendo: moneda de píxeles -->
-            <article class="bits-panel">
+            <!-- Super Nintendo -->
+            <article class="bits-panel bg-famicom text-papel">
               <div class="bits-texto">
                 <h2
                   id="bits-titulo"
@@ -705,22 +704,12 @@
                 </p>
               </div>
               <div class="bits-consola">
-                <svg class="bits-moneda" viewBox="0 0 16 16" aria-hidden="true">
-                  <path
-                    class="fill-moneda"
-                    d="M5 0H11V1H13V2H14V3H15V5H16V11H15V13H14V14H13V15H11V16H5V15H3V14H2V13H1V11H0V5H1V3H2V2H3V1H5Z"
-                  />
-                  <path
-                    class="fill-papel/40"
-                    d="M5 1H11V2H5V3H3V5H2V11H1V5H2V3H3V2H5Z"
-                  />
-                </svg>
                 <model-viewer
                   id="snes-3d"
                   class="visor bits-visor"
                   src="models/super_nintendo.glb"
                   alt="Super Nintendo gris"
-                  camera-orbit="-40deg 65deg 110%"
+                  camera-orbit="-40deg 65deg 118%"
                   interaction-prompt="none"
                 >
                   <div slot="progress-bar" class="visor-carga">
@@ -735,11 +724,11 @@
               </div>
             </article>
 
-            <!-- Nintendo 64: moneda de polígonos -->
-            <article class="bits-panel">
+            <!-- Nintendo 64 -->
+            <article class="bits-panel bg-moneda">
               <div class="bits-texto">
                 <h3 class="font-pixel text-5xl leading-none sm:text-6xl lg:text-8xl">1996</h3>
-                <p class="mt-4 font-pixel text-sm text-moneda md:mt-6 md:text-2xl">
+                <p class="mt-4 font-pixel text-sm md:mt-6 md:text-2xl">
                   64 bits
                 </p>
                 <p class="mt-3 max-w-md md:mt-6 md:text-xl">
@@ -747,32 +736,20 @@
                   una palanca bajo el pulgar lo mueve en cualquier dirección.
                 </p>
                 <p class="mt-3 md:mt-6 md:text-xl">
-                  <span class="font-pixel text-xl text-moneda md:text-4xl"
+                  <span class="font-pixel text-xl md:text-4xl"
                     >32,9</span
                   >
                   millones vendidos
                 </p>
               </div>
               <div class="bits-consola">
-                <svg class="bits-moneda" viewBox="0 0 16 16" aria-hidden="true">
-                  <polygon
-                    class="fill-moneda"
-                    points="8,0 13.7,2.3 16,8 13.7,13.7 8,16 2.3,13.7 0,8 2.3,2.3"
-                  />
-                  <polygon class="fill-papel/30" points="8,8 8,0 13.7,2.3" />
-                  <polygon class="fill-famicom/10" points="8,8 16,8 13.7,13.7" />
-                  <polygon class="fill-famicom/25" points="8,8 13.7,13.7 8,16" />
-                  <polygon class="fill-famicom/35" points="8,8 8,16 2.3,13.7" />
-                  <polygon class="fill-famicom/25" points="8,8 2.3,13.7 0,8" />
-                  <polygon class="fill-famicom/10" points="8,8 0,8 2.3,2.3" />
-                  <polygon class="fill-papel/20" points="8,8 2.3,2.3 8,0" />
-                </svg>
                 <model-viewer
                   id="n64-3d"
                   class="visor bits-visor"
                   src="models/nintendo_64.glb"
                   alt="Nintendo 64 de color gris oscuro"
-                  camera-orbit="-40deg 65deg 110%"
+                  camera-orbit="-40deg 65deg 97%"
+                  min-camera-orbit="auto auto 50%"
                   interaction-prompt="none"
                 >
                   <div slot="progress-bar" class="visor-carga">
@@ -787,11 +764,11 @@
               </div>
             </article>
 
-            <!-- GameCube: moneda perfecta -->
-            <article class="bits-panel">
+            <!-- GameCube -->
+            <article class="bits-panel bg-hanafuda">
               <div class="bits-texto">
                 <h3 class="font-pixel text-5xl leading-none sm:text-6xl lg:text-8xl">2001</h3>
-                <p class="mt-4 font-pixel text-sm text-moneda md:mt-6 md:text-2xl">
+                <p class="mt-4 font-pixel text-sm text-uva md:mt-6 md:text-2xl">
                   Adiós, cartucho
                 </p>
                 <p class="mt-3 max-w-md md:mt-6 md:text-xl">
@@ -800,29 +777,19 @@
                   <strong>Toca cambiar las reglas.</strong>
                 </p>
                 <p class="mt-3 md:mt-6 md:text-xl">
-                  <span class="font-pixel text-xl text-moneda md:text-4xl"
+                  <span class="font-pixel text-xl text-uva md:text-4xl"
                     >21,7</span
                   >
                   millones vendidos
                 </p>
               </div>
               <div class="bits-consola">
-                <svg class="bits-moneda" viewBox="0 0 16 16" aria-hidden="true">
-                  <defs>
-                    <radialGradient id="brillo" cx="0.35" cy="0.25" r="0.9">
-                      <stop offset="0" stop-color="#ffffff" />
-                      <stop offset="0.45" stop-color="#f2a900" />
-                      <stop offset="1" stop-color="#8a5a00" />
-                    </radialGradient>
-                  </defs>
-                  <circle cx="8" cy="8" r="8" fill="url(#brillo)" />
-                </svg>
                 <model-viewer
                   id="gc-3d"
                   class="visor bits-visor"
                   src="models/nintendo_gamecube.glb"
                   alt="GameCube con forma de cubo"
-                  camera-orbit="-40deg 65deg 110%"
+                  camera-orbit="-40deg 65deg 118%"
                   interaction-prompt="none"
                 >
                   <div slot="progress-bar" class="visor-carga">
@@ -841,21 +808,98 @@
       </section>
 
       <!-- ================= 2004 · DOS PANTALLAS ================= -->
-      <section
-        id="ds"
-        aria-labelledby="ds-titulo"
-        class="flex min-h-screen flex-col justify-center bg-papel px-5 py-24"
-      >
-        <div class="mx-auto w-full max-w-6xl">
-          <h2
-            id="ds-titulo"
-            class="aparecer font-pixel text-5xl leading-none sm:text-6xl lg:text-8xl"
-          >
-            2004<span class="sr-only">: dos pantallas</span>
-          </h2>
-          <p class="aparecer mt-6 max-w-xl text-lg md:text-2xl">
-            Nintendo DS, la pantalla táctil y 3DS.
-          </p>
+      <!-- pin + scrub: la DS da media vuelta y al terminar el giro ya es una 3DS -->
+      <section id="ds" aria-labelledby="ds-titulo" class="bg-plata">
+        <div
+          class="ds-escena mx-auto flex min-h-[100svh] max-w-6xl flex-col justify-center gap-4 px-5 pt-20 pb-8 md:grid md:grid-cols-5 md:items-center md:gap-6"
+        >
+          <!-- Cada consola tiene su texto y se turnan, igual que en 1889 -->
+          <div class="pasos md:col-span-2">
+            <div class="ds-texto">
+              <h2
+                id="ds-titulo"
+                class="font-pixel text-5xl leading-none sm:text-6xl lg:text-8xl"
+              >
+                2004<span class="sr-only">: dos pantallas</span>
+              </h2>
+              <p class="mt-6 text-lg md:mt-10 md:text-2xl">
+                <strong>Nintendo DS.</strong> Una pantalla para mirar y otra
+                para
+                <!-- El círculo se dibuja como si lo hiciera el lápiz táctil -->
+                <span class="relative mx-1 inline-block"
+                  ><strong>tocar.</strong
+                  ><svg
+                    class="ds-circulo"
+                    viewBox="0 0 120 60"
+                    aria-hidden="true"
+                  >
+                    <path
+                      class="ds-trazo fill-none stroke-mario"
+                      d="M84 7C40 1 5 14 6 32C7 50 40 56 70 54C100 52 116 40 114 27C112 12 80 4 46 9"
+                      pathLength="1"
+                      stroke-width="4"
+                    />
+                  </svg></span
+                >
+                154 millones de consolas vendidas.
+              </p>
+            </div>
+            <div class="ds-texto">
+              <!-- Tres copias del año: al juntarse la roja y la azul, deja de verse doble -->
+              <h3
+                class="relative font-pixel text-5xl leading-none sm:text-6xl lg:text-8xl"
+              >
+                <span class="ds-copia text-mario" aria-hidden="true">2011</span>
+                <span class="ds-copia text-joycon" aria-hidden="true"
+                  >2011</span
+                >
+                <span class="relative">2011</span>
+              </h3>
+              <p class="mt-6 text-lg md:mt-10 md:text-2xl">
+                <strong>Nintendo 3DS.</strong> La imagen gana profundidad, y sin
+                ponerse gafas. Un año después crece con el modelo XL.
+              </p>
+            </div>
+          </div>
+
+          <div class="ds-consolas md:col-span-3">
+            <model-viewer
+              id="ds-3d"
+              class="visor ds-visor"
+              src="models/nintendo_ds.glb"
+              alt="Nintendo DS negra, abierta, con sus dos pantallas"
+              camera-orbit="-35deg 70deg auto"
+              shadow-intensity="1"
+              interaction-prompt="none"
+            >
+              <div slot="progress-bar" class="visor-carga">
+                <p class="font-pixel text-xs">
+                  <span class="visor-porcentaje">0</span> %
+                </p>
+                <div class="carga-barra">
+                  <span class="visor-relleno carga-relleno"></span>
+                </div>
+              </div>
+            </model-viewer>
+            <model-viewer
+              id="tresds-3d"
+              class="visor ds-visor"
+              src="models/nintendo_3ds_xl.glb"
+              alt="Nintendo 3DS XL roja por fuera y negra por dentro, abierta"
+              camera-orbit="25deg 70deg auto"
+              shadow-intensity="1"
+              interaction-prompt="none"
+            >
+              <div slot="progress-bar" class="visor-carga">
+                <p class="font-pixel text-xs">
+                  <span class="visor-porcentaje">0</span> %
+                </p>
+                <div class="carga-barra">
+                  <span class="visor-relleno carga-relleno"></span>
+                </div>
+              </div>
+            </model-viewer>
+          </div>
         </div>
       </section>
 
