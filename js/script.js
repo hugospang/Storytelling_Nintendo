@@ -572,7 +572,7 @@ function animarPagina() {
     .from(".ds-copia.text-joycon", { x: 24, duration: 0.7 }, 1.8)
     .to(giro3ds, { angulo: 25, duration: 0.8, onUpdate: girar3ds }, 2.25);
 
-    /* ---------- 11 · 2006, WII: pin + scrub ----------
+  /* ---------- 11 · 2006, WII: pin + scrub ----------
      Cada texto entra con el gesto de un golpe de tenis: gira desde abajo,
      se pasa un poco y vuelve. La consola y sus mandos giran a la vez. */
   const visorWii = document.querySelector("#wii-3d");
@@ -638,7 +638,107 @@ function animarPagina() {
     );
   });
 
-  /* ---------- 11 · TEXTOS QUE APARECEN: toggleActions ----------
+  /* ---------- 12 · 2017, SWITCH: toggleActions + pin + scrub ----------
+     Al llegar, el 17 cae y encaja con el 20, como un mando en la consola */
+  gsap.from(".switch-derecha", {
+    yPercent: -140,
+    duration: 0.9,
+    ease: "bounce.out",
+    scrollTrigger: {
+      trigger: ".switch-escena",
+      start: "top 30%",
+      toggleActions: "play none none reverse",
+      markers: verMarcadores,
+    },
+  });
+
+  const visorSwitch = document.querySelector("#switch-3d");
+  const textosSwitch = gsap.utils.toArray(".switch-texto");
+  const giroSwitch = { angulo: -35, altura: 75, distancia: 95 };
+  // En pantallas apaisadas sobra sitio a los lados y la cámara se acerca más
+  if (window.matchMedia("(min-aspect-ratio: 5/4)").matches) {
+    giroSwitch.distancia = 72;
+  }
+
+  const girarSwitch = function () {
+    visorSwitch.cameraOrbit =
+      giroSwitch.angulo +
+      "deg " +
+      giroSwitch.altura +
+      "deg " +
+      giroSwitch.distancia +
+      "%";
+  };
+  girarSwitch();
+
+  gsap.set([textosSwitch[1], textosSwitch[2]], { autoAlpha: 0 });
+  gsap.set(".mando-nuevo", { autoAlpha: 0, yPercent: -140 });
+
+  const cambioSwitch = gsap.timeline({
+    defaults: { duration: 0.3, ease: "none" },
+    scrollTrigger: {
+      trigger: ".switch-escena",
+      start: "top top",
+      end: "+=350%",
+      pin: true,
+      scrub: 1,
+      markers: verMarcadores,
+    },
+  });
+
+  cambioSwitch
+    // La consola gira despacio de un lado a otro, siempre mirándonos
+    .to(
+      giroSwitch,
+      { angulo: 30, altura: 72, duration: 2.4, onUpdate: girarSwitch },
+      0,
+    )
+    .to(textosSwitch[0], { autoAlpha: 0, y: -30 }, 1)
+    .fromTo(
+      textosSwitch[1],
+      { autoAlpha: 0, y: 30 },
+      { autoAlpha: 1, y: 0 },
+      1.3,
+    )
+    .to(textosSwitch[1], { autoAlpha: 0, y: -30 }, 2.4)
+    // El 17 se suelta hacia arriba y el 25 baja en su lugar: segundo "clic"
+    .to(".mando-derecho:not(.mando-nuevo)", { autoAlpha: 0, yPercent: -140 }, 2.4)
+    .to(".mando-nuevo", { autoAlpha: 1, duration: 0.1 }, 2.6)
+    .to(".mando-nuevo", { yPercent: 0, duration: 0.5, ease: "bounce.out" }, 2.6)
+    // A la vez, la consola da una vuelta entera y queda de frente
+    .to(
+      giroSwitch,
+      {
+        angulo: 360,
+        altura: 85,
+        duration: 0.9,
+        ease: "power2.inOut",
+        onUpdate: girarSwitch,
+      },
+      2.4,
+    )
+    // Se aleja en mitad de la vuelta y regresa (yoyo), para que no se corte
+    .to(
+      giroSwitch,
+      {
+        distancia: "+=30",
+        duration: 0.45,
+        repeat: 1,
+        yoyo: true,
+        onUpdate: girarSwitch,
+      },
+      2.4,
+    )
+    .fromTo(
+      textosSwitch[2],
+      { autoAlpha: 0, y: 30 },
+      { autoAlpha: 1, y: 0 },
+      2.9,
+    )
+    // Una pausa para leer antes de soltar la sección
+    .to({}, { duration: 0.8 });
+
+  /* ---------- 13 · TEXTOS QUE APARECEN: toggleActions ----------
      Cualquier elemento con la clase .aparecer entra al verse en pantalla */
   gsap.utils.toArray(".aparecer").forEach(function (elemento) {
     gsap.from(elemento, {

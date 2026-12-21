@@ -452,6 +452,42 @@
   }
 }
 
+/* ---------- COMPONENTS: 2017, Switch ---------- */
+@layer components {
+  /* Cada mitad del año tiene la forma de un mando */
+  .mando {
+    grid-area: 1 / 1;
+    padding: 0.35em 0.2em 0.3em 0.3em;
+  }
+  .mando-izquierdo {
+    border-radius: 0.6em 0 0 0.6em;
+  }
+  .mando-derecho {
+    border-radius: 0 0.6em 0.6em 0;
+  }
+  /* El 25 solo aparece con la animación */
+  html:not(.js) .mando-nuevo {
+    display: none;
+  }
+
+  .js .switch-texto {
+    grid-area: 1 / 1;
+    align-self: center;
+  }
+  /* Márgenes negativos: más lienzo para que la consola no se corte al girar */
+  .switch-visor {
+    width: auto;
+    height: 46svh;
+    margin: -3svh -1.25rem;
+  }
+  @media (min-width: 768px) {
+    .switch-visor {
+      height: 68svh;
+      margin-block: -6svh;
+    }
+  }
+}
+
 /* ---------- KEYFRAMES ---------- */
 
 /* "Press Start" parpadea: se invierte a saltos, sin llegar a desaparecer */
