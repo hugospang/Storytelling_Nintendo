@@ -1341,13 +1341,74 @@
     </main>
 
     <!-- ================= PIE ================= -->
-    <footer class="bg-famicom px-5 py-10 text-sm text-papel">
-      <div class="mx-auto max-w-6xl">
-        <p>Hugo Spangenberg y José María Cancho</p>
-        <p class="mt-1 text-hanafuda">
-          Proyecto académico · Maquetación web con hojas de estilo · UDIT
-          2026/27
-        </p>
+    <!-- Rojo como la cabecera: la web empieza y termina con el color de la marca -->
+    <footer id="pie" class="bg-mario text-papel">
+      <!-- Franja con los colores de la paleta -->
+      <div class="franja bg-famicom" aria-hidden="true">
+        <span class="franja-color bg-hanafuda"></span>
+        <span class="franja-color bg-moneda"></span>
+        <span class="franja-color bg-papel"></span>
+        <span class="franja-color bg-dmg"></span>
+        <span class="franja-color bg-uva"></span>
+        <span class="franja-color bg-plata"></span>
+        <span class="franja-color bg-joycon"></span>
+        <span class="franja-color bg-mario"></span>
+      </div>
+
+      <div
+        class="mx-auto grid max-w-6xl gap-12 px-5 pt-16 pb-12 md:grid-cols-2 lg:grid-cols-4"
+      >
+        <div class="md:col-span-2">
+          <a href="#inicio" class="enlace-logo inline-block">
+            <img
+              src="img/nintendo_logo_blanco.png"
+              alt="Nintendo: volver a la portada"
+              width="640"
+              height="160"
+              class="h-14 w-auto md:h-20"
+            />
+          </a>
+          <p class="mt-8 font-pixel text-lg leading-relaxed md:text-2xl">
+            Gracias por jugar
+          </p>
+          <p class="mt-4 max-w-sm">
+            136 años de Nintendo, de las cartas Hanafuda a la Switch 2,
+            contados con el scroll.
+          </p>
+        </div>
+
+        <nav aria-labelledby="pie-historia">
+          <h2 id="pie-historia" class="font-pixel text-sm">La historia</h2>
+          <ul class="mt-4">
+              <li><a href="#origenes" class="enlace-menu">1889 · Las cartas</a></li>
+              <li><a href="#gamewatch" class="enlace-menu">1980 · Game &amp; Watch</a></li>
+              <li><a href="#nes" class="enlace-menu">1983 · NES</a></li>
+              <li><a href="#gameboy" class="enlace-menu">1989 · En el bolsillo</a></li>
+              <li><a href="#bits" class="enlace-menu">1990 · Más potencia</a></li>
+              <li><a href="#ds" class="enlace-menu">2004 · Dos pantallas</a></li>
+              <li><a href="#wii" class="enlace-menu">2006 · Wii</a></li>
+              <li><a href="#switch" class="enlace-menu">2017 · Switch</a></li>
+              <li><a href="#switch2" class="enlace-menu">2025 · Switch 2</a></li>
+              <li><a href="#continue" class="enlace-menu">Continue?</a></li>
+          </ul>
+        </nav>
+
+        <div>
+          <h2 class="font-pixel text-sm">El proyecto</h2>
+          <ul class="mt-6 grid gap-3 text-sm">
+            <li class="font-semibold">Hugo Spangenberg</li>
+            <li class="font-semibold">José María Cancho</li>
+            <li>Maquetación web con hojas de estilo</li>
+            <li>UDIT · Curso 2026/27</li>
+            <li>
+              <a
+                href="https://github.com/hugospang/Storytelling_Nintendo"
+                class="enlace-menu"
+                >Ver el código en GitHub</a
+              >
+            </li>
+          </ul>
+        </div>
       </div>
     </footer>
 
