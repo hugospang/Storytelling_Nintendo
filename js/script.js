@@ -63,6 +63,28 @@ function empezar() {
   }
 }
 
+/* ---------- 0.2 · CARGA DE LOS VISORES 3D ----------
+   Cada consola se descarga al acercarnos a ella y enseña su propia barra */
+document.querySelectorAll(".visor").forEach(function (visor) {
+  const carga = visor.querySelector(".visor-carga");
+  const relleno = visor.querySelector(".visor-relleno");
+  const porcentaje = visor.querySelector(".visor-porcentaje");
+
+  visor.addEventListener("progress", function (evento) {
+    const progreso = Math.round(evento.detail.totalProgress * 100);
+    relleno.style.width = progreso + "%";
+    porcentaje.textContent = progreso;
+  });
+
+  visor.addEventListener("load", function () {
+    carga.classList.add("oculta");
+  });
+
+  visor.addEventListener("error", function () {
+    carga.textContent = "No se ha podido cargar el modelo 3D.";
+  });
+});
+
 /* ---------- 1 · MENÚ MÓVIL ----------
    Seleccionar, escuchar y cambiar: abre y cierra el menú poniendo y quitando "hidden" */
 const botonMenu = document.querySelector("#boton-menu");
@@ -228,7 +250,121 @@ function animarPagina() {
     // Una pausa para leer antes de soltar la sección
     .to({}, { duration: 0.8 });
 
-  /* ---------- 6 · TEXTOS QUE APARECEN: toggleActions ----------
+    /* ---------- 6 · 1980, GAME & WATCH: pin + scrub ----------
+     La bola no se desplaza: encendemos un segmento y apagamos el anterior */
+  const visorGw = document.querySelector("#gw-3d");
+  const giroGw = { angulo: -40 };
+
+  gsap.set(".gw-texto", { autoAlpha: 0 });
+  gsap.set(".gw-texto:first-child", { autoAlpha: 1 });
+
+  const gameWatch = gsap.timeline({
+    defaults: { duration: 0.4, ease: "none" },
+    scrollTrigger: {
+      trigger: ".gw-escena",
+      start: "top top",
+      end: "+=250%",
+      pin: true,
+      scrub: 1,
+      markers: verMarcadores,
+    },
+  });
+
+  gameWatch
+    // La consola se gira hacia nosotros durante todo el tramo
+    .to(
+      giroGw,
+      {
+        angulo: 25,
+        duration: 4.4,
+        onUpdate: function () {
+          visorGw.cameraOrbit = giroGw.angulo + "deg 80deg 72%";
+        },
+      },
+      0,
+    )
+    // Los textos se turnan
+    .to(".gw-texto:nth-child(1)", { autoAlpha: 0, y: -20 }, 0.8)
+    .fromTo(
+      ".gw-texto:nth-child(2)",
+      { autoAlpha: 0, y: 20 },
+      { autoAlpha: 1, y: 0 },
+      1.2,
+    )
+    .to(".gw-texto:nth-child(2)", { autoAlpha: 0, y: -20 }, 2.4)
+    .fromTo(
+      ".gw-texto:nth-child(3)",
+      { autoAlpha: 0, y: 20 },
+      { autoAlpha: 1, y: 0 },
+      2.8,
+    );
+
+  // La bola va y vuelve: cada segmento se enciende 0.3 y se apaga de golpe
+  const bolas = gsap.utils.toArray(".gw-bola");
+  const recorridoBola = [0, 1, 2, 3, 4, 5, 6, 5, 4, 3, 2, 1, 0];
+
+  recorridoBola.forEach(function (posicion, paso) {
+    gameWatch
+      .set(bolas[posicion], { opacity: 1 }, 0.1 + paso * 0.33)
+      .set(bolas[posicion], { opacity: 0.12 }, 0.1 + (paso + 1) * 0.33);
+  });
+
+  /* ---------- 7 · 1983, NES: pin + scrub ----------
+     Empieza a oscuras con el "game over". Se hace la luz, aparece la consola,
+     gira 360 grados y van entrando los datos. */
+  const visorNes = document.querySelector("#nes-3d");
+  const ventas = document.querySelector("#nes-ventas");
+  const giroNes = { angulo: 0 };
+  const contadorNes = { valor: 0 };
+
+  gsap.set(".nes-escena", { backgroundColor: "#16171d" });
+  gsap.set("#nes-titulo", { color: "#ffffff" });
+
+  const nes = gsap.timeline({
+    defaults: { duration: 0.6, ease: "none" },
+    scrollTrigger: {
+      trigger: ".nes-escena",
+      start: "top top",
+      end: "+=300%",
+      pin: true,
+      scrub: 1,
+      markers: verMarcadores,
+    },
+  });
+
+  nes
+    .to(".nes-crisis", { autoAlpha: 0, y: -60 }, 0.6)
+    .to(".nes-escena", { backgroundColor: "#ffffff" }, 1)
+    .to("#nes-titulo", { color: "#16171d" }, 1)
+    .from(".nes-visor", { autoAlpha: 0, y: 120 }, 1.2)
+    .to(
+      giroNes,
+      {
+        angulo: 360,
+        duration: 3,
+        onUpdate: function () {
+          visorNes.cameraOrbit = giroNes.angulo + "deg 70deg 65%";
+        },
+      },
+      1.2,
+    )
+    .from(".nes-dato", { autoAlpha: 0, y: 40, duration: 0.4, stagger: 0.7 }, 1.8)
+    // Las ventas cuentan desde 0, con coma decimal
+    .to(
+      contadorNes,
+      {
+        valor: 61.9,
+        duration: 0.8,
+        onUpdate: function () {
+          ventas.textContent = contadorNes.valor.toFixed(1).replace(".", ",");
+        },
+      },
+      3.2,
+    )
+    // Una pausa para leer antes de soltar la sección
+    .to({}, { duration: 0.6 });
+
+  /* ---------- 8 · TEXTOS QUE APARECEN: toggleActions ----------
      Cualquier elemento con la clase .aparecer entra al verse en pantalla */
   gsap.utils.toArray(".aparecer").forEach(function (elemento) {
     gsap.from(elemento, {

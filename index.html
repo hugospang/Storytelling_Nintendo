@@ -334,43 +334,89 @@
         </div>
       </section>
 
-      <!-- ================= 1980 · GAME & WATCH ================= -->
+       <!-- ================= 1980 · GAME & WATCH ================= -->
+      <!-- pin + scrub: la bola salta de un segmento a otro, como en una pantalla LCD -->
       <section
         id="gamewatch"
         aria-labelledby="gamewatch-titulo"
-        class="flex min-h-screen flex-col justify-center bg-moneda px-5 py-24"
+        class="bg-moneda"
       >
-        <div class="mx-auto w-full max-w-6xl">
-          <h2
-            id="gamewatch-titulo"
-            class="aparecer font-pixel text-5xl leading-none sm:text-6xl lg:text-8xl"
-          >
-            1980<span class="sr-only">: Game &amp; Watch</span>
-          </h2>
-          <p class="aparecer mt-6 max-w-xl text-lg md:text-2xl">
-            La pantalla cabe en la mano: Game &amp; Watch.
-          </p>
+        <div
+          class="gw-escena mx-auto flex min-h-[100svh] max-w-6xl flex-col justify-center gap-6 px-5 pt-20 pb-8 md:grid md:grid-cols-2 md:items-center md:gap-10"
+        >
+          <div>
+            <h2
+              id="gamewatch-titulo"
+              class="font-pixel text-5xl leading-none sm:text-6xl lg:text-8xl"
+            >
+              1980<span class="sr-only">: Game &amp; Watch</span>
+            </h2>
+            <!-- Los textos se turnan, igual que en 1889 -->
+            <div class="pasos mt-6 text-lg md:mt-10 md:text-2xl">
+              <p class="gw-texto">
+                Cuentan que Gunpei Yokoi vio a un hombre en el tren matando el
+                rato con una calculadora.
+                <strong>¿Y si eso fuera un juego?</strong>
+              </p>
+              <p class="gw-texto">
+                Así nace <strong>Game &amp; Watch</strong>: un juego, un reloj y
+                una pantalla LCD. Todo en el bolsillo.
+              </p>
+              <p class="gw-texto">
+                Y con truco: sus figuras no se mueven.
+                <strong>Se encienden y se apagan</strong>, una detrás de otra.
+              </p>
+            </div>
+          </div>
+
+          <div class="gw-maquina">
+            <!-- La bola tiene 7 posiciones fijas; el JS enciende una cada vez -->
+            <svg class="gw-bolas" viewBox="0 0 400 120" aria-hidden="true">
+              <circle class="gw-bola" cx="30" cy="100" r="13" />
+              <circle class="gw-bola" cx="78" cy="58" r="13" />
+              <circle class="gw-bola" cx="136" cy="30" r="13" />
+              <circle class="gw-bola" cx="200" cy="20" r="13" />
+              <circle class="gw-bola" cx="264" cy="30" r="13" />
+              <circle class="gw-bola" cx="322" cy="58" r="13" />
+              <circle class="gw-bola" cx="370" cy="100" r="13" />
+            </svg>
+            <model-viewer
+              id="gw-3d"
+              class="visor gw-visor"
+              src="models/game_watch.glb"
+              alt="Consola Game &amp; Watch dorada y roja, con la pantalla en el centro"
+              camera-orbit="-40deg 80deg 72%"
+              min-camera-orbit="auto auto 50%"
+              shadow-intensity="1"
+              interaction-prompt="none"
+            >
+              <div slot="progress-bar" class="visor-carga">
+                <p class="font-pixel text-xs">
+                  <span class="visor-porcentaje">0</span> %
+                </p>
+                <div class="carga-barra">
+                  <span class="visor-relleno carga-relleno"></span>
+                </div>
+              </div>
+            </model-viewer>
+          </div>
         </div>
       </section>
 
       <!-- ================= 1983 · NES ================= -->
-      <section
-        id="nes"
-        aria-labelledby="nes-titulo"
-        class="flex min-h-screen flex-col justify-center bg-papel px-5 py-24"
-      >
-        <div class="mx-auto w-full max-w-6xl">
+      <!-- pin + scrub: del "game over" del 83 a la consola, que gira 360 grados -->
+      <section id="nes" aria-labelledby="nes-titulo" class="bg-papel">
+        <div
+          class="nes-escena relative flex min-h-[100svh] flex-col overflow-clip px-5 pt-24 pb-8"
+        >
           <h2
             id="nes-titulo"
-            class="aparecer font-pixel text-5xl leading-none sm:text-6xl lg:text-8xl"
+            class="mx-auto w-full max-w-6xl font-pixel text-5xl leading-none sm:text-6xl lg:text-8xl"
           >
             1983<span class="sr-only">: NES</span>
           </h2>
-          <p class="aparecer mt-6 max-w-xl text-lg md:text-2xl">
-            La consola llega al salón: la NES.
-          </p>
-        </div>
-      </section>
+
+          <div class="nes-crisis">
 
       <!-- ================= 1989 · EN EL BOLSILLO ================= -->
       <section
