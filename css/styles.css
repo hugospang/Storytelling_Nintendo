@@ -349,23 +349,16 @@
     }
   }
 
-  /* La moneda y la consola comparten centro: la moneda va detrás */
-  .bits-consola {
-    position: relative;
-  }
-  .bits-moneda {
-    position: absolute;
-    inset: 0;
-    margin: auto;
-    height: 78%;
-  }
   .bits-visor {
-    position: relative;
-    height: 38svh;
+    height: 44svh;
   }
   @media (min-width: 768px) {
+    /* La consola se lleva más sitio que el texto */
+    .bits-consola {
+      flex: 1.5;
+    }
     .bits-visor {
-      height: 70svh;
+      height: 82svh;
     }
   }
 }
@@ -407,7 +400,8 @@
 
   .ds-copia {
     position: absolute;
-    inset: 0;
+    top: 0;
+    left: 0;
     mix-blend-mode: multiply; /* rojo y azul se mezclan, como la tinta */
   }
 }

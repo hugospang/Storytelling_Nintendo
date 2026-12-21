@@ -445,7 +445,8 @@ function animarPagina() {
      La escena se queda fija y movemos la tira hacia la izquierda.
      xPercent es un % del ancho de la tira: un panel es un tercio. */
   const consolasBits = gsap.utils.toArray(".bits-visor");
-  const monedas = gsap.utils.toArray(".bits-moneda");
+  // La Nintendo 64 lleva mando y cable: la acercamos para que no quede pequeña
+  const distancias = ["auto", "82%", "auto"];
 
   // Las tres consolas se descargan al acercarnos, aunque dos aún no se vean
   ScrollTrigger.create({
@@ -478,27 +479,30 @@ function animarPagina() {
     // La pausa de GameCube, antes de soltar la sección
     .to({}, { duration: 0.8 }, 3.6);
 
-  // Cada moneda gira sobre sí misma cuando llega su panel, como en los juegos
-  monedas.forEach(function (moneda, i) {
-    bits.from(moneda, { scaleX: 0, duration: 0.5, ease: "none" }, i * 1.8);
-  });
-
-  // Cada consola gira mientras su panel cruza la pantalla
   consolasBits.forEach(function (visor, i) {
-    const giro = { angulo: -40 };
+    const giro = { angulo: -35 };
+    // Momento en el que su panel ya está quieto en pantalla
+    const llegada = i * 1.8;
 
+    const girar = function () {
+      visor.cameraOrbit = giro.angulo + "deg 65deg " + distancias[i];
+    };
+
+    // Las que vienen de fuera dan casi una vuelta mientras entran
+    if (i > 0) {
+      giro.angulo = -330;
+      bits.to(
+        giro,
+        { angulo: -35, ease: "power1.out", onUpdate: girar },
+        llegada - 1,
+      );
+    }
+
+    // Ya paradas, giran despacio para verlas por los dos lados
     bits.to(
       giro,
-      {
-        angulo: 40,
-        duration: 2.2,
-        ease: "none",
-        onUpdate: function () {
-          visor.cameraOrbit = giro.angulo + "deg 65deg 110%";
-        },
-      },
-      // La primera empieza en 0; las demás, cuando asoman
-      Math.max(0, i * 1.8 - 0.8),
+      { angulo: 35, duration: 0.8, ease: "none", onUpdate: girar },
+      llegada,
     );
   });
 
