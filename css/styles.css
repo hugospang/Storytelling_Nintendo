@@ -1,0 +1,215 @@
+/* =========================================================
+   Nintendo, una historia en consolas · CSS propio
+   Aquí van el aspecto y el estado inicial: el movimiento lo hace GSAP en js/script.js
+   ========================================================= */
+
+/* Mismo orden de capas que Tailwind */
+@layer theme, base, components, utilities;
+
+/* ---------- BASE: etiquetas generales ---------- */
+@layer base {
+  ::selection {
+    background: var(--color-mario);
+    color: var(--color-papel);
+  }
+
+  /* Foco visible en toda la web */
+  :focus-visible {
+    outline: 3px solid var(--color-joycon);
+    outline-offset: 3px;
+  }
+
+  /* Sin "scroll-behavior: smooth": el scroll suave lo hace Lenis */
+}
+
+/* ---------- COMPONENTS: nuestras clases ---------- */
+@layer components {
+  /* ---- Menú: subrayado que crece desde el centro ---- */
+  .enlace-menu {
+    position: relative;
+    display: inline-block;
+    padding-block: 0.5rem;
+    font-size: 0.875rem;
+    font-weight: 600;
+    transition: color 0.3s ease;
+  }
+  .enlace-menu::after {
+    content: "";
+    position: absolute;
+    left: 50%;
+    bottom: 0.25rem;
+    width: 0;
+    height: 2px;
+    background: var(--color-moneda);
+    transition:
+      width 0.3s ease,
+      left 0.3s ease;
+  }
+  .enlace-menu:hover,
+  .enlace-menu:focus-visible {
+    color: var(--color-moneda);
+  }
+  .enlace-menu:hover::after,
+  .enlace-menu:focus-visible::after {
+    left: 0;
+    width: 100%;
+  }
+
+  /* ---- Barra de progreso: pegada al borde de abajo de la cabecera ---- */
+  .barra-progreso {
+    position: absolute;
+    inset: auto 0 0 0;
+    height: 4px;
+    background: var(--color-mario);
+    transform-origin: 0 50%;
+    transform: scaleX(0);
+  }
+
+  /* ---- Pantalla de carga: solo si hay JavaScript ---- */
+  .carga-web {
+    display: none;
+  }
+  .js .carga-web {
+    position: fixed;
+    inset: 0;
+    z-index: 100;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 1.5rem;
+    background: var(--color-famicom);
+    color: var(--color-papel);
+    transition:
+      opacity 0.4s ease,
+      visibility 0.4s ease;
+  }
+  .js .carga-web.oculta {
+    opacity: 0;
+    visibility: hidden;
+  }
+  .carga-barra {
+    width: min(16rem, 70vw);
+    height: 1.25rem;
+    padding: 2px;
+    border: 3px solid currentColor;
+  }
+  /* El ancho lo cambia el JS y avanza a saltos, como en 8 bits */
+  .carga-relleno {
+    display: block;
+    width: 0%;
+    height: 100%;
+    background: var(--color-mario);
+    transition: width 0.2s steps(4, start);
+  }
+
+  /* ---- Líneas de título: el texto sube "desde dentro" ---- */
+  .linea {
+    display: block;
+    overflow: clip;
+    padding-bottom: 0.08em;
+  }
+  .linea-texto {
+    display: inline-block;
+  }
+
+  /* ---- Portada ---- */
+  /* El visor es cuadrado para que el logo quepa al girar. Como el logo es muy
+     apaisado, los márgenes negativos quitan el hueco vacío de arriba y abajo. */
+  .portada-logo {
+    --lado: min(42rem, 92vw, 80svh);
+    display: block;
+    width: var(--lado);
+    height: var(--lado);
+    margin-block: calc(var(--lado) * -0.3);
+    flex-shrink: 0;
+  }
+  .portada-textos {
+    position: relative; /* por encima del visor */
+  }
+  .boton-start {
+    display: inline-block;
+    padding: 1rem 1.25rem;
+    border: 3px solid var(--color-famicom);
+    animation: parpadeo 1.2s steps(1) infinite;
+  }
+  .boton-start:hover,
+  .boton-start:focus-visible {
+    background: var(--color-mario);
+    border-color: var(--color-mario);
+    color: var(--color-papel);
+    animation: none;
+  }
+
+  /* ---- Textos que se turnan: sin JavaScript, uno debajo de otro ---- */
+  .pasos {
+    display: grid;
+    gap: 1rem;
+  }
+  .js .paso {
+    grid-area: 1 / 1; /* los tres en el mismo hueco */
+    align-self: end;
+  }
+
+  /* ---- Baraja Hanafuda ---- */
+  .baraja {
+    display: flex;
+    justify-content: center;
+    gap: clamp(0.75rem, 4vw, 3.5rem);
+  }
+  .carta {
+    position: relative;
+    width: min(27vw, 15rem, 28svh);
+    aspect-ratio: 100 / 160;
+    overflow: clip;
+    border: clamp(4px, 0.6vw, 8px) solid var(--color-famicom);
+    border-radius: clamp(6px, 0.8vw, 12px);
+    background: var(--color-famicom);
+  }
+  .carta-dibujo {
+    display: block;
+    width: 100%;
+    height: 100%;
+  }
+  /* El dorso tapa el dibujo. Sin JavaScript no aparece y se ven las cartas boca arriba */
+  .carta-dorso {
+    display: none;
+  }
+  .js .carta-dorso {
+    position: absolute;
+    inset: 0;
+    display: block;
+    background: repeating-linear-gradient(
+      45deg,
+      var(--color-mario) 0 6px,
+      #b8000e 6px 12px
+    );
+  }
+}
+
+/* ---------- KEYFRAMES ---------- */
+
+/* "Press Start" parpadea: se invierte a saltos, sin llegar a desaparecer */
+@keyframes parpadeo {
+  50% {
+    background: var(--color-famicom);
+    color: var(--color-papel);
+  }
+}
+
+/* ---------- MOVIMIENTO REDUCIDO ----------
+   Fuera de capas para que gane a todo lo anterior. */
+@media (prefers-reduced-motion: reduce) {
+  .enlace-menu,
+  .enlace-menu::after,
+  .carga-web,
+  .carga-relleno {
+    transition: none;
+  }
+  .boton-start {
+    animation: none;
+  }
+  .barra-progreso {
+    display: none;
+  }
+}

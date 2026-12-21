@@ -8,7 +8,7 @@
       name="description"
       content="Más de 130 años de Nintendo en un scroll: de las cartas Hanafuda a Switch 2."
     />
-    <!-- JavaScript -->
+    <!-- Si hay JavaScript, se activan la carga y las animaciones (sin JS, la web se ve normal) -->
     <script>
       document.documentElement.classList.add("js");
     </script>
@@ -26,7 +26,13 @@
       href="https://unpkg.com/lenis@1.3.27/dist/lenis.css"
     />
     <!-- Nuestro CSS propio -->
-    <link rel="stylesheet" href="css/style.css" />
+    <link rel="stylesheet" href="css/styles.css" />
+
+    <!-- model-viewer: modelos 3D (ojo: type="module") -->
+    <script
+      type="module"
+      src="https://cdn.jsdelivr.net/npm/@google/model-viewer@4.4.0/dist/model-viewer.min.js"
+    ></script>
 
     <!-- Tailwind desde el CDN -->
     <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
@@ -38,6 +44,7 @@
         --color-mario: #e60012; /* Rojo Nintendo */
         --color-famicom: #16171d; /* Negro, texto principal */
         --color-hanafuda: #ede4d6; /* Crema de las cartas */
+        --color-moneda: #f2a900; /* Amarillo de las monedas */
         --color-dmg: #9bbb0e; /* Verde de la pantalla de Game Boy */
         --color-joycon: #00c3e3; /* Azul neón de los Joy-Con */
         --color-papel: #ffffff; /* Fondo */
@@ -50,24 +57,30 @@
     </style>
   </head>
   <body class="bg-papel font-texto text-famicom antialiased">
-    <!-- ================= 0 · START: PANTALLA DE CARGA ================= -->
-    <div id="carga-web" class="carga-web" role="status" aria-live="polite">
-      <p class="font-pixel text-sm text-mario md:text-base">Nintendo</p>
-      <div class="carga-web-barra" aria-hidden="true">
-        <span class="carga-web-relleno"></span>
+    <!-- ================= 0 · PANTALLA DE CARGA ================= -->
+    <div id="carga-web" class="carga-web" role="status">
+      <p class="font-pixel text-sm md:text-base">Cargando partida</p>
+      <div class="carga-barra" aria-hidden="true">
+        <span id="carga-web-relleno" class="carga-relleno"></span>
       </div>
-      <p class="carga-web-texto font-pixel text-[0.625rem]">Cargando…</p>
+      <p class="font-pixel text-xs" aria-hidden="true">
+        <span id="carga-web-porcentaje">0</span> %
+      </p>
     </div>
+
     <!-- ================= CABECERA ================= -->
     <header
       id="cabecera"
-      class="fixed inset-x-0 top-0 z-40 bg-famicom/95 text-papel backdrop-blur"
+      class="fixed inset-x-0 top-0 z-40 bg-famicom text-papel"
     >
       <div
         class="mx-auto flex max-w-6xl items-center justify-between px-5 py-4"
       >
         <!-- Logo: vuelve a la portada -->
-        <a href="#inicio" class="font-pixel text-xs text-mario md:text-sm">
+        <a
+          href="#inicio"
+          class="font-pixel text-xs hover:text-moneda focus-visible:text-moneda md:text-sm"
+        >
           Nintendo
         </a>
 
@@ -77,141 +90,414 @@
           type="button"
           aria-expanded="false"
           aria-controls="menu"
-          class="order-last font-pixel rounded-sm border-2 border-papel px-3 py-2 text-[0.625rem] hover:border-mario hover:text-mario lg:hidden"
+          class="order-last border-2 border-papel px-3 py-2 font-pixel text-[0.625rem] hover:border-moneda hover:text-moneda focus-visible:border-moneda focus-visible:text-moneda lg:hidden"
         >
           Menú
         </button>
 
         <nav aria-label="Navegación principal">
-          <!-- En móvil: desplegable bajo la cabecera (empieza oculto).
-               En escritorio: fila de enlaces siempre visible. -->
+          <!-- El menú es una línea del tiempo. En móvil: desplegable con año y nombre.
+               En escritorio: solo los años (el nombre queda para lectores de pantalla). -->
           <ul
             id="menu"
-            class="absolute inset-x-0 top-full hidden space-y-1 bg-famicom px-5 pb-6 pt-2 lg:static lg:flex lg:gap-6 lg:space-y-0 lg:bg-transparent lg:p-0"
+            class="absolute inset-x-0 top-full hidden bg-famicom px-5 pt-2 pb-6 lg:static lg:flex lg:gap-6 lg:bg-transparent lg:p-0"
           >
-            <li><a href="#origenes" class="enlace-menu">Orígenes</a></li>
-            <li><a href="#nes" class="enlace-menu">8 bits</a></li>
-            <li><a href="#gameboy" class="enlace-menu">En el bolsillo</a></li>
-            <li><a href="#bits" class="enlace-menu">16 y 64 bits</a></li>
-            <li><a href="#ds" class="enlace-menu">Dos pantallas</a></li>
-            <li><a href="#wii" class="enlace-menu">Otra forma</a></li>
-            <li><a href="#switch" class="enlace-menu">Híbrida</a></li>
-            <li><a href="#continue" class="enlace-menu">Continue</a></li>
+            <li>
+              <a href="#origenes" class="enlace-menu"
+                >1889 <span class="lg:sr-only">Las cartas</span></a
+              >
+            </li>
+            <li>
+              <a href="#gamewatch" class="enlace-menu"
+                >1980 <span class="lg:sr-only">Game &amp; Watch</span></a
+              >
+            </li>
+            <li>
+              <a href="#nes" class="enlace-menu"
+                >1983 <span class="lg:sr-only">NES</span></a
+              >
+            </li>
+            <li>
+              <a href="#gameboy" class="enlace-menu"
+                >1989 <span class="lg:sr-only">En el bolsillo</span></a
+              >
+            </li>
+            <li>
+              <a href="#bits" class="enlace-menu"
+                >1990 <span class="lg:sr-only">Más potencia</span></a
+              >
+            </li>
+            <li>
+              <a href="#ds" class="enlace-menu"
+                >2004 <span class="lg:sr-only">Dos pantallas</span></a
+              >
+            </li>
+            <li>
+              <a href="#wii" class="enlace-menu"
+                >2006 <span class="lg:sr-only">Wii</span></a
+              >
+            </li>
+            <li>
+              <a href="#switch" class="enlace-menu"
+                >2017 <span class="lg:sr-only">Switch</span></a
+              >
+            </li>
+            <li><a href="#continue" class="enlace-menu">Continue?</a></li>
           </ul>
         </nav>
       </div>
+      <!-- Barra de progreso: avanza a saltos, como en 8 bits -->
+      <div class="barra-progreso" aria-hidden="true"></div>
     </header>
 
     <main>
       <!-- ================= START · PORTADA ================= -->
-      <section
-        id="inicio"
-        aria-labelledby="inicio-titulo"
-        class="min-h-screen px-5 py-24"
-      >
-        <p class="font-pixel text-xs text-mario">1889 — 2025</p>
-        <h1 id="inicio-titulo">Nintendo, una historia en consolas</h1>
-        <p>
-          ¿Cómo pasa una fábrica de cartas a cambiar el mundo de los
-          videojuegos?
-        </p>
+      <!-- pin + scrub: la portada se queda fija mientras el logo da una vuelta.
+           Fijamos .portada y no la sección, para que los enlaces del menú lleguen bien. -->
+      <section id="inicio" aria-labelledby="inicio-titulo" class="bg-famicom">
+        <div
+          class="portada flex h-[100svh] flex-col items-center justify-center overflow-clip bg-papel px-5 pt-16 text-center"
+        >
+          <model-viewer
+            id="logo-3d"
+            class="portada-logo"
+            src="models/nintendo_logo.glb"
+            alt="Logotipo de Nintendo en 3D, como un rótulo rojo de metal"
+            loading="eager"
+            camera-orbit="0deg 90deg auto"
+            interaction-prompt="none"
+          >
+            <!-- Hueco de carga vacío: de este modelo se encarga la pantalla de carga -->
+            <div slot="progress-bar"></div>
+          </model-viewer>
+
+          <div class="portada-textos">
+            <h1
+              id="inicio-titulo"
+              class="font-pixel text-xl leading-snug sm:text-3xl md:text-4xl lg:text-5xl"
+            >
+              <span class="sr-only">Nintendo, </span>
+              <span class="linea"
+                ><span class="linea-texto">una historia</span></span
+              >
+              <span class="linea"
+                ><span class="linea-texto">en consolas</span></span
+              >
+            </h1>
+            <p
+              class="portada-sub mx-auto mt-6 max-w-md text-base text-gris md:text-lg"
+            >
+              ¿Cómo pasa una fábrica de cartas a cambiar el mundo de los
+              videojuegos?
+            </p>
+            <p class="portada-sub mt-8">
+              <a
+                href="#origenes"
+                class="boton-start font-pixel text-xs md:text-sm"
+                >Press Start</a
+              >
+            </p>
+          </div>
+        </div>
       </section>
 
-      <!-- ================= 1 · ORÍGENES · 1889 ================= -->
+      <!-- ================= 1889 · LAS CARTAS ================= -->
+      <!-- pin + scrub: la baraja se reparte y las cartas se dan la vuelta -->
       <section
         id="origenes"
         aria-labelledby="origenes-titulo"
-        class="min-h-screen px-5 py-24"
+        class="bg-hanafuda"
       >
-        <p class="font-pixel text-xs text-mario">1889</p>
-        <h2 id="origenes-titulo">Orígenes</h2>
-        <p>Todo empezó con unas cartas: las Hanafuda.</p>
+        <div
+          class="origenes-escena flex min-h-[100svh] flex-col justify-center gap-8 overflow-clip px-5 pt-20 pb-8 md:gap-12"
+        >
+          <div
+            class="mx-auto grid w-full max-w-6xl items-end gap-4 md:grid-cols-2 md:gap-10"
+          >
+            <h2
+              id="origenes-titulo"
+              class="font-pixel text-5xl leading-none text-mario sm:text-6xl lg:text-8xl"
+            >
+              1889<span class="sr-only">: las cartas</span>
+            </h2>
+            <!-- Con JavaScript los tres textos se superponen y se van turnando -->
+            <div class="pasos text-lg md:text-2xl">
+              <p class="paso">
+                Fusajiro Yamauchi abre un taller en Kioto. No vende juegos
+                electrónicos: vende <strong>cartas Hanafuda</strong>.
+              </p>
+              <p class="paso">
+                Son <strong>48 cartas</strong>, cuatro por cada mes del año.
+                Cada mes tiene su planta, y las primeras se hacen a mano.
+              </p>
+              <p class="paso">
+                Durante décadas, Nintendo es eso: una baraja sobre la mesa.
+                <strong>Hasta que quiso ponerle una pantalla.</strong>
+              </p>
+            </div>
+          </div>
+
+          <ul class="baraja">
+            <!-- Enero · Pino -->
+            <li class="carta carta-1">
+              <svg
+                class="carta-dibujo"
+                viewBox="0 0 100 160"
+                role="img"
+                aria-label="Carta de enero: pino con el sol rojo"
+              >
+                <rect class="fill-papel" width="100" height="160" />
+                <circle class="fill-mario" cx="64" cy="50" r="30" />
+                <g class="fill-famicom">
+                  <circle cx="14" cy="112" r="26" />
+                  <circle cx="50" cy="100" r="24" />
+                  <circle cx="88" cy="114" r="26" />
+                  <rect y="112" width="100" height="48" />
+                </g>
+                <g class="fill-none stroke-papel" stroke-width="2">
+                  <path d="M0 110a16 16 0 0 1 30 0M4 116a10 10 0 0 1 21 0" />
+                  <path d="M35 100a16 16 0 0 1 30 0M40 106a10 10 0 0 1 20 0" />
+                  <path d="M73 113a16 16 0 0 1 30 0M78 119a10 10 0 0 1 20 0" />
+                  <path d="M14 142a18 18 0 0 1 34 0M20 148a12 12 0 0 1 23 0" />
+                  <path d="M54 142a18 18 0 0 1 34 0M60 148a12 12 0 0 1 23 0" />
+                </g>
+              </svg>
+              <span class="carta-dorso" aria-hidden="true"></span>
+            </li>
+            <!-- Marzo · Cerezo -->
+            <li class="carta carta-2">
+              <svg
+                class="carta-dibujo"
+                viewBox="0 0 100 160"
+                role="img"
+                aria-label="Carta de marzo: flores de cerezo sobre una cortina"
+              >
+                <!-- La flor se dibuja una vez y se repite con <use> -->
+                <defs>
+                  <g id="flor">
+                    <g class="fill-mario">
+                      <circle cx="0" cy="-8" r="6.5" />
+                      <circle cx="7.6" cy="-2.5" r="6.5" />
+                      <circle cx="4.7" cy="6.5" r="6.5" />
+                      <circle cx="-4.7" cy="6.5" r="6.5" />
+                      <circle cx="-7.6" cy="-2.5" r="6.5" />
+                    </g>
+                    <circle class="fill-moneda" r="4" />
+                  </g>
+                </defs>
+                <rect class="fill-papel" width="100" height="160" />
+                <path
+                  class="fill-none stroke-famicom"
+                  stroke-width="4"
+                  d="M-4 20C30 26 50 46 104 34M40 32C46 56 60 66 82 74"
+                />
+                <use href="#flor" x="20" y="24" />
+                <use href="#flor" x="52" y="40" />
+                <use href="#flor" x="84" y="30" />
+                <use href="#flor" x="80" y="74" />
+                <use href="#flor" x="24" y="66" />
+                <path
+                  class="fill-mario"
+                  d="M0 104Q25 118 50 104T100 104V160H0Z"
+                />
+                <path
+                  class="fill-moneda"
+                  d="M0 116Q25 130 50 116T100 116V126Q75 112 50 126T0 126Z"
+                />
+                <path
+                  class="fill-famicom"
+                  d="M16 134h8v26h-8zM46 134h8v26h-8zM76 134h8v26h-8z"
+                />
+              </svg>
+              <span class="carta-dorso" aria-hidden="true"></span>
+            </li>
+            <!-- Agosto · Luna -->
+            <li class="carta carta-3">
+              <svg
+                class="carta-dibujo"
+                viewBox="0 0 100 160"
+                role="img"
+                aria-label="Carta de agosto: luna llena sobre una colina"
+              >
+                <rect class="fill-mario" width="100" height="160" />
+                <circle class="fill-papel" cx="50" cy="56" r="34" />
+                <path class="fill-famicom" d="M0 122Q46 74 100 108V160H0Z" />
+                <path
+                  class="fill-none stroke-papel"
+                  stroke-width="1.5"
+                  d="M12 150Q20 130 34 122M28 154Q36 130 54 116M48 154Q56 132 72 120M68 154Q74 138 88 128"
+                />
+              </svg>
+              <span class="carta-dorso" aria-hidden="true"></span>
+            </li>
+          </ul>
+        </div>
       </section>
 
-      <!-- ================= 2 · 8 BITS · 1983 ================= -->
+      <!-- ================= 1980 · GAME & WATCH ================= -->
+      <section
+        id="gamewatch"
+        aria-labelledby="gamewatch-titulo"
+        class="flex min-h-screen flex-col justify-center bg-moneda px-5 py-24"
+      >
+        <div class="mx-auto w-full max-w-6xl">
+          <h2
+            id="gamewatch-titulo"
+            class="aparecer font-pixel text-5xl leading-none sm:text-6xl lg:text-8xl"
+          >
+            1980<span class="sr-only">: Game &amp; Watch</span>
+          </h2>
+          <p class="aparecer mt-6 max-w-xl text-lg md:text-2xl">
+            La pantalla cabe en la mano: Game &amp; Watch.
+          </p>
+        </div>
+      </section>
+
+      <!-- ================= 1983 · NES ================= -->
       <section
         id="nes"
         aria-labelledby="nes-titulo"
-        class="min-h-screen px-5 py-24"
+        class="flex min-h-screen flex-col justify-center bg-papel px-5 py-24"
       >
-        <p class="font-pixel text-xs text-mario">1983</p>
-        <h2 id="nes-titulo">8 bits</h2>
-        <p>La crisis del 83 y la llegada de la NES.</p>
+        <div class="mx-auto w-full max-w-6xl">
+          <h2
+            id="nes-titulo"
+            class="aparecer font-pixel text-5xl leading-none sm:text-6xl lg:text-8xl"
+          >
+            1983<span class="sr-only">: NES</span>
+          </h2>
+          <p class="aparecer mt-6 max-w-xl text-lg md:text-2xl">
+            La consola llega al salón: la NES.
+          </p>
+        </div>
       </section>
 
-      <!-- ================= 3 · EN EL BOLSILLO · 1989 ================= -->
+      <!-- ================= 1989 · EN EL BOLSILLO ================= -->
       <section
         id="gameboy"
         aria-labelledby="gameboy-titulo"
-        class="min-h-screen px-5 py-24"
+        class="flex min-h-screen flex-col justify-center bg-dmg px-5 py-24"
       >
-        <p class="font-pixel text-xs text-mario">1989</p>
-        <h2 id="gameboy-titulo">En el bolsillo</h2>
-        <p>Game Boy y Tetris.</p>
+        <div class="mx-auto w-full max-w-6xl">
+          <h2
+            id="gameboy-titulo"
+            class="aparecer font-pixel text-5xl leading-none sm:text-6xl lg:text-8xl"
+          >
+            1989<span class="sr-only">: en el bolsillo</span>
+          </h2>
+          <p class="aparecer mt-6 max-w-xl text-lg md:text-2xl">
+            Jugar fuera de casa: Game Boy.
+          </p>
+        </div>
       </section>
 
-      <!-- ================= 4 · 16 Y 64 BITS · 1990 ================= -->
+      <!-- ================= 1990 · MÁS POTENCIA ================= -->
       <section
         id="bits"
         aria-labelledby="bits-titulo"
-        class="min-h-screen px-5 py-24"
+        class="flex min-h-screen flex-col justify-center bg-famicom px-5 py-24 text-papel"
       >
-        <p class="font-pixel text-xs text-mario">1990</p>
-        <h2 id="bits-titulo">16 y 64 bits</h2>
-        <p>Super Nintendo y el salto al 3D.</p>
+        <div class="mx-auto w-full max-w-6xl">
+          <h2
+            id="bits-titulo"
+            class="aparecer font-pixel text-5xl leading-none sm:text-6xl lg:text-8xl"
+          >
+            1990<span class="sr-only">: más potencia</span>
+          </h2>
+          <p class="aparecer mt-6 max-w-xl text-lg md:text-2xl">
+            Super Nintendo, Nintendo 64 y GameCube.
+          </p>
+        </div>
       </section>
 
-      <!-- ================= 5 · DOS PANTALLAS · 2004 ================= -->
+      <!-- ================= 2004 · DOS PANTALLAS ================= -->
       <section
         id="ds"
         aria-labelledby="ds-titulo"
-        class="min-h-screen px-5 py-24"
+        class="flex min-h-screen flex-col justify-center bg-papel px-5 py-24"
       >
-        <p class="font-pixel text-xs text-mario">2004</p>
-        <h2 id="ds-titulo">Dos pantallas</h2>
-        <p>Nintendo DS, la pantalla táctil y 3DS.</p>
+        <div class="mx-auto w-full max-w-6xl">
+          <h2
+            id="ds-titulo"
+            class="aparecer font-pixel text-5xl leading-none sm:text-6xl lg:text-8xl"
+          >
+            2004<span class="sr-only">: dos pantallas</span>
+          </h2>
+          <p class="aparecer mt-6 max-w-xl text-lg md:text-2xl">
+            Nintendo DS, la pantalla táctil y 3DS.
+          </p>
+        </div>
       </section>
 
-      <!-- ================= 6 · OTRA FORMA · 2006 ================= -->
+      <!-- ================= 2006 · WII ================= -->
       <section
         id="wii"
         aria-labelledby="wii-titulo"
-        class="min-h-screen px-5 py-24"
+        class="flex min-h-screen flex-col justify-center bg-joycon px-5 py-24"
       >
-        <p class="font-pixel text-xs text-mario">2006</p>
-        <h2 id="wii-titulo">Otra forma de jugar</h2>
-        <p>Wii y el control por movimiento.</p>
+        <div class="mx-auto w-full max-w-6xl">
+          <h2
+            id="wii-titulo"
+            class="aparecer font-pixel text-5xl leading-none sm:text-6xl lg:text-8xl"
+          >
+            2006<span class="sr-only">: Wii</span>
+          </h2>
+          <p class="aparecer mt-6 max-w-xl text-lg md:text-2xl">
+            Jugar con todo el cuerpo: Wii.
+          </p>
+        </div>
       </section>
 
-      <!-- ================= 7 · HÍBRIDA · 2017 ================= -->
+      <!-- ================= 2017 · SWITCH ================= -->
       <section
         id="switch"
         aria-labelledby="switch-titulo"
-        class="min-h-screen px-5 py-24"
+        class="flex min-h-screen flex-col justify-center bg-mario px-5 py-24 text-papel"
       >
-        <p class="font-pixel text-xs text-mario">2017</p>
-        <h2 id="switch-titulo">Híbrida</h2>
-        <p>Switch y Switch 2.</p>
+        <div class="mx-auto w-full max-w-6xl">
+          <h2
+            id="switch-titulo"
+            class="aparecer font-pixel text-5xl leading-none sm:text-6xl lg:text-8xl"
+          >
+            2017<span class="sr-only">: Switch</span>
+          </h2>
+          <p class="aparecer mt-6 max-w-xl text-lg md:text-2xl">
+            En casa y fuera de casa: Switch.
+          </p>
+        </div>
       </section>
 
-      <!-- ================= 8 · CONTINUE ================= -->
+      <!-- ================= CONTINUE? ================= -->
       <section
         id="continue"
         aria-labelledby="continue-titulo"
-        class="min-h-screen px-5 py-24"
+        class="flex min-h-screen flex-col justify-center bg-famicom px-5 py-24 text-papel"
       >
-        <h2 id="continue-titulo">Continue?</h2>
-        <p>Línea del tiempo y créditos.</p>
+        <div class="mx-auto w-full max-w-6xl">
+          <h2
+            id="continue-titulo"
+            class="aparecer font-pixel text-2xl leading-snug sm:text-4xl lg:text-6xl"
+          >
+            Continue?
+          </h2>
+          <p class="aparecer mt-6 max-w-xl text-lg md:text-2xl">
+            Línea del tiempo y créditos.
+          </p>
+        </div>
       </section>
     </main>
 
     <!-- ================= PIE ================= -->
-    <footer class="px-5 py-10 text-sm text-gris">
-      <p>
-        Proyecto académico · Maquetación web con hojas de estilo · UDIT 2026/27
-      </p>
-      <p>Hugo Spangenberg y José María Cancho</p>
+    <footer class="bg-famicom px-5 py-10 text-sm text-papel">
+      <div class="mx-auto max-w-6xl">
+        <p>Hugo Spangenberg y José María Cancho</p>
+        <p class="mt-1 text-hanafuda">
+          Proyecto académico · Maquetación web con hojas de estilo · UDIT
+          2026/27
+        </p>
+      </div>
     </footer>
+
     <!-- ================= SCRIPTS ================= -->
     <!-- Librerías: SIEMPRE antes de nuestro código -->
     <script src="https://cdn.jsdelivr.net/npm/gsap@3.15/dist/gsap.min.js"></script>
