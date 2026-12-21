@@ -502,40 +502,32 @@ function animarPagina() {
     );
   });
 
-  /* ---------- 10 · 2004, DOS PANTALLAS: tapa, lápiz y 3D ---------- */
+  /* ---------- 10 · 2004, DOS PANTALLAS: pin + scrub ----------
+     La DS gira hasta quedar de espaldas. Ahí la cambiamos por la 3DS,
+     que termina la vuelta. El ojo lo ve como una transformación. */
   const visorDs = document.querySelector("#ds-3d");
   const visor3ds = document.querySelector("#tresds-3d");
-  const giroDs = { angulo: -40 };
-  const giro3ds = { angulo: 30 };
+  const textosDs = gsap.utils.toArray(".ds-texto");
+  const giroDs = { angulo: -35 };
+  const giro3ds = { angulo: -180 };
 
-  // La pantalla de arriba se abre como una tapa mientras llega la sección
-  gsap.from(".ds-arriba", {
-    rotationX: -100,
-    transformPerspective: 1200,
-    transformOrigin: "50% 100%",
-    ease: "none",
-    scrollTrigger: {
-      trigger: "#ds",
-      start: "top 70%",
-      end: "top top",
-      scrub: 1,
-      markers: verMarcadores,
-    },
-  });
+  const girarDs = function () {
+    visorDs.cameraOrbit = giroDs.angulo + "deg 70deg auto";
+  };
+  const girar3ds = function () {
+    visor3ds.cameraOrbit = giro3ds.angulo + "deg 70deg auto";
+  };
 
+  gsap.set([visor3ds, textosDs[1]], { autoAlpha: 0 });
   // El trazo mide 1 (pathLength) y empieza escondido
-  gsap.set(".ds-estrella", {
-    strokeDasharray: "1 2",
-    strokeDashoffset: 1,
-    fillOpacity: 0,
-  });
+  gsap.set(".ds-trazo", { strokeDasharray: "1 2", strokeDashoffset: 1 });
 
   const dosPantallas = gsap.timeline({
     defaults: { duration: 0.4, ease: "none" },
     scrollTrigger: {
       trigger: ".ds-escena",
       start: "top top",
-      end: "+=350%",
+      end: "+=300%",
       pin: true,
       scrub: 1,
       markers: verMarcadores,
@@ -543,55 +535,35 @@ function animarPagina() {
   });
 
   dosPantallas
-    .to(giroDs, {
-      angulo: 25,
-      duration: 2.2,
-      onUpdate: function () {
-        visorDs.cameraOrbit = giroDs.angulo + "deg 70deg 105%";
-      },
-    })
-    .to(".ds-estrella", { strokeDashoffset: 0, duration: 1.5 }, 0.1);
-
-  // El lápiz va de punta en punta. Las cinco líneas miden lo mismo,
-  // así que cada una dura una quinta parte del trazo (1.5 / 5 = 0.3)
-  const puntas = [
-    { x: 76.5, y: 88.4 },
-    { x: 7.2, y: 38.1 },
-    { x: 92.8, y: 38.1 },
-    { x: 23.5, y: 88.4 },
-    { x: 50, y: 7 },
-  ];
-  puntas.forEach(function (punta, i) {
-    dosPantallas.to(
-      ".ds-lapiz",
-      { x: punta.x, y: punta.y, duration: 0.3 },
-      0.1 + i * 0.3,
-    );
-  });
-
-  dosPantallas
-    .to(".ds-estrella", { fillOpacity: 1, duration: 0.2 }, 1.6)
-    // Cambio de partida: sale la DS y entra la 3DS
-    .to(".ds-uno", { autoAlpha: 0 }, 2.2)
-    .from(".ds-dos", { autoAlpha: 0 }, 2.5)
-    // La roja y la azul se juntan: aparece el efecto 3D
-    .from(".tres-d-copia.text-mario", { x: -40, duration: 1 }, 2.6)
-    .from(".tres-d-copia.text-joycon", { x: 40, duration: 1 }, 2.6)
-    // La consola crece hasta salirse de la pantalla
-    .fromTo(visor3ds, { scale: 0.5 }, { scale: 1, duration: 1.2 }, 2.6)
+    // Nintendo DS: gira despacio mientras el lápiz rodea la palabra "tocar"
+    .to(giroDs, { angulo: 15, duration: 1, onUpdate: girarDs }, 0)
+    .to(".ds-trazo", { strokeDashoffset: 0, duration: 0.5 }, 0.2)
+    // Acelera hasta darnos la espalda
+    .to(textosDs[0], { autoAlpha: 0, y: -40, duration: 0.3 }, 1.1)
+    .to(
+      giroDs,
+      { angulo: 180, duration: 0.6, ease: "power1.in", onUpdate: girarDs },
+      1,
+    )
+    // El cambio
+    .to(visor3ds, { autoAlpha: 1, duration: 0.05 }, 1.6)
+    .to(visorDs, { autoAlpha: 0, duration: 0.05 }, 1.62)
+    // Nintendo 3DS: termina la vuelta y frena
     .to(
       giro3ds,
-      {
-        angulo: -25,
-        duration: 1.4,
-        onUpdate: function () {
-          visor3ds.cameraOrbit = giro3ds.angulo + "deg 70deg 85%";
-        },
-      },
-      2.6,
+      { angulo: -15, duration: 0.6, ease: "power1.out", onUpdate: girar3ds },
+      1.65,
     )
-    // Una pausa para leer antes de soltar la sección
-    .to({}, { duration: 0.4 });
+    .fromTo(
+      textosDs[1],
+      { autoAlpha: 0, y: 40 },
+      { autoAlpha: 1, y: 0, duration: 0.3 },
+      1.8,
+    )
+    // El año se ve doble hasta que la roja y la azul se juntan
+    .from(".ds-copia.text-mario", { x: -24, duration: 0.7 }, 1.8)
+    .from(".ds-copia.text-joycon", { x: 24, duration: 0.7 }, 1.8)
+    .to(giro3ds, { angulo: 25, duration: 0.8, onUpdate: girar3ds }, 2.25);
 
   /* ---------- 11 · TEXTOS QUE APARECEN: toggleActions ----------
      Cualquier elemento con la clase .aparecer entra al verse en pantalla */

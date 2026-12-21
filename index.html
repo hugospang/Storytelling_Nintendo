@@ -841,117 +841,97 @@
       </section>
 
       <!-- ================= 2004 · DOS PANTALLAS ================= -->
-      <section id="ds" aria-labelledby="ds-titulo" class="bg-mario">
-        <!-- La página se convierte en una DS: dos pantallas y una bisagra.
-             En cada pantalla hay dos capas: primero la DS y después la 3DS -->
-        <div class="ds-escena">
-          <div class="ds-pantalla ds-arriba bg-papel">
-            <div class="ds-capa ds-uno">
+      <!-- pin + scrub: la DS da media vuelta y al terminar el giro ya es una 3DS -->
+      <section id="ds" aria-labelledby="ds-titulo" class="bg-plata">
+        <div
+          class="ds-escena mx-auto flex min-h-[100svh] max-w-6xl flex-col justify-center gap-4 px-5 pt-20 pb-8 md:grid md:grid-cols-5 md:items-center md:gap-6"
+        >
+          <!-- Cada consola tiene su texto y se turnan, igual que en 1889 -->
+          <div class="pasos md:col-span-2">
+            <div class="ds-texto">
               <h2
                 id="ds-titulo"
                 class="font-pixel text-5xl leading-none sm:text-6xl lg:text-8xl"
               >
                 2004<span class="sr-only">: dos pantallas</span>
               </h2>
-              <model-viewer
-                id="ds-3d"
-                class="visor ds-visor"
-                src="models/nintendo_ds.glb"
-                alt="Nintendo DS abierta, con sus dos pantallas"
-                camera-orbit="-40deg 70deg 105%"
-                interaction-prompt="none"
-              >
-                <div slot="progress-bar" class="visor-carga">
-                  <p class="font-pixel text-xs">
-                    <span class="visor-porcentaje">0</span> %
-                  </p>
-                  <div class="carga-barra">
-                    <span class="visor-relleno carga-relleno"></span>
-                  </div>
-                </div>
-              </model-viewer>
-            </div>
-            <div class="ds-capa ds-dos">
-              <!-- Tres copias de 3D: al juntarse la roja y la azul, se ve el negro -->
-              <p
-                class="tres-d font-pixel text-6xl leading-none sm:text-7xl lg:text-9xl"
-              >
-                <span class="tres-d-copia text-mario" aria-hidden="true">3D</span>
-                <span class="tres-d-copia text-joycon" aria-hidden="true"
-                  >3D</span
+              <p class="mt-6 text-lg md:mt-10 md:text-2xl">
+                <strong>Nintendo DS.</strong> Una pantalla para mirar y otra
+                para
+                <!-- El círculo se dibuja como si lo hiciera el lápiz táctil -->
+                <span class="relative mx-1 inline-block"
+                  ><strong>tocar.</strong
+                  ><svg
+                    class="ds-circulo"
+                    viewBox="0 0 120 60"
+                    aria-hidden="true"
+                  >
+                    <path
+                      class="ds-trazo fill-none stroke-mario"
+                      d="M84 7C40 1 5 14 6 32C7 50 40 56 70 54C100 52 116 40 114 27C112 12 80 4 46 9"
+                      pathLength="1"
+                      stroke-width="4"
+                    />
+                  </svg></span
                 >
-                <span class="relative">3D</span>
+                154 millones de consolas vendidas.
               </p>
-              <model-viewer
-                id="tresds-3d"
-                class="visor ds-visor"
-                src="models/nintendo_3ds_xl.glb"
-                alt="Nintendo 3DS XL abierta"
-                camera-orbit="30deg 70deg 85%"
-                min-camera-orbit="auto auto 50%"
-                interaction-prompt="none"
+            </div>
+            <div class="ds-texto">
+              <!-- Tres copias del año: al juntarse la roja y la azul, deja de verse doble -->
+              <h3
+                class="relative font-pixel text-5xl leading-none sm:text-6xl lg:text-8xl"
               >
-                <div slot="progress-bar" class="visor-carga">
-                  <p class="font-pixel text-xs">
-                    <span class="visor-porcentaje">0</span> %
-                  </p>
-                  <div class="carga-barra">
-                    <span class="visor-relleno carga-relleno"></span>
-                  </div>
-                </div>
-              </model-viewer>
+                <span class="ds-copia text-mario" aria-hidden="true">2011</span>
+                <span class="ds-copia text-joycon" aria-hidden="true"
+                  >2011</span
+                >
+                <span class="relative">2011</span>
+              </h3>
+              <p class="mt-6 text-lg md:mt-10 md:text-2xl">
+                <strong>Nintendo 3DS.</strong> La imagen gana profundidad, y sin
+                ponerse gafas. Un año después crece con el modelo XL.
+              </p>
             </div>
           </div>
 
-          <div class="ds-bisagra" aria-hidden="true"></div>
-
-          <div class="ds-pantalla ds-abajo">
-            <div class="ds-capa ds-uno">
-              <p class="max-w-lg md:text-xl lg:text-2xl">
-                <strong>Nintendo DS.</strong> Una pantalla para mirar y otra
-                para tocar. Ahora también se juega dibujando.
-                <strong class="block pt-2"
-                  >154 millones de consolas vendidas.</strong
-                >
-              </p>
-              <!-- Una estrella de un solo trazo: cinco líneas rectas -->
-              <svg class="ds-dibujo" viewBox="0 0 100 100" aria-hidden="true">
-                <polygon
-                  class="ds-estrella fill-moneda stroke-famicom"
-                  points="50,7 76.5,88.4 7.2,38.1 92.8,38.1 23.5,88.4"
-                  pathLength="1"
-                  stroke-width="3"
-                  stroke-linejoin="round"
-                />
-                <!-- El lápiz: su punta está en el 0,0 del grupo -->
-                <g class="ds-lapiz" transform="translate(50 7)">
-                  <g transform="rotate(35)">
-                    <polygon class="fill-gris" points="0,0 -4,-10 4,-10" />
-                    <rect
-                      class="fill-joycon"
-                      x="-4"
-                      y="-46"
-                      width="8"
-                      height="36"
-                      rx="2"
-                    />
-                  </g>
-                </g>
-              </svg>
-            </div>
-            <div class="ds-capa ds-dos">
-              <div class="max-w-2xl">
-                <h3
-                  class="font-pixel text-2xl leading-none sm:text-4xl lg:text-5xl"
-                >
-                  2011
-                </h3>
-                <p class="mt-4 md:text-xl lg:text-2xl">
-                  <strong>Nintendo 3DS.</strong> La imagen sale de la pantalla,
-                  y sin ponerse gafas. Un año después crece con el modelo XL.
+          <div class="ds-consolas md:col-span-3">
+            <model-viewer
+              id="ds-3d"
+              class="visor ds-visor"
+              src="models/nintendo_ds.glb"
+              alt="Nintendo DS negra, abierta, con sus dos pantallas"
+              camera-orbit="-35deg 70deg auto"
+              shadow-intensity="1"
+              interaction-prompt="none"
+            >
+              <div slot="progress-bar" class="visor-carga">
+                <p class="font-pixel text-xs">
+                  <span class="visor-porcentaje">0</span> %
                 </p>
+                <div class="carga-barra">
+                  <span class="visor-relleno carga-relleno"></span>
+                </div>
               </div>
-            </div>
+            </model-viewer>
+            <model-viewer
+              id="tresds-3d"
+              class="visor ds-visor"
+              src="models/nintendo_3ds_xl.glb"
+              alt="Nintendo 3DS XL roja por fuera y negra por dentro, abierta"
+              camera-orbit="25deg 70deg auto"
+              shadow-intensity="1"
+              interaction-prompt="none"
+            >
+              <div slot="progress-bar" class="visor-carga">
+                <p class="font-pixel text-xs">
+                  <span class="visor-porcentaje">0</span> %
+                </p>
+                <div class="carga-barra">
+                  <span class="visor-relleno carga-relleno"></span>
+                </div>
+              </div>
+            </model-viewer>
           </div>
         </div>
       </section>
