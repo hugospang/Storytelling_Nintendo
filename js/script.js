@@ -640,7 +640,7 @@ function animarPagina() {
 
   /* ---------- 12 · 2017, SWITCH: toggleActions + pin + scrub ----------
      Al llegar, el 17 cae y encaja con el 20, como un mando en la consola */
-  gsap.from(".switch-derecha", {
+  gsap.from("#switch-titulo .mando-derecho", {
     yPercent: -140,
     duration: 0.9,
     ease: "bounce.out",
@@ -671,15 +671,12 @@ function animarPagina() {
   };
   girarSwitch();
 
-  gsap.set([textosSwitch[1], textosSwitch[2]], { autoAlpha: 0 });
-  gsap.set(".mando-nuevo", { autoAlpha: 0, yPercent: -140 });
-
   const cambioSwitch = gsap.timeline({
     defaults: { duration: 0.3, ease: "none" },
     scrollTrigger: {
       trigger: ".switch-escena",
       start: "top top",
-      end: "+=350%",
+      end: "+=300%",
       pin: true,
       scrub: 1,
       markers: verMarcadores,
@@ -687,35 +684,22 @@ function animarPagina() {
   });
 
   cambioSwitch
-    // La consola gira despacio de un lado a otro, siempre mirándonos
+    // La consola gira despacio, mirándonos
     .to(
       giroSwitch,
-      { angulo: 30, altura: 72, duration: 2.4, onUpdate: girarSwitch },
+      { angulo: 0, altura: 80, duration: 1, onUpdate: girarSwitch },
       0,
     )
-    .to(textosSwitch[0], { autoAlpha: 0, y: -30 }, 1)
-    .fromTo(
-      textosSwitch[1],
-      { autoAlpha: 0, y: 30 },
-      { autoAlpha: 1, y: 0 },
-      1.3,
-    )
-    .to(textosSwitch[1], { autoAlpha: 0, y: -30 }, 2.4)
-    // El 17 se suelta hacia arriba y el 25 baja en su lugar: segundo "clic"
-    .to(".mando-derecho:not(.mando-nuevo)", { autoAlpha: 0, yPercent: -140 }, 2.4)
-    .to(".mando-nuevo", { autoAlpha: 1, duration: 0.1 }, 2.6)
-    .to(".mando-nuevo", { yPercent: 0, duration: 0.5, ease: "bounce.out" }, 2.6)
-    // A la vez, la consola da una vuelta entera y queda de frente
+    // Da una vuelta entera mientras cambia el texto
     .to(
       giroSwitch,
       {
         angulo: 360,
-        altura: 85,
         duration: 0.9,
         ease: "power2.inOut",
         onUpdate: girarSwitch,
       },
-      2.4,
+      1,
     )
     // Se aleja en mitad de la vuelta y regresa (yoyo), para que no se corte
     .to(
@@ -727,18 +711,118 @@ function animarPagina() {
         yoyo: true,
         onUpdate: girarSwitch,
       },
-      2.4,
+      1,
     )
+    .to(textosSwitch[0], { autoAlpha: 0, y: -30 }, 1.1)
     .fromTo(
-      textosSwitch[2],
+      textosSwitch[1],
       { autoAlpha: 0, y: 30 },
       { autoAlpha: 1, y: 0 },
-      2.9,
+      1.5,
     )
-    // Una pausa para leer antes de soltar la sección
-    .to({}, { duration: 0.8 });
+    .to(giroSwitch, { angulo: 385, duration: 1, onUpdate: girarSwitch }, 1.9);
 
-  /* ---------- 13 · TEXTOS QUE APARECEN: toggleActions ----------
+  /* ---------- 13 · 2025, SWITCH 2: toggleActions + pin + scrub ----------
+     Los mandos de Switch 2 se pegan con imanes: las dos mitades del año
+     se atraen, cada vez más deprisa, hasta juntarse */
+  const imanes = gsap.timeline({
+    defaults: { duration: 0.7, ease: "power3.in" },
+    scrollTrigger: {
+      trigger: ".switch2-escena",
+      start: "top 30%",
+      toggleActions: "play none none reverse",
+      markers: verMarcadores,
+    },
+  });
+  imanes
+    .from("#switch2-titulo .mando-izquierdo", { x: -220 }, 0)
+    .from("#switch2-titulo .mando-derecho", { x: 220 }, 0);
+
+  const visorSwitch2 = document.querySelector("#switch2-3d");
+  const textosSwitch2 = gsap.utils.toArray(".switch2-texto");
+  // Empieza vista desde arriba: solo se ve el canto
+  const giroSwitch2 = { angulo: 0, altura: 4, distancia: 95 };
+  if (window.matchMedia("(min-aspect-ratio: 5/4)").matches) {
+    giroSwitch2.distancia = 65;
+  }
+
+  const girarSwitch2 = function () {
+    visorSwitch2.cameraOrbit =
+      giroSwitch2.angulo +
+      "deg " +
+      giroSwitch2.altura +
+      "deg " +
+      giroSwitch2.distancia +
+      "%";
+  };
+  girarSwitch2();
+
+  const final = gsap.timeline({
+    defaults: { duration: 0.3, ease: "none" },
+    scrollTrigger: {
+      trigger: ".switch2-escena",
+      start: "top top",
+      end: "+=450%",
+      pin: true,
+      scrub: 1,
+      markers: verMarcadores,
+    },
+  });
+
+  final
+    // Se levanta hasta mirarnos
+    .to(
+      giroSwitch2,
+      {
+        altura: 88,
+        duration: 0.9,
+        ease: "power2.out",
+        onUpdate: girarSwitch2,
+      },
+      0,
+    )
+    .from(textosSwitch2[0], { autoAlpha: 0, y: 30 }, 0.5)
+    .to(
+      giroSwitch2,
+      { angulo: 14, altura: 82, duration: 0.8, onUpdate: girarSwitch2 },
+      0.9,
+    )
+    // Vuelta entera, alejándose y volviendo como la Switch
+    .to(
+      giroSwitch2,
+      {
+        angulo: 346,
+        duration: 1.1,
+        ease: "power2.inOut",
+        onUpdate: girarSwitch2,
+      },
+      1.7,
+    )
+    .to(
+      giroSwitch2,
+      {
+        distancia: "+=30",
+        duration: 0.55,
+        repeat: 1,
+        yoyo: true,
+        onUpdate: girarSwitch2,
+      },
+      1.7,
+    )
+    .to(textosSwitch2[0], { autoAlpha: 0, y: -30 }, 1.7)
+    .from(textosSwitch2[1], { autoAlpha: 0, y: 30 }, 2.3)
+    // Termina de frente con la última frase
+    .to(
+      giroSwitch2,
+      { angulo: 360, altura: 90, duration: 1.2, onUpdate: girarSwitch2 },
+      2.8,
+    )
+    .to(textosSwitch2[1], { autoAlpha: 0, y: -30 }, 3.4)
+    .from(textosSwitch2[2], { autoAlpha: 0, y: 30 }, 3.7)
+    // Una pausa para leer antes de soltar la sección
+    .to({}, { duration: 0.7 });
+
+  /* ---------- 14 · TEXTOS QUE APARECEN: toggleActions ----------
      Cualquier elemento con la clase .aparecer entra al verse en pantalla */
   gsap.utils.toArray(".aparecer").forEach(function (elemento) {
     gsap.from(elemento, {

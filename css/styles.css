@@ -465,10 +465,6 @@
   .mando-derecho {
     border-radius: 0 0.6em 0.6em 0;
   }
-  /* El 25 solo aparece con la animación */
-  html:not(.js) .mando-nuevo {
-    display: none;
-  }
 
   .js .switch-texto {
     grid-area: 1 / 1;
@@ -484,6 +480,25 @@
     .switch-visor {
       height: 68svh;
       margin-block: -6svh;
+    }
+  }
+}
+
+/* ---------- COMPONENTS: 2025, Switch 2 ---------- */
+@layer components {
+  .js .switch2-texto {
+    grid-area: 1 / 1;
+  }
+  /* A todo el ancho y con márgenes negativos: es la consola más grande */
+  .switch2-visor {
+    width: 100vw;
+    height: 46svh;
+    margin-block: -3svh;
+  }
+  @media (min-width: 768px) {
+    .switch2-visor {
+      height: 70svh;
+      margin-block: -8svh;
     }
   }
 }

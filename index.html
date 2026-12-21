@@ -145,6 +145,11 @@
                 >2017 <span class="lg:sr-only">Switch</span></a
               >
             </li>
+            <li>
+              <a href="#switch2" class="enlace-menu"
+                >2025 <span class="lg:sr-only">Switch 2</span></a
+              >
+            </li>
             <li><a href="#continue" class="enlace-menu">Continue?</a></li>
           </ul>
         </nav>
@@ -975,15 +980,9 @@
                   class="flex font-pixel text-5xl leading-none sm:text-6xl lg:text-8xl"
                 >
                   <span class="mando mando-izquierdo bg-joycon">20</span>
-                  <span class="switch-derecha grid">
-                    <span class="mando mando-derecho bg-mario text-papel"
-                      >17</span
-                    >
-                    <span
-                      class="mando mando-derecho mando-nuevo bg-mario text-papel"
-                      >25</span
-                    >
-                  </span>
+                  <span class="mando mando-derecho bg-mario text-papel"
+                    >17</span
+                  >
                 </span>
               </h2>
               <div class="pasos text-lg md:text-xl">
@@ -996,10 +995,6 @@
                   Sueltas un mando, se lo pasas a alguien y ya sois dos. Con
                   <strong>157,2 millones</strong>, es la consola más vendida de
                   Nintendo.
-                </p>
-                <p class="switch-texto">
-                  En 2025 llega <strong>Switch 2</strong>. Los mandos ahora se
-                  pegan con imanes, pero el clic sigue ahí.
                 </p>
               </div>
             </div>
@@ -1022,6 +1017,65 @@
                 </div>
               </div>
             </model-viewer>
+          </div>
+        </div>
+      </section>
+
+      <!-- ================= 2025 · SWITCH 2 ================= -->
+      <!-- La última consola: la más grande en pantalla y la que cierra la historia -->
+      <section id="switch2" aria-labelledby="switch2-titulo" class="bg-mario">
+        <div class="switch2-escena overflow-clip">
+          <div
+            class="flex min-h-[100svh] flex-col items-center justify-center gap-3 px-5 pt-24 pb-4 text-papel"
+          >
+            <h2 id="switch2-titulo">
+              <span class="sr-only">2025: Switch 2</span>
+              <span
+                aria-hidden="true"
+                class="flex font-pixel text-5xl leading-none sm:text-6xl lg:text-7xl"
+              >
+                <span class="mando mando-izquierdo bg-famicom text-joycon"
+                  >20</span
+                >
+                <span class="mando mando-derecho bg-famicom">25</span>
+              </span>
+            </h2>
+
+            <!-- El modelo viene tumbado: "orientation" lo pone de pie -->
+            <model-viewer
+              id="switch2-3d"
+              class="visor switch2-visor"
+              src="models/nintendo_switch_2.glb"
+              alt="Nintendo Switch 2 negra, con un aro azul en la palanca izquierda y otro rojo en la derecha"
+              orientation="90deg 0deg 90deg"
+              camera-orbit="-20deg 80deg 95%"
+              min-camera-orbit="auto 0deg 40%"
+              interaction-prompt="none"
+            >
+              <div slot="progress-bar" class="visor-carga">
+                <p class="font-pixel text-xs">
+                  <span class="visor-porcentaje">0</span> %
+                </p>
+                <div class="carga-barra bg-papel">
+                  <span class="visor-relleno carga-relleno"></span>
+                </div>
+              </div>
+            </model-viewer>
+
+            <div class="pasos max-w-3xl text-center text-lg md:text-2xl">
+              <p class="switch2-texto">
+                <strong>Switch 2</strong> vende 3,5 millones en cuatro días.
+                Ninguna consola de Nintendo había empezado tan rápido.
+              </p>
+              <p class="switch2-texto">
+                Portátil como Game Boy. Táctil como DS. Con movimiento, como
+                Wii. <strong>Todas siguen dentro.</strong>
+              </p>
+              <p class="switch2-texto">
+                Han pasado 136 años desde aquellas cartas. Nintendo sigue
+                buscando otra forma de jugar.
+              </p>
+            </div>
           </div>
         </div>
       </section>
