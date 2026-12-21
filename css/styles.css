@@ -313,6 +313,63 @@
   }
 }
 
+/* ---------- COMPONENTS: 1990, scroll horizontal ---------- */
+@layer components {
+  /* Sin JavaScript los tres paneles van uno debajo de otro.
+     Con JavaScript forman una tira tres veces más ancha que la pantalla. */
+  .bits-escena {
+    overflow: clip;
+  }
+  .js .bits-tira {
+    display: flex;
+    width: 300%;
+  }
+  .js .bits-panel {
+    width: calc(100% / 3);
+  }
+
+  .bits-panel {
+    display: flex;
+    flex-direction: column-reverse; /* en móvil, la consola encima del texto */
+    justify-content: center;
+    gap: 1.5rem;
+    min-height: 100svh;
+    padding: 5.5rem 1.25rem 1.5rem;
+  }
+  @media (min-width: 768px) {
+    .bits-panel {
+      flex-direction: row;
+      align-items: center;
+      gap: 3rem;
+      padding-inline: max(1.25rem, calc((100vw - 72rem) / 2));
+    }
+    .bits-texto,
+    .bits-consola {
+      flex: 1;
+    }
+  }
+
+  /* La moneda y la consola comparten centro: la moneda va detrás */
+  .bits-consola {
+    position: relative;
+  }
+  .bits-moneda {
+    position: absolute;
+    inset: 0;
+    margin: auto;
+    height: 78%;
+  }
+  .bits-visor {
+    position: relative;
+    height: 38svh;
+  }
+  @media (min-width: 768px) {
+    .bits-visor {
+      height: 70svh;
+    }
+  }
+}
+
 /* ---------- KEYFRAMES ---------- */
 
 /* "Press Start" parpadea: se invierte a saltos, sin llegar a desaparecer */
