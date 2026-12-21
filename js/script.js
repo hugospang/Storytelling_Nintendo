@@ -16,7 +16,9 @@ const reducirMovimiento = window.matchMedia(
 gsap.registerPlugin(ScrollTrigger);
 
 const lenis = new Lenis({
-  anchors: true, // los enlaces del menú bajan suave hasta su sección
+  smoothWheel: !reducirMovimiento,
+  // Los enlaces del menú bajan suave hasta su sección (o saltan, con movimiento reducido)
+  anchors: reducirMovimiento ? { immediate: true } : true,
 });
 
 lenis.on("scroll", ScrollTrigger.update); // cada vez que Lenis mueve la página, ScrollTrigger se entera
@@ -133,6 +135,7 @@ document.addEventListener("keydown", function (evento) {
 if (reducirMovimiento) {
   // Sin animaciones: quitamos la clase .js y la web se ve "normal"
   document.documentElement.classList.remove("js");
+  empezar(); // no hay pantalla de carga: el scroll funciona desde el principio
 } else {
   animarPagina();
 }

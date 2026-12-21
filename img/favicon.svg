@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 16 16">
+  <!-- Una "N" de píxeles sobre el rojo de la cabecera -->
+  <rect width="16" height="16" rx="3" fill="#e60012" />
+  <path fill="#ffffff" d="M3 3h3v2h2v2h2V3h3v10h-3v-2H8V9H6v4H3z" />
+</svg>
