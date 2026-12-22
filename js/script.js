@@ -37,6 +37,7 @@ const logo = document.querySelector("#logo-3d");
 
 let webLista = false;
 let intro = null; // la crea animarPagina(): con movimiento reducido no hay intro
+let irAlAncla = null; // solo si se abre la web con un enlace directo a una Switch
 
 lenis.stop();
 
@@ -63,6 +64,10 @@ function empezar() {
 
   if (intro) {
     intro.play();
+  }
+
+  if (irAlAncla) {
+    irAlAncla();
   }
 }
 
@@ -918,6 +923,16 @@ function animarPagina() {
         lenis.scrollTo(duo.scrollTrigger.labelToScroll(nombre));
       });
     });
+
+  // Si la web se abre con ese enlace (…/#switch2), el navegador no sabe encontrar
+  // la etiqueta: saltamos nosotros cuando termina la carga
+  const ancla = window.location.hash;
+  if (ancla === "#switch" || ancla === "#switch2") {
+    irAlAncla = function () {
+      const destino = duo.scrollTrigger.labelToScroll(ancla.replace("#", ""));
+      lenis.scrollTo(destino, { immediate: true });
+    };
+  }
 
   /* ---------- 12 · CONTINUE?: scrub sin pin ----------
      La línea crece con el scroll y enciende cada consola al llegar a ella */

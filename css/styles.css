@@ -601,6 +601,94 @@
   }
 }
 
+/* ---------- PANTALLAS BAJAS ----------
+   Las escenas fijas tienen que caber enteras: si no, lo que sobra no se ve nunca.
+   Fuera de capas para que gane también a las clases de Tailwind. */
+
+/* Móviles pequeños: todo lo que va en rem se reduce a la vez */
+@media (max-height: 38rem) and (max-width: 47.99rem) {
+  html {
+    font-size: 87.5%;
+  }
+}
+
+/* Móviles en horizontal: texto a la izquierda y consola a la derecha */
+@media (max-height: 30rem) and (orientation: landscape) {
+  html {
+    font-size: 80%;
+  }
+  .portada-logo {
+    --lado: 62svh;
+  }
+  .origenes-escena > div {
+    grid-template-columns: 1fr 1fr;
+  }
+  .gw-escena,
+  .ds-escena,
+  .wii-escena > div {
+    display: grid;
+    grid-template-columns: 2fr 3fr;
+    align-items: center;
+    gap: 1.5rem;
+  }
+  .ds-escena > *,
+  .wii-escena > div > * {
+    grid-column: auto;
+  }
+  .gb-escena > div:first-child {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    align-items: center;
+  }
+  .bits-panel {
+    flex-direction: row;
+    align-items: center;
+    padding-top: 5rem;
+  }
+  .bits-texto {
+    flex: 1;
+  }
+  .bits-consola {
+    flex: 1.5;
+  }
+  .gb-visor,
+  .bits-visor,
+  .ds-visor,
+  .wii-visor {
+    height: 70svh;
+  }
+
+  .nes-rejilla {
+    grid-template-columns: 2fr 3fr;
+    grid-template-rows: auto auto;
+    min-height: 0;
+  }
+  .nes-rejilla > * {
+    grid-column: 1;
+  }
+  .nes-rejilla > .nes-visor {
+    grid-column: 2;
+    grid-row: 1 / -1;
+    height: 70svh;
+  }
+  .nes-datos {
+    grid-template-columns: 1fr;
+    grid-row: 2;
+    gap: 0.5rem;
+  }
+  .nes-cifra {
+    margin-bottom: 0.25rem;
+    font-size: 1.1rem;
+  }
+  .js .nes-crisis {
+    inset: 7rem 0 0;
+    padding-bottom: 2rem;
+  }
+  .duo-visor {
+    min-height: 0;
+  }
+}
+
 /* ---------- KEYFRAMES ---------- */
 
 /* "Press Start" parpadea: se invierte a saltos, sin llegar a desaparecer */
